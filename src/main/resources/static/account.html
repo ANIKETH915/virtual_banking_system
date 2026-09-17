@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounts — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+</head>
+<body class="page-bank">
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <main id="main-content" class="dashboard-page">
+                
+                <!-- Page Header Component -->
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <h1 class="page-title">Accounts</h1>
+                        <p class="page-subtitle">Manage your VirtualBank accounts and view complete account specifications.</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            <span>Back to Dashboard</span>
+                        </a>
+                        <button type="button" class="btn-primary" onclick="showAddAccountModal()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <span>+ Add Account</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Primary Account Hero Card -->
+                <section class="account-card-hero" aria-label="Primary Account Card">
+                    <div class="account-card-top">
+                        <div class="account-brand-wrap">
+                            <div class="account-brand-icon">
+                                <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+                                    <path d="M7 9L14 27L21 9" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14 27C17 27 26 27 26 21.5C26 17 20 17 14.5 17" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+                                    <path d="M14.5 17C18.5 17 24.5 17 24.5 13C24.5 9 19.5 9 14 9" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+                                    <circle cx="26" cy="9" r="2.2" fill="#10B981"/>
+                                </svg>
+                            </div>
+                            <div class="account-brand-details">
+                                <span class="account-brand-name">VirtualBank</span>
+                                <span class="account-brand-type">Digital Savings Account · INR</span>
+                            </div>
+                        </div>
+                        <div class="account-status-pill">
+                            <span class="pulse-dot-green"></span>
+                            <span id="card-status-badge">Primary Account Active</span>
+                        </div>
+                    </div>
+
+                    <div class="account-card-balance-section">
+                        <div class="account-balance-label">AVAILABLE BALANCE</div>
+                        <div class="account-balance-val" id="spec-balance">₹0.00</div>
+                    </div>
+
+                    <div class="account-card-bottom">
+                        <div class="account-info-block">
+                            <span class="account-info-lbl">Account Number</span>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <span class="account-info-val" id="card-number-large">•••• •••• •••• ••••</span>
+                                <button type="button" class="account-copy-btn" onclick="copyCurrentAccount()" title="Copy account number" aria-label="Copy account number">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="account-info-block">
+                            <span class="account-info-lbl">Account Holder</span>
+                            <span class="account-info-val" id="card-holder">—</span>
+                        </div>
+
+                        <div class="account-info-block" style="text-align:right;">
+                            <span class="account-info-lbl">Status</span>
+                            <span class="badge-active" id="card-status" style="margin-top:2px;">ACTIVE</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Actions (4 Clean Action Cards) -->
+                <section class="quick-actions-section" aria-label="Account Quick Actions">
+                    <span class="section-label">Quick Actions</span>
+                    <div class="quick-actions-grid">
+                        <button type="button" id="qa-deposit-btn" class="quick-action-card" disabled data-financial="true" data-financial-href="deposit.html?tab=deposit">
+                            <div class="quick-action-top">
+                                <div class="quick-action-icon-box icon-box-green">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                </div>
+                                <span class="quick-action-arrow">→</span>
+                            </div>
+                            <div>
+                                <h3 class="quick-action-title">Deposit Money</h3>
+                                <p class="quick-action-desc">Add funds instantly via UPI or debit card.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" id="qa-withdraw-btn" class="quick-action-card" disabled data-financial="true" data-financial-href="deposit.html?tab=withdraw">
+                            <div class="quick-action-top">
+                                <div class="quick-action-icon-box icon-box-blue">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                                </div>
+                                <span class="quick-action-arrow">→</span>
+                            </div>
+                            <div>
+                                <h3 class="quick-action-title">Withdraw Money</h3>
+                                <p class="quick-action-desc">Transfer funds out to linked bank accounts.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" id="qa-transfer-btn" class="quick-action-card" disabled data-financial="true" data-financial-href="transfer.html">
+                            <div class="quick-action-top">
+                                <div class="quick-action-icon-box icon-box-indigo">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                </div>
+                                <span class="quick-action-arrow">→</span>
+                            </div>
+                            <div>
+                                <h3 class="quick-action-title">Send Money</h3>
+                                <p class="quick-action-desc">Instant peer-to-peer bank-wire transfer.</p>
+                            </div>
+                        </button>
+
+                        <a href="passbook.html" class="quick-action-card" target="_self">
+                            <div class="quick-action-top">
+                                <div class="quick-action-icon-box icon-box-amber">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                </div>
+                                <span class="quick-action-arrow">→</span>
+                            </div>
+                            <div>
+                                <h3 class="quick-action-title">View Transactions</h3>
+                                <p class="quick-action-desc">Track passbook ledger and digital statements.</p>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Two-Column Section: Account Details & Security Card -->
+                <div class="two-col-layout">
+                    
+                    <!-- 1. Account Details Card -->
+                    <section class="content-card" aria-label="Account Specifications">
+                        <div class="content-card-header">
+                            <div class="content-card-title-group">
+                                <h2 class="content-card-title">Account Details</h2>
+                                <p class="content-card-subtitle">Complete specifications for your VirtualBank account.</p>
+                            </div>
+                            <span class="badge-active" id="acc-status">● ACTIVE</span>
+                        </div>
+
+                        <!-- 2-Column Specification Grid -->
+                        <div class="spec-grid-2col">
+                            <div class="spec-item">
+                                <span class="spec-label">Account Type</span>
+                                <span class="spec-value">Digital Savings</span>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Currency</span>
+                                <span class="spec-value">INR (₹)</span>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Daily Withdrawal Limit</span>
+                                <span class="spec-value" id="acc-limit">₹50,000.00</span>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Transfer Tier</span>
+                                <span class="spec-value">Standard Domestic</span>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Account Status</span>
+                                <span class="spec-value" id="spec-account-status">—</span>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Account Created</span>
+                                <span class="spec-value" id="acc-opened">2026</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 20px; padding: 14px 16px; background: #F8FAFC; border: 1px solid var(--vb-border-light); border-radius: var(--vb-radius-md); display: flex; align-items: flex-start; gap: 12px;">
+                            <div style="color: var(--vb-primary); font-size: 18px; margin-top: -1px;">ℹ</div>
+                            <div style="font-size: 13px; color: var(--vb-text-muted); line-height: 1.45;">
+                                <strong style="color: var(--vb-text-navy); display:block; margin-bottom:2px;">Standard Domestic Tier</strong>
+                                Account limits automatically adjust after KYC validation. Funds are protected up to ₹5,00,000 via statutory deposit reserve.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. Banking Routing & Limits Card -->
+                    <section class="content-card" aria-label="Transfer & Routing Information">
+                        <div class="content-card-header">
+                            <div class="content-card-title-group">
+                                <h2 class="content-card-title">Routing &amp; Transfer Details</h2>
+                                <p class="content-card-subtitle">Identifiers for domestic wires, direct deposits and settlements.</p>
+                            </div>
+                        </div>
+
+                        <div class="spec-grid-2col">
+                            <div class="spec-item">
+                                <span class="spec-label">IFSC Code</span>
+                                <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px;">
+                                    <span class="spec-value" style="font-family: 'JetBrains Mono', monospace; font-weight: 700;">VIRT0004921</span>
+                                    <button type="button" class="account-copy-btn" onclick="navigator.clipboard.writeText('VIRT0004921'); showToast('IFSC Code copied to clipboard', 'success');" title="Copy IFSC" aria-label="Copy IFSC">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Branch</span>
+                                <span class="spec-value">Digital HQ, Mumbai</span>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Clearing System</span>
+                                <span class="spec-value">IMPS / NEFT / RTGS</span>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Settlement Mode</span>
+                                <span class="spec-value">Real-Time Gross (Instant)</span>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Single Wire Limit</span>
+                                <span class="spec-value">₹50,000.00</span>
+                            </div>
+
+                            <div class="spec-item">
+                                <span class="spec-label">Account Ownership</span>
+                                <span class="spec-value">Sole Individual</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--vb-border-light); display: flex; justify-content: space-between; align-items: center;">
+                            <a href="passbook.html" class="btn-secondary" style="padding: 8px 16px; font-size: 13px;" target="_self">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                <span>Download Statement</span>
+                            </a>
+                            <a href="security.html" class="btn-secondary" style="padding: 8px 16px; font-size: 13px;" target="_self">Security &amp; PIN →</a>
+                        </div>
+                    </section>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script>
+        requireCustomer();
+        injectAppShell('account');
+        autoApplyFreezeRestrictions();
+
+        let rawAcc = '';
+
+        function copyCurrentAccount() {
+            const accToCopy = rawAcc || getAccountNumber();
+            if (accToCopy) {
+                copyToClipboard(accToCopy, 'Account number');
+            } else {
+                showToast('No account number available.', 'error');
+            }
+        }
+
+        async function loadAccountDetails() {
+            try {
+                const [accRes, userRes] = await Promise.all([
+                    apiFetch('/accounts').catch(() => ({})),
+                    apiFetch('/users/profile').catch(() => ({}))
+                ]);
+
+                if (accRes.success && accRes.data) {
+                    const acc = accRes.data;
+                    const card = await fetchCurrentCard(true);
+                    applyAccountTransactionRestrictions(acc, card);
+                    rawAcc = acc.accountNumber || '';
+                    const grouped = formatAccountGrouped(rawAcc);
+                    const balFormatted = formatINR(acc.balance != null ? acc.balance : 0);
+                    const limitFormatted = formatINR(acc.withdrawalLimit != null ? acc.withdrawalLimit : 50000);
+                    const userObj = (userRes.success && userRes.data) ? userRes.data : {};
+                    const holderName = (userObj.fullName || acc.fullName || acc.username || getUsername() || 'Account Holder').toUpperCase();
+                    const statusText = getAccountStatus(acc) || 'ACTIVE';
+
+                    document.getElementById('card-holder').textContent = holderName;
+                    document.getElementById('card-number-large').textContent = grouped;
+
+                    document.getElementById('card-status').textContent = statusText;
+                    document.getElementById('acc-status').textContent = '● ' + statusText;
+                    const specStatus = document.getElementById('spec-account-status');
+                    if (specStatus) {
+                        specStatus.textContent = statusText;
+                        specStatus.style.color = statusText === 'FROZEN' ? '#D97706' : (statusText === 'CLOSED' ? '#B91C1C' : 'var(--vb-success)');
+                    }
+                    document.getElementById('spec-balance').textContent = balFormatted;
+                    document.getElementById('acc-limit').textContent = limitFormatted;
+                }
+
+                const u = (userRes.success && userRes.data) ? userRes.data : null;
+                if (u && u.createdAt) {
+                    const d = new Date(u.createdAt);
+                    document.getElementById('acc-opened').textContent = d.getFullYear() || '2026';
+                } else {
+                    document.getElementById('acc-opened').textContent = '2026';
+                }
+            } catch (err) {
+                showToast('Unable to load account details. Please try again.', 'error');
+            }
+        }
+
+        loadAccountDetails();
+    </script>
+</body>
+</html>

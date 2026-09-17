@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb600">
+</head>
+<body class="page-bank">
+    <!-- Master Admin Shell -->
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <!-- Ambient Canvas -->
+            <div class="vb-ambient-canvas" aria-hidden="true">
+                <div class="vb-ambient-dots"></div>
+                <div class="vb-ambient-orb-top"></div>
+                <div class="vb-ambient-orb-bottom"></div>
+            </div>
+
+            <main id="main-content" class="dashboard-page">
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <div class="admin-kicker">Security &amp; Identity</div>
+                        <h1 class="page-title">Administrator Profile</h1>
+                        <p class="page-subtitle">Your VirtualBank operations account credentials, linked banking balance, and security session.</p>
+                    </div>
+                </div>
+
+                <div id="id-body"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/banking-api-client.js?v=vb6"></script>
+    <script src="js/admin-operations.js?v=vb6"></script>
+    <script>
+        requireAdmin();
+        injectOpsShell('identity');
+
+        async function loadIdentity() {
+            const body = document.getElementById('id-body');
+            body.innerHTML = opsSkeletonRows(5);
+            try {
+                const profileRes = await apiFetch('/users/profile');
+                const u = profileRes.data || {};
+                let account = null;
+                try {
+                    const accRes = await apiFetch('/accounts');
+                    account = accRes.data || null;
+                } catch (_) { account = null; }
+                const number = account && account.accountNumber ? account.accountNumber : u.accountNumber;
+                const status = account && account.status ? opsStatusLabel(account.status) : 'ACTIVE';
+                const username = u.username || getUsername();
+
+                body.innerHTML = `
+                    <div class="ops-dossier" style="grid-template-columns: 340px 1fr;">
+                        <!-- Administrator Hero Card -->
+                        <aside>
+                            <div class="ops-plate" aria-label="Administrator profile card">
+                                <div>
+                                    <p class="prod">VirtualBank · Operations Identity</p>
+                                    <div class="ops-avatar">${opsEscape(opsInitials(username))}</div>
+                                    <h2 class="holder">${opsEscape(username)}</h2>
+                                    <p class="pan">${opsEscape(opsAccount(number))}</p>
+                                </div>
+                                <div class="foot">
+                                    <span class="badge badge-success" style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:100px; font-size:0.75rem; font-weight:700; background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;"><span style="width:6px; height:6px; border-radius:50%; background:#10B981;"></span>Active Administrator</span>
+                                    ${number ? opsCopyBtn(number, 'Account number') : ''}
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Profile Details -->
+                        <div>
+                            <div class="admin-card">
+                                <div class="admin-kicker">Account Information</div>
+                                <h2 style="font-size:1.25rem; margin:0 0 16px; color:var(--text); letter-spacing:-0.02em;">Administrator Specifications</h2>
+                                <dl style="margin:0;">
+                                    <div class="dl-row"><dt>Username</dt><dd><strong>${opsEscape(username)}</strong></dd></div>
+                                    <div class="dl-row"><dt>System Role</dt><dd><span class="badge" style="padding:4px 9px; border-radius:8px; font-size:0.75rem; font-weight:700; background:#EFF6FF; color:#2563EB; border:1px solid #BFDBFE;">Administrator (ROLE_ADMIN)</span></dd></div>
+                                    <div class="dl-row"><dt>System Clearance</dt><dd style="color:var(--success, #10B981);">Full Operations &amp; Audit Access</dd></div>
+                                    <div class="dl-row"><dt>Authentication Method</dt><dd>Encrypted Bearer JWT</dd></div>
+                                </dl>
+                            </div>
+
+                            <div class="admin-card">
+                                <div class="admin-kicker">Contact Information</div>
+                                <h2 style="font-size:1.25rem; margin:0 0 16px; color:var(--text); letter-spacing:-0.02em;">Contact Credentials</h2>
+                                <dl style="margin:0;">
+                                    <div class="dl-row"><dt>Registered Email</dt><dd>${opsEscape(u.email || 'admin@virtualbank.com')}</dd></div>
+                                    <div class="dl-row"><dt>Emergency Phone</dt><dd>${opsEscape(u.phone || '9999999999')}</dd></div>
+                                    <div class="dl-row"><dt>Gender</dt><dd style="text-transform:capitalize;">${opsEscape(u.gender || 'Other')}</dd></div>
+                                </dl>
+                            </div>
+
+                            <div class="admin-card">
+                                <div class="admin-kicker">Linked Operations Account</div>
+                                <h2 style="font-size:1.25rem; margin:0 0 16px; color:var(--text); letter-spacing:-0.02em;">Banking Details</h2>
+                                <dl style="margin:0 0 20px;">
+                                    <div class="dl-row">
+                                        <dt>Account Number</dt>
+                                        <dd class="font-id" style="font-family:monospace;">
+                                            ${opsEscape(opsAccount(number))}
+                                            ${number ? opsCopyBtn(number, 'Account number') : ''}
+                                        </dd>
+                                    </div>
+                                    <div class="dl-row"><dt>Account Type</dt><dd>Digital Savings / INR</dd></div>
+                                    <div class="dl-row"><dt>Operating Balance</dt><dd class="font-amount" style="color:var(--primary, #2563EB); font-size:1.05rem;">${account && account.balance != null ? formatINR(account.balance) : formatINR(0)}</dd></div>
+                                    <div class="dl-row"><dt>Daily Limit</dt><dd class="font-amount">${account && account.withdrawalLimit != null ? formatINR(account.withdrawalLimit) : formatINR(0)}</dd></div>
+                                    <div class="dl-row"><dt>Status</dt><dd>${opsStatusBadge(status)}</dd></div>
+                                </dl>
+
+                                <div style="display:flex; gap:12px; margin-top:20px; border-top:1px solid var(--border-light); padding-top:16px;">
+                                    <button type="button" class="btn-secondary" onclick="toggleTheme()" style="display:inline-flex; align-items:center; gap:6px;">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                                        <span>Toggle Light/Dark Theme</span>
+                                    </button>
+                                    <button type="button" class="btn-primary" style="background:#EF4444; border-color:#DC2626;" onclick="handleLogout()">
+                                        <span>Sign Out</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                bindOpsCopies(body);
+            } catch (err) {
+                body.innerHTML = opsError('Unable to load administrator profile.', (err && err.message) || 'Please try again in a moment.');
+                const retry = document.getElementById('ops-retry');
+                if (retry) retry.addEventListener('click', loadIdentity);
+            }
+        }
+
+        loadIdentity();
+    </script>
+</body>
+</html>

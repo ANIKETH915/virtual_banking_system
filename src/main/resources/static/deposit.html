@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit &amp; Withdraw — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+</head>
+<body class="page-bank">
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <main id="main-content" class="dashboard-page">
+                
+                <!-- Page Header Component -->
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <h1 class="page-title">Deposit &amp; Withdraw</h1>
+                        <p class="page-subtitle">Move money securely between your bank account and VirtualBank.</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            <span>Back to Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Balance Summary Bar (3 Metrics) -->
+                <section class="balance-summary-bar" aria-label="Balance & Limits">
+                    <div class="balance-metric-card">
+                        <div class="balance-metric-top">
+                            <span class="balance-metric-label">Available Balance</span>
+                            <div class="balance-metric-icon icon-box-blue">
+                                <span>₹</span>
+                            </div>
+                        </div>
+                        <div class="balance-metric-value" id="summary-avail-bal">₹0.00</div>
+                        <span class="balance-metric-sub">Primary savings account</span>
+                    </div>
+
+                    <div class="balance-metric-card">
+                        <div class="balance-metric-top">
+                            <span class="balance-metric-label">Daily Withdrawal Limit</span>
+                            <div class="balance-metric-icon icon-box-indigo">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                        </div>
+                        <div class="balance-metric-value" id="summary-daily-limit">₹50,000.00</div>
+                        <span class="balance-metric-sub">Standard Domestic Tier</span>
+                    </div>
+
+                    <div class="balance-metric-card">
+                        <div class="balance-metric-top">
+                            <span class="balance-metric-label">Today's Withdrawals</span>
+                            <div class="balance-metric-icon icon-box-amber">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                        </div>
+                        <div class="balance-metric-value" id="summary-used-today">₹0.00</div>
+                        <span class="balance-metric-sub">Resets at midnight IST</span>
+                    </div>
+                </section>
+
+                <!-- Account Status Alert Banner (Shows when Closed) -->
+                <div id="closed-alert-banner" class="hidden" style="margin-bottom: 20px; padding: 16px 20px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: var(--vb-radius-md); display: flex; align-items: center; gap: 14px;">
+                    <div style="font-size: 24px;">⛔</div>
+                    <div>
+                        <strong id="closed-banner-title" style="color: #991B1B; font-size: 15px; display: block; margin-bottom: 2px;">Account Closed</strong>
+                        <span id="closed-banner-msg" style="color: #B91C1C; font-size: 13px;">This account has been closed. Deposits and withdrawals are not permitted.</span>
+                    </div>
+                </div>
+
+                <!-- Transaction Mode Switcher -->
+                <div class="operation-tabs-container">
+                    <div class="operation-tab-switcher" role="tablist">
+                        <button type="button" id="tab-btn-deposit" class="op-tab-btn is-active" onclick="switchOperationTab('deposit')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <span>DEPOSIT</span>
+                        </button>
+                        <button type="button" id="tab-btn-withdraw" class="op-tab-btn" onclick="switchOperationTab('withdraw')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                            <span>WITHDRAW</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Workspace Container -->
+                <div id="operation-workspace">
+                    
+                    <!-- ==========================================
+                         1. DEPOSIT CARD SECTION
+                         ========================================== -->
+                    <div id="mode-deposit" class="transaction-form-layout">
+                        <!-- Left Form Panel -->
+                        <div class="form-input-card">
+                            <h2 class="form-heading">Deposit Money</h2>
+                            <p class="form-subheading">Add funds instantly to your VirtualBank account.</p>
+
+                            <form id="deposit-form" onsubmit="initiateDeposit(event)">
+                                <!-- Amount Input -->
+                                <div style="margin-bottom: 20px;">
+                                    <label for="dep-amount" class="spec-label" style="display:block; margin-bottom: 6px;">Amount</label>
+                                    <div class="currency-input-container">
+                                        <span class="currency-symbol-badge">₹</span>
+                                        <input type="number" id="dep-amount" class="currency-text-input" required min="1" step="0.01" placeholder="Enter amount" oninput="updateDepositCalc()">
+                                    </div>
+                                    <div id="dep-amount-error" class="field-error-message hidden"></div>
+                                </div>
+
+                                <!-- Quick Amount Chips -->
+                                <div style="margin-bottom: 24px;">
+                                    <span class="spec-label" style="display:block; margin-bottom: 6px;">Quick Amounts</span>
+                                    <div class="quick-chip-group">
+                                        <button type="button" class="chip-btn" onclick="setQuickDeposit(1000)">₹1,000</button>
+                                        <button type="button" class="chip-btn is-active" onclick="setQuickDeposit(5000)">₹5,000</button>
+                                        <button type="button" class="chip-btn" onclick="setQuickDeposit(10000)">₹10,000</button>
+                                        <button type="button" class="chip-btn" onclick="setQuickDeposit(25000)">₹25,000</button>
+                                        <button type="button" class="chip-btn" onclick="setQuickDeposit(50000)">₹50,000</button>
+                                    </div>
+                                </div>
+
+                                <!-- Payment Method Selector -->
+                                <div style="margin-bottom: 24px;">
+                                    <span class="spec-label" style="display:block; margin-bottom: 6px;">Select Payment Method</span>
+                                    <div class="payment-methods-grid">
+                                        <div class="payment-method-card is-active" onclick="selectPaymentMethod('UPI', this)">
+                                            <div class="method-icon-box" style="color: var(--vb-primary);">⚡</div>
+                                            <div>
+                                                <span class="method-info-title">UPI</span>
+                                                <span class="method-info-sub">GPay, PhonePe, Paytm</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="payment-method-card" onclick="selectPaymentMethod('BANK_TRANSFER', this)">
+                                            <div class="method-icon-box" style="color: var(--vb-success);">🏛</div>
+                                            <div>
+                                                <span class="method-info-title">Bank Transfer</span>
+                                                <span class="method-info-sub">NEFT / RTGS / IMPS</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Transaction Note (Optional) -->
+                                <div style="margin-bottom: 24px;">
+                                    <label for="dep-note" class="spec-label" style="display:block; margin-bottom: 6px;">Transaction Note (Optional)</label>
+                                    <input type="text" id="dep-note" class="bk-in" placeholder="Add a note (e.g. Salary deposit)">
+                                </div>
+
+                                <!-- Security Notice -->
+                                <div style="margin-bottom: 24px; padding: 12px 14px; background: #F8FAFC; border: 1px solid var(--vb-border-light); border-radius: var(--vb-radius-md); display:flex; align-items:center; gap:10px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--vb-primary); flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                    <span style="font-size: 13px; color: var(--vb-text-muted);">Security: <strong>Transaction PIN required</strong> to authorize this deposit.</span>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" id="btn-deposit-submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 16px;" disabled>
+                                    <span>Continue Deposit →</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Right Summary Side -->
+                        <div class="content-card">
+                            <h3 class="content-card-title">Deposit Summary</h3>
+                            <p class="content-card-subtitle" style="margin-bottom: 20px;">Review your deposit specifications.</p>
+
+                            <div style="display: flex; flex-direction: column; gap: 14px;">
+                                <div class="dl-row">
+                                    <dt>Credited To</dt>
+                                    <dd id="dep-acc-label">VirtualBank Savings</dd>
+                                </div>
+                                <div class="dl-row">
+                                    <dt>Selected Method</dt>
+                                    <dd id="dep-method-label">UPI Transfer</dd>
+                                </div>
+                                <div class="dl-row">
+                                    <dt>Processing Fee</dt>
+                                    <dd style="color: var(--vb-success);">₹0.00 (Free)</dd>
+                                </div>
+                                <div class="dl-row">
+                                    <dt>New Estimated Balance</dt>
+                                    <dd id="dep-est-bal" class="font-amount" style="font-size: 1.2rem; color: var(--vb-primary);">₹0.00</dd>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 24px; padding: 14px; background: #F8FAFC; border-radius: var(--vb-radius-md); border: 1px solid var(--vb-border-light);">
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                                    <span style="color: var(--vb-success);">✓</span>
+                                    <span style="font-size: 13px; font-weight: 700; color: var(--vb-text-navy);">Instant Core Crediting</span>
+                                </div>
+                                <p style="font-size: 12px; color: var(--vb-text-muted); margin: 0; line-height: 1.45;">
+                                    Deposited funds become instantly available for transfers, passbook records, and debit card purchases.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==========================================
+                         2. WITHDRAW CARD SECTION
+                         ========================================== -->
+                    <div id="mode-withdraw" class="transaction-form-layout hidden">
+                        <!-- Left Form Panel -->
+                        <div class="form-input-card">
+                            <h2 class="form-heading">Withdraw Money</h2>
+                            <p class="form-subheading">Move funds securely from VirtualBank to your external bank account.</p>
+
+                            <form id="withdraw-form" onsubmit="initiateWithdraw(event)">
+                                <!-- Amount Input -->
+                                <div style="margin-bottom: 20px;">
+                                    <label for="wd-amount" class="spec-label" style="display:block; margin-bottom: 6px;">Amount</label>
+                                    <div class="currency-input-container">
+                                        <span class="currency-symbol-badge">₹</span>
+                                        <input type="number" id="wd-amount" class="currency-text-input" required min="1" step="0.01" placeholder="Enter amount" oninput="updateWithdrawCalc()">
+                                    </div>
+                                    <div id="wd-amount-error" class="field-error-message hidden"></div>
+                                </div>
+
+                                <!-- Quick Amount Chips -->
+                                <div style="margin-bottom: 24px;">
+                                    <span class="spec-label" style="display:block; margin-bottom: 6px;">Quick Amounts</span>
+                                    <div class="quick-chip-group">
+                                        <button type="button" class="chip-btn" onclick="setQuickWithdraw(1000)">₹1,000</button>
+                                        <button type="button" class="chip-btn is-active" onclick="setQuickWithdraw(5000)">₹5,000</button>
+                                        <button type="button" class="chip-btn" onclick="setQuickWithdraw(10000)">₹10,000</button>
+                                        <button type="button" class="chip-btn" onclick="setQuickWithdraw(25000)">₹25,000</button>
+                                    </div>
+                                </div>
+
+                                <!-- Destination Account Info -->
+                                <div style="margin-bottom: 20px;">
+                                    <span class="spec-label" style="display:block; margin-bottom: 6px;">Withdraw To</span>
+                                    <div style="padding: 14px 16px; background: #F8FAFC; border: 1.5px solid var(--vb-border); border-radius: var(--vb-radius-md); display:flex; justify-content:space-between; align-items:center;">
+                                        <div>
+                                            <strong style="display:block; font-size:14px; color:var(--vb-text-navy);">VirtualBank linked bank account</strong>
+                                            <span style="font-size:12px; color:var(--vb-text-muted);" id="wd-linked-acc">Primary Settlement Account •••• ••••</span>
+                                        </div>
+                                        <span class="badge-active">Verified</span>
+                                    </div>
+                                </div>
+
+                                <!-- Limit & Available Strip -->
+                                <div style="margin-bottom: 24px; padding: 14px 16px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: var(--vb-radius-md); display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                                    <div>
+                                        <span style="font-size: 11px; font-weight:700; color: #1E40AF; text-transform:uppercase;">Available Balance</span>
+                                        <strong id="wd-strip-avail" style="display:block; font-size: 16px; color: #1E3A8A;">₹0.00</strong>
+                                    </div>
+                                    <div>
+                                        <span style="font-size: 11px; font-weight:700; color: #1E40AF; text-transform:uppercase;">Daily Limit</span>
+                                        <strong id="wd-strip-limit" style="display:block; font-size: 16px; color: #1E3A8A;">₹50,000.00</strong>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" id="btn-withdraw-submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 16px;" disabled>
+                                    <span>Continue Withdrawal →</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Right Summary Side -->
+                        <div class="content-card">
+                            <h3 class="content-card-title">Withdrawal Details</h3>
+                            <p class="content-card-subtitle" style="margin-bottom: 20px;">Review your transaction parameters.</p>
+
+                            <div style="display: flex; flex-direction: column; gap: 14px;">
+                                <div class="dl-row">
+                                    <dt>Transfer Routing</dt>
+                                    <dd>Instant IMPS / Wire</dd>
+                                </div>
+                                <div class="dl-row">
+                                    <dt>Estimated Settlement</dt>
+                                    <dd style="color: var(--vb-success);">Immediate (&lt; 60s)</dd>
+                                </div>
+                                <div class="dl-row">
+                                    <dt>Transfer Fee</dt>
+                                    <dd style="color: var(--vb-success);">₹0.00</dd>
+                                </div>
+                                <div class="dl-row">
+                                    <dt>Balance After Withdrawal</dt>
+                                    <dd id="wd-rem-bal" class="font-amount" style="font-size: 1.2rem; color: var(--vb-text-navy);">₹0.00</dd>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 24px; padding: 14px; background: #FEF2F2; border-radius: var(--vb-radius-md); border: 1px solid #FECACA;">
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                                    <span style="color: var(--vb-danger);">🔒</span>
+                                    <span style="font-size: 13px; font-weight: 700; color: #991B1B;">Withdrawal Safeguard</span>
+                                </div>
+                                <p style="font-size: 12px; color: #7F1D1D; margin: 0; line-height: 1.45;">
+                                    Every withdrawal is secured by 256-bit authentication and protected by your personal 4-digit transaction PIN.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Confirmation Success Screen -->
+                <div id="confirmation-screen" class="hidden" style="max-width: 560px; margin: 0 auto;">
+                    <div class="content-card" style="text-align: center; padding: 40px 32px;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--vb-success-light); color: var(--vb-success); display:flex; align-items:center; justify-content:center; font-size: 28px; margin: 0 auto 18px;">
+                            ✓
+                        </div>
+                        <h2 id="confirm-title" style="font-size: 24px; font-weight: 800; color: var(--vb-text-navy); margin: 0 0 6px;">Deposit Successful</h2>
+                        <p id="confirm-sub" style="font-size: 14px; color: var(--vb-text-muted); margin: 0 0 24px;">Funds credited successfully.</p>
+
+                        <div style="background: #F8FAFC; border: 1px solid var(--vb-border); border-radius: var(--vb-radius-md); padding: 18px; margin-bottom: 24px;">
+                            <span class="spec-label">New Available Balance</span>
+                            <div id="confirm-new-bal" class="font-amount" style="font-size: 28px; font-weight:800; color: var(--vb-primary); margin-top: 4px;">₹0.00</div>
+                        </div>
+
+                        <div style="text-align:left; margin-bottom: 28px; display:flex; flex-direction:column; gap:12px;">
+                            <div class="dl-row"><dt>Transaction ID</dt><dd id="confirm-tx-id" class="font-id">—</dd></div>
+                            <div class="dl-row"><dt>Date &amp; Time</dt><dd id="confirm-time">—</dd></div>
+                            <div class="dl-row"><dt>Method</dt><dd id="confirm-method">UPI</dd></div>
+                            <div class="dl-row"><dt>Status</dt><dd style="color: var(--vb-success);">Completed ✓</dd></div>
+                        </div>
+
+                        <div style="display:flex; gap:12px; justify-content:center;">
+                            <a href="passbook.html" class="btn-secondary" target="_self">View in Passbook</a>
+                            <a href="dashboard.html" class="btn-primary" target="_self">Back to Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In-Page PIN Security Modal -->
+                <div id="pin-security-modal" class="modal-backdrop hidden" aria-hidden="true">
+                    <div class="modal-card" role="dialog" aria-labelledby="modal-pin-title">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 16px;">
+                            <div>
+                                <span class="spec-label" style="color: var(--vb-primary);">SECURE TRANSACTION</span>
+                                <h3 id="modal-pin-title" style="font-size: 20px; font-weight: 800; color: var(--vb-text-navy); margin: 4px 0 0;">Enter Transaction PIN</h3>
+                            </div>
+                            <button type="button" onclick="closePinModal()" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
+                        </div>
+
+                        <p id="modal-auth-amount" style="font-size: 14px; font-weight:700; color:var(--vb-text-navy); background:#F1F5F9; padding:8px 12px; border-radius:8px; margin: 0 0 20px; text-align:center;">
+                            Authorizing Operation
+                        </p>
+
+                        <!-- PIN Dots Display -->
+                        <div style="display:flex; justify-content:center; gap:14px; margin-bottom: 16px;">
+                            <span class="pdot" id="pdot-0" style="width:14px; height:14px; border-radius:50%; border:2px solid #CBD5E1; display:inline-block;"></span>
+                            <span class="pdot" id="pdot-1" style="width:14px; height:14px; border-radius:50%; border:2px solid #CBD5E1; display:inline-block;"></span>
+                            <span class="pdot" id="pdot-2" style="width:14px; height:14px; border-radius:50%; border:2px solid #CBD5E1; display:inline-block;"></span>
+                            <span class="pdot" id="pdot-3" style="width:14px; height:14px; border-radius:50%; border:2px solid #CBD5E1; display:inline-block;"></span>
+                        </div>
+
+                        <p id="modal-pin-err" style="color:#DC2626; font-size:13px; font-weight:600; min-height:18px; text-align:center; margin:0 0 16px;"></p>
+
+                        <!-- Numeric Keypad -->
+                        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom: 20px;">
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('1')">1</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('2')">2</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('3')">3</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('4')">4</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('5')">5</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('6')">6</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('7')">7</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('8')">8</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('9')">9</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:14px; font-weight:700; color:#DC2626;" onclick="clearPin()">CLEAR</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:18px; font-weight:700;" onclick="pressPin('0')">0</button>
+                            <button type="button" class="btn-secondary" style="padding:14px; font-size:16px; font-weight:700;" onclick="backspacePin()">⌫</button>
+                        </div>
+
+                        <button type="button" id="btn-modal-submit" class="btn-primary" style="width:100%; padding:12px;" onclick="submitAuthorizedAction()" disabled>
+                            Authorize &amp; Complete →
+                        </button>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script>
+        requireCustomer();
+        injectAppShell('deposit');
+        autoApplyFreezeRestrictions(); // Enforce freeze immediately on page load
+
+        let currentBalanceVal = 0;
+        let withdrawalLimitVal = 50000.00;
+        let usedTodayVal = 0;
+        let activeTab = 'deposit';
+        let selectedMethod = 'UPI';
+        let pendingAction = { type: 'deposit', amount: 5000, method: 'UPI' };
+        let pinBuffer = '';
+        let isAccRestricted = false;
+
+        function switchOperationTab(tab) {
+            activeTab = tab;
+            document.getElementById('tab-btn-deposit').classList.toggle('is-active', tab === 'deposit');
+            document.getElementById('tab-btn-withdraw').classList.toggle('is-active', tab === 'withdraw');
+            document.getElementById('mode-deposit').classList.toggle('hidden', tab !== 'deposit');
+            document.getElementById('mode-withdraw').classList.toggle('hidden', tab !== 'withdraw');
+
+            const url = new URL(window.location);
+            url.searchParams.set('tab', tab);
+            window.history.replaceState({}, '', url);
+
+            if (tab === 'deposit') {
+                updateDepositCalc();
+            } else {
+                updateWithdrawCalc();
+            }
+        }
+
+        function setQuickDeposit(val) {
+            if (!guardFinancialAction()) return;
+            document.getElementById('dep-amount').value = val;
+            document.querySelectorAll('#mode-deposit .chip-btn').forEach(c => {
+                c.classList.toggle('is-active', c.textContent.replace(/[^0-9]/g, '') == val);
+            });
+            updateDepositCalc();
+        }
+
+        function setQuickWithdraw(val) {
+            if (!guardFinancialAction()) return;
+            document.getElementById('wd-amount').value = val;
+            document.querySelectorAll('#mode-withdraw .chip-btn').forEach(c => {
+                c.classList.toggle('is-active', c.textContent.replace(/[^0-9]/g, '') == val);
+            });
+            updateWithdrawCalc();
+        }
+
+        function selectPaymentMethod(method, cardEl) {
+            if (!guardFinancialAction()) return;
+            selectedMethod = method;
+            document.querySelectorAll('#mode-deposit .payment-method-card').forEach(c => c.classList.remove('is-active'));
+            cardEl.classList.add('is-active');
+            document.getElementById('dep-method-label').textContent = method === 'UPI' ? 'UPI Transfer' : 'Bank Transfer (NEFT/RTGS)';
+        }
+
+        function updateDepositCalc() {
+            const add = parseFloat(document.getElementById('dep-amount').value) || 0;
+            const next = currentBalanceVal + add;
+            document.getElementById('dep-est-bal').textContent = formatINR(next);
+
+            const errEl = document.getElementById('dep-amount-error');
+            if (add <= 0 && document.getElementById('dep-amount').value !== '') {
+                errEl.textContent = 'Please enter an amount greater than ₹0.';
+                errEl.classList.remove('hidden');
+            } else {
+                errEl.classList.add('hidden');
+            }
+        }
+
+        function updateWithdrawCalc() {
+            const amt = parseFloat(document.getElementById('wd-amount').value) || 0;
+            const remaining = currentBalanceVal - amt;
+            const remEl = document.getElementById('wd-rem-bal');
+            remEl.textContent = formatINR(Math.max(0, remaining));
+            remEl.style.color = remaining < 0 ? '#DC2626' : '';
+
+            const errEl = document.getElementById('wd-amount-error');
+            if (amt > currentBalanceVal) {
+                errEl.textContent = "You don't have enough available balance for this withdrawal.";
+                errEl.classList.remove('hidden');
+            } else if (amt > withdrawalLimitVal) {
+                errEl.textContent = 'This amount exceeds your daily limit of ' + formatINR(withdrawalLimitVal) + '.';
+                errEl.classList.remove('hidden');
+            } else if (amt <= 0 && document.getElementById('wd-amount').value !== '') {
+                errEl.textContent = 'Please enter an amount greater than ₹0.';
+                errEl.classList.remove('hidden');
+            } else {
+                errEl.classList.add('hidden');
+            }
+        }
+
+        async function loadAccountData() {
+            try {
+                const res = await apiFetch('/accounts');
+                if (res.success && res.data) {
+                    currentBalanceVal = Number(res.data.balance || 0);
+                    withdrawalLimitVal = Number(res.data.withdrawalLimit || 50000);
+                    const acc = res.data.accountNumber || getAccountNumber() || '';
+                    const last4 = acc.length >= 4 ? acc.slice(-4) : '••••';
+
+                    const balStr = formatINR(currentBalanceVal);
+                    const limitStr = formatINR(withdrawalLimitVal);
+
+                    document.getElementById('summary-avail-bal').textContent = balStr;
+                    document.getElementById('summary-daily-limit').textContent = limitStr;
+                    document.getElementById('wd-strip-avail').textContent = balStr;
+                    document.getElementById('wd-strip-limit').textContent = limitStr;
+                    document.getElementById('dep-acc-label').textContent = 'Savings Account (•••• ' + last4 + ')';
+                    document.getElementById('wd-linked-acc').textContent = 'Primary Settlement Account •••• ' + last4;
+
+                    updateDepositCalc();
+                    updateWithdrawCalc();
+
+                    // Account Status validation & UI enforcement
+                    const card = await fetchCurrentCard(true);
+                    applyAccountTransactionRestrictions(res.data, card);
+                    const statusVal = getAccountStatus(res.data);
+                    isAccRestricted = (statusVal !== 'ACTIVE') || isFinancialTransactionBlocked(card);
+                }
+            } catch (_) {}
+        }
+
+        // --- In-Page PIN Modal Engine ---
+        function openPinModal(actionType, amountVal) {
+            if (!guardFinancialAction()) return;
+            pendingAction.type = actionType;
+            pendingAction.amount = amountVal;
+            pinBuffer = '';
+            paintPinDots();
+            document.getElementById('modal-pin-err').textContent = '';
+            document.getElementById('modal-auth-amount').textContent = `Authorizing ${actionType === 'deposit' ? 'Deposit' : 'Withdrawal'} of ${formatINR(amountVal)}`;
+            document.getElementById('pin-security-modal').classList.remove('hidden');
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-security-modal').classList.add('hidden');
+            pinBuffer = '';
+            paintPinDots();
+        }
+
+        function pressPin(d) {
+            if (!isFinancialTxAllowed()) {
+                guardFinancialAction();
+                return;
+            }
+            if (pinBuffer.length >= 4) return;
+            pinBuffer += d;
+            paintPinDots();
+            if (pinBuffer.length === 4) {
+                const modalBtn = document.getElementById('btn-modal-submit');
+                if (modalBtn && isFinancialTxAllowed()) {
+                    modalBtn.disabled = false;
+                }
+            }
+        }
+
+        function backspacePin() {
+            pinBuffer = pinBuffer.slice(0, -1);
+            paintPinDots();
+            document.getElementById('btn-modal-submit').disabled = pinBuffer.length !== 4;
+        }
+
+        function clearPin() {
+            pinBuffer = '';
+            paintPinDots();
+            document.getElementById('btn-modal-submit').disabled = true;
+        }
+
+        function paintPinDots() {
+            for (let i = 0; i < 4; i++) {
+                const dot = document.getElementById('pdot-' + i);
+                if (dot) {
+                    if (i < pinBuffer.length) {
+                        dot.style.background = 'var(--vb-primary)';
+                        dot.style.borderColor = 'var(--vb-primary)';
+                    } else {
+                        dot.style.background = 'transparent';
+                        dot.style.borderColor = '#CBD5E1';
+                    }
+                }
+            }
+        }
+
+        // Hardware keyboard support for PIN
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('pin-security-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                if (e.key >= '0' && e.key <= '9') {
+                    pressPin(e.key);
+                } else if (e.key === 'Backspace') {
+                    backspacePin();
+                } else if (e.key === 'Escape') {
+                    closePinModal();
+                } else if (e.key === 'Enter' && pinBuffer.length === 4) {
+                    submitAuthorizedAction();
+                }
+            }
+        });
+
+        function initiateDeposit(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!guardFinancialAction()) return;
+            const amt = parseFloat(document.getElementById('dep-amount').value);
+            if (!amt || amt < 1) {
+                const errEl = document.getElementById('dep-amount-error');
+                errEl.textContent = 'Please enter a valid deposit amount.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            openPinModal('deposit', amt);
+        }
+
+        function initiateWithdraw(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!guardFinancialAction()) return;
+            const amt = parseFloat(document.getElementById('wd-amount').value);
+            const errEl = document.getElementById('wd-amount-error');
+            if (!amt || amt < 1) {
+                errEl.textContent = 'Please enter a valid withdrawal amount.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (amt > currentBalanceVal) {
+                errEl.textContent = "You don't have enough available balance.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (amt > withdrawalLimitVal) {
+                errEl.textContent = "Amount exceeds daily withdrawal limit of " + formatINR(withdrawalLimitVal);
+                errEl.classList.remove('hidden');
+                return;
+            }
+            openPinModal('withdraw', amt);
+        }
+
+        async function submitAuthorizedAction() {
+            if (pinBuffer.length !== 4) return;
+            if (!guardFinancialAction()) {
+                closePinModal();
+                return;
+            }
+            const btn = document.getElementById('btn-modal-submit');
+            btn.disabled = true;
+            btn.textContent = 'Verifying & Processing…';
+            document.getElementById('modal-pin-err').textContent = '';
+
+            try {
+                const endpoint = pendingAction.type === 'deposit' ? '/accounts/deposit' : '/accounts/withdraw';
+                const res = await apiFetch(endpoint, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        amount: pendingAction.amount,
+                        pin: pinBuffer
+                    })
+                });
+
+                if (res.success && res.data) {
+                    closePinModal();
+                    showConfirmationScreen(pendingAction.type, pendingAction.amount, res.data);
+                    loadAccountData();
+                } else {
+                    document.getElementById('modal-pin-err').textContent = res.message || 'Invalid PIN. Please try again.';
+                    clearPin();
+                }
+            } catch (err) {
+                document.getElementById('modal-pin-err').textContent = err.message || 'Authorization failed. Please try again.';
+                clearPin();
+            } finally {
+                btn.textContent = 'Authorize & Complete →';
+                btn.disabled = !isFinancialTxAllowed() || pinBuffer.length !== 4;
+            }
+        }
+
+        function showConfirmationScreen(type, amount, data) {
+            document.getElementById('operation-workspace').classList.add('hidden');
+            const conf = document.getElementById('confirmation-screen');
+            conf.classList.remove('hidden');
+
+            const isDep = type === 'deposit';
+            document.getElementById('confirm-title').textContent = isDep ? 'Deposit Successful' : 'Withdrawal Confirmed';
+            document.getElementById('confirm-sub').textContent = `${formatINR(amount)} has been ${isDep ? 'credited to' : 'transferred from'} your account.`;
+            document.getElementById('confirm-new-bal').textContent = formatINR(data.balance);
+            document.getElementById('confirm-tx-id').textContent = data.transactionRef || ('TXN-' + Math.floor(1000000 + Math.random() * 9000000));
+            document.getElementById('confirm-time').textContent = new Date(data.createdAt || Date.now()).toLocaleString('en-IN');
+            document.getElementById('confirm-method').textContent = isDep ? (selectedMethod === 'UPI' ? 'UPI Transfer' : 'Bank Transfer') : 'Direct Bank Wire';
+
+            showToast(`${isDep ? 'Deposit' : 'Withdrawal'} completed!`, 'success');
+        }
+
+        // Initialize Tab from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tab') === 'withdraw') {
+            switchOperationTab('withdraw');
+        } else {
+            switchOperationTab('deposit');
+        }
+
+        loadAccountData();
+    </script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+</head>
+<body class="page-bank">
+    <!-- Master Dashboard Shell -->
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <!-- Global Ambient Canvas -->
+            <div class="vb-ambient-canvas" aria-hidden="true">
+                <div class="vb-ambient-dots"></div>
+                <div class="vb-ambient-orb-top"></div>
+                <div class="vb-ambient-orb-bottom"></div>
+            </div>
+
+            <main id="main-content" class="dashboard-page">
+                <!-- Page Header -->
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <h1 class="page-title">Send Money</h1>
+                        <p class="page-subtitle">Transfer funds instantly and securely to any VirtualBank account or beneficiary.</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            <span>Back to Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Account Status Alert Banner (Shows when Closed) -->
+                <div id="closed-alert-banner" class="hidden" style="margin-bottom: 20px; padding: 16px 20px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: var(--vb-radius-md); display: flex; align-items: center; gap: 14px;">
+                    <div style="font-size: 24px;">⛔</div>
+                    <div>
+                        <strong id="closed-banner-title" style="color: #991B1B; font-size: 15px; display: block; margin-bottom: 2px;">Account Closed</strong>
+                        <span id="closed-banner-msg" style="color: #B91C1C; font-size: 13px;">This account has been closed. Outgoing transfers are not permitted.</span>
+                    </div>
+                </div>
+
+                <!-- Transfer Flow Stepper -->
+                <div id="flow-progress" class="tf-stepper">
+                    <span data-step="you" class="is-now">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        1. Your Account
+                    </span>
+                    <span data-step="recipient">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        2. Recipient
+                    </span>
+                    <span data-step="amount">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        3. Amount
+                    </span>
+                    <span data-step="review">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        4. Review
+                    </span>
+                </div>
+
+                <!-- Transfer Main Workspace Grid -->
+                <div id="transfer-main-grid" class="transaction-form-layout">
+                    <!-- Left Form Stack -->
+                    <div class="form-input-card">
+                        <h2 class="form-heading">Transfer Details</h2>
+                        <p class="form-subheading">Enter beneficiary username or account number to initiate instant transfer.</p>
+
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <!-- Sender Source Box -->
+                            <div>
+                                <label class="spec-label" style="display: block; margin-bottom: 6px;">Debit From Account</label>
+                                <div class="tf-source-card">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--vb-primary-light); color: var(--vb-primary); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;">
+                                            ₹
+                                        </div>
+                                        <div>
+                                            <div id="sender-display" style="font-weight: 800; font-size: 15px; color: var(--vb-text-navy);">—</div>
+                                            <div id="sender-acc-display" class="font-id" style="font-size: 12px; color: var(--vb-text-muted);">VB··········</div>
+                                        </div>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <span class="active-badge-pill" style="font-size: 11px;">Primary</span>
+                                        <div style="font-size: 12px; color: var(--vb-text-muted); margin-top: 4px;">Available: <strong id="current-balance" style="color: var(--vb-text-navy); font-weight: 700;">₹0.00</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recipient Input -->
+                            <div>
+                                <label class="spec-label" for="recipient" style="display: block; margin-bottom: 6px;">Payee Account or Username</label>
+                                <div style="position: relative;">
+                                    <input class="currency-text-input" style="font-size: 15px; font-family: inherit; font-weight: 600; padding: 14px 16px 14px 44px;" type="text" id="recipient" required placeholder="Enter username or 12-digit account" oninput="onTransferInput()">
+                                    <svg style="position: absolute; left: 16px; top: 16px; color: var(--vb-text-muted);" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                </div>
+                            </div>
+
+                            <!-- Amount Input -->
+                            <div>
+                                <label class="spec-label" for="amount" style="display: block; margin-bottom: 6px;">Transfer Amount (INR)</label>
+                                <div class="currency-input-container">
+                                    <span class="currency-symbol-badge">₹</span>
+                                    <input class="currency-text-input" type="number" id="amount" required min="1" step="0.01" placeholder="0.00" oninput="onTransferInput()">
+                                </div>
+                                <div class="quick-chip-group">
+                                    <button type="button" class="chip-btn" onclick="document.getElementById('amount').value=500; onTransferInput();">+ ₹500</button>
+                                    <button type="button" class="chip-btn" onclick="document.getElementById('amount').value=1000; onTransferInput();">+ ₹1,000</button>
+                                    <button type="button" class="chip-btn" onclick="document.getElementById('amount').value=2500; onTransferInput();">+ ₹2,500</button>
+                                    <button type="button" class="chip-btn" onclick="document.getElementById('amount').value=5000; onTransferInput();">+ ₹5,000</button>
+                                </div>
+                            </div>
+
+                            <!-- Optional Note -->
+                            <div>
+                                <label class="spec-label" for="description" style="display: block; margin-bottom: 6px;">Optional Note or Reference</label>
+                                <input class="currency-text-input" style="font-size: 14px; font-family: inherit; font-weight: 500; padding: 12px 16px;" type="text" id="description" placeholder="E.g., Rent payment, Dinner split, Invoice #1024" oninput="onTransferInput()">
+                            </div>
+
+                            <!-- Warning / Error Container -->
+                            <p id="tf-note" class="field-error-message hidden"></p>
+
+                            <!-- Submit CTA Button -->
+                            <div style="margin-top: 8px;">
+                                <button type="button" id="btn-review-transfer" class="action-submit-btn" style="width: 100%; justify-content: space-between; padding: 0 24px;" onclick="promptTransferConfirmation()" disabled>
+                                    <span style="flex: 1; text-align: center; margin-left: 20px;">Review Transfer</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 19 12"></polyline></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Summary Panel -->
+                    <aside class="form-summary-card" aria-label="Transfer Summary">
+                        <h3 class="summary-card-title">Transfer Summary</h3>
+                        <p class="summary-card-sub">Real-time calculations for this transaction.</p>
+
+                        <div class="summary-breakdown-list">
+                            <div class="summary-row">
+                                <span class="summary-label">Debit Account</span>
+                                <span class="summary-value" id="sum-from">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Beneficiary</span>
+                                <span class="summary-value" id="sum-to">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Transfer Fee</span>
+                                <span class="summary-value" style="color: var(--vb-success);">₹0.00 (Free)</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Speed</span>
+                                <span class="summary-value">Instant (IMPS)</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row">
+                                <span class="summary-label" style="font-weight: 700; color: var(--vb-text-navy);">Amount to Send</span>
+                                <span class="summary-value font-amount" id="sum-amount" style="font-size: 20px; color: var(--vb-primary);">₹0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Available After Transfer</span>
+                                <span class="summary-value" id="sum-after" style="font-weight: 700;">₹0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Settlement Info Notice -->
+                        <div style="margin-top: 24px; padding: 14px; background: #F8FAFC; border: 1px solid var(--vb-border-light); border-radius: var(--vb-radius-md);">
+                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                                <span style="font-size: 13px; font-weight: 700; color: var(--vb-text-navy);">Instant Settlement</span>
+                            </div>
+                            <p style="font-size: 12px; color: var(--vb-text-muted); margin: 0; line-height: 1.45;">
+                                Funds are credited immediately to recipient accounts. Transfer records appear in your passbook in real time.
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- Review Panel -->
+                <div id="review-panel" class="hidden">
+                    <article class="tf-review-card">
+                        <div style="text-align: center; margin-bottom: 24px;">
+                            <div style="width: 52px; height: 52px; border-radius: 14px; background: var(--vb-primary-light); color: var(--vb-primary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <h2 style="font-size: 22px; font-weight: 800; color: var(--vb-text-navy); margin: 0 0 6px 0;">Verify Transfer Details</h2>
+                            <p style="font-size: 14px; color: var(--vb-text-muted); margin: 0;">Please ensure all recipient and amount details are accurate before confirming.</p>
+                        </div>
+
+                        <div style="background: var(--vb-surface-secondary); border: 1px solid var(--vb-border); border-radius: var(--vb-radius-md); padding: 18px; margin-bottom: 24px;">
+                            <div class="tf-review-row"><span>From</span><strong id="rev-from">—</strong></div>
+                            <div class="tf-review-row"><span>Beneficiary</span><strong id="rev-to">—</strong></div>
+                            <div class="tf-review-row"><span>Transfer Amount</span><strong id="rev-amount" class="font-amount" style="font-size: 20px; color: var(--vb-primary);">₹0.00</strong></div>
+                            <div class="tf-review-row"><span>Transfer Mode</span><strong>Instant IMPS (24x7)</strong></div>
+                            <div class="tf-review-row"><span>Note</span><strong id="rev-desc">—</strong></div>
+                        </div>
+
+                        <div style="display: flex; gap: 14px; justify-content: flex-end;">
+                            <button type="button" class="btn-secondary" style="padding: 12px 24px; border-radius: 12px; font-weight: 700;" onclick="backToForm()">Back to Edit</button>
+                            <button type="button" id="modal-confirm-btn" class="action-submit-btn" style="padding: 12px 28px;" onclick="executeTransfer()">Confirm &amp; Send Money</button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Transfer Success Card -->
+                <div id="transfer-success-card" class="hidden">
+                    <article class="tf-receipt-card" style="text-align: center;">
+                        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--vb-success-light); color: var(--vb-success); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <span class="active-badge-pill" style="margin-bottom: 12px;">Transfer Successful</span>
+                        <div id="succ-amount" class="font-amount" style="font-size: 36px; font-weight: 800; color: var(--vb-text-navy); margin: 8px 0 12px 0;">₹0.00</div>
+                        <p style="font-size: 15px; color: var(--vb-text-muted); margin: 0 0 24px 0;"><span id="succ-sender" style="font-weight: 700; color: var(--vb-text-navy);">—</span> &rarr; <span id="succ-recipient" style="font-weight: 700; color: var(--vb-primary);">—</span></p>
+
+                        <div style="background: var(--vb-surface-secondary); border: 1px solid var(--vb-border); border-radius: var(--vb-radius-md); padding: 18px; text-align: left; margin-bottom: 28px;">
+                            <div class="tf-rcpt-row"><span>Transaction Reference</span><strong id="succ-ref" class="font-id">—</strong></div>
+                            <div class="tf-rcpt-row"><span>Date &amp; Time</span><strong id="succ-date">—</strong></div>
+                            <div class="tf-rcpt-row"><span>Payment Channel</span><strong>VirtualBank Instant IMPS</strong></div>
+                            <div class="tf-rcpt-row"><span>Transfer Status</span><span class="status-badge-complete">Completed</span></div>
+                        </div>
+
+                        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                            <a class="btn-secondary" style="padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none;" href="dashboard.html" target="_self">Back to Dashboard</a>
+                            <a class="action-submit-btn" style="padding: 12px 28px; text-decoration: none;" href="passbook.html" target="_self">View Transaction in Passbook</a>
+                        </div>
+                    </article>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script>
+        requireCustomer();
+        injectAppShell('transfer');
+        autoApplyFreezeRestrictions(); // Enforce freeze immediately on page load
+
+        let currentBalanceVal = 0;
+        const senderUsername = getUsername() || 'User';
+        let senderAcc = getAccountNumber() || 'VB··········';
+        let isAccRestricted = false;
+
+        document.getElementById('sender-display').textContent = senderUsername;
+        document.getElementById('sender-acc-display').textContent = formatAccountGrouped(senderAcc);
+        document.getElementById('sum-from').textContent = senderUsername;
+        document.getElementById('succ-sender').textContent = senderUsername;
+
+        const STEPS_ORDER = ['you', 'recipient', 'amount', 'review'];
+        function setProgress(step) {
+            const currentIdx = STEPS_ORDER.indexOf(step);
+            document.querySelectorAll('#flow-progress [data-step]').forEach((el) => {
+                const stepName = el.dataset.step;
+                const idx = STEPS_ORDER.indexOf(stepName);
+                el.classList.remove('is-now', 'is-done');
+                if (idx === currentIdx) {
+                    el.classList.add('is-now');
+                } else if (idx < currentIdx) {
+                    el.classList.add('is-done');
+                }
+            });
+        }
+
+        function onTransferInput() {
+            const recipient = document.getElementById('recipient').value.trim();
+            const amountVal = parseFloat(document.getElementById('amount').value) || 0;
+            document.getElementById('sum-to').textContent = recipient || '—';
+            document.getElementById('sum-amount').textContent = formatINR(amountVal);
+            document.getElementById('sum-after').textContent = formatINR(Math.max(0, currentBalanceVal - amountVal));
+            const note = document.getElementById('tf-note');
+            let hasError = false;
+
+            if (amountVal > 0 && amountVal > currentBalanceVal) {
+                note.textContent = "You don't have enough available balance for this transfer.";
+                note.classList.remove('hidden');
+                hasError = true;
+            } else {
+                note.textContent = '';
+                note.classList.add('hidden');
+            }
+
+            const isSelf = senderUsername && (recipient.toLowerCase() === senderUsername.toLowerCase() || (senderAcc && compactBankRef(recipient) === compactBankRef(senderAcc)));
+            const isValid = isFinancialTxAllowed() && !isAccRestricted && recipient.length > 0 && amountVal > 0 && !hasError && !isSelf;
+
+            const reviewBtn = document.getElementById('btn-review-transfer');
+            if (reviewBtn) {
+                reviewBtn.disabled = !isValid;
+                if (!isFinancialTxAllowed()) {
+                    reviewBtn.disabled = true;
+                    reviewBtn.setAttribute('disabled', 'true');
+                }
+            }
+
+            if (amountVal > 0) setProgress('amount');
+            else if (recipient) setProgress('recipient');
+            else setProgress('you');
+        }
+
+        async function loadAccountBalance() {
+            try {
+                const res = await apiFetch('/accounts');
+                if (res.success && res.data) {
+                    currentBalanceVal = Number(res.data.balance || 0);
+                    document.getElementById('current-balance').textContent = formatINR(currentBalanceVal);
+                    document.getElementById('sum-after').textContent = formatINR(currentBalanceVal);
+                    if (res.data.accountNumber) {
+                        senderAcc = res.data.accountNumber;
+                        document.getElementById('sender-acc-display').textContent = formatAccountGrouped(senderAcc);
+                    }
+                    if (res.data.username) {
+                        document.getElementById('sender-display').textContent = res.data.username;
+                        document.getElementById('sum-from').textContent = res.data.username;
+                    }
+
+                    // Account Status validation & UI enforcement
+                    const card = await fetchCurrentCard(true);
+                    applyAccountTransactionRestrictions(res.data, card);
+                    const statusVal = getAccountStatus(res.data);
+                    isAccRestricted = (statusVal !== 'ACTIVE') || isFinancialTransactionBlocked(card);
+                }
+            } catch (err) {
+                showToast('Unable to load your account. Please try again.', 'error');
+            }
+        }
+
+        function promptTransferConfirmation() {
+            if (!guardFinancialAction()) return;
+            if (isAccRestricted) {
+                guardFinancialAction();
+                return;
+            }
+            const recipient = document.getElementById('recipient').value.trim();
+            const amountVal = parseFloat(document.getElementById('amount').value);
+            const description = document.getElementById('description').value.trim();
+            if (!recipient) { showToast('Enter a recipient account number or username.', 'error'); return; }
+            if (!amountVal || amountVal <= 0) { showToast('Enter an amount to send.', 'error'); return; }
+            if (recipient.toLowerCase() === senderUsername.toLowerCase()
+                || compactBankRef(recipient) === compactBankRef(senderAcc)
+                || compactBankRef(recipient).toLowerCase() === senderUsername.toLowerCase()) {
+                showToast('You cannot transfer money to your own account.', 'error');
+                return;
+            }
+            if (amountVal > currentBalanceVal) {
+                document.getElementById('tf-note').textContent = "You don't have enough available balance for this transfer.";
+                document.getElementById('tf-note').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('rev-from').textContent = senderUsername;
+            document.getElementById('rev-to').textContent = recipient;
+            document.getElementById('rev-amount').textContent = formatINR(amountVal);
+            document.getElementById('rev-desc').textContent = description || '—';
+            document.getElementById('transfer-main-grid').classList.add('hidden');
+            document.getElementById('review-panel').classList.remove('hidden');
+            setProgress('review');
+        }
+
+        function backToForm() {
+            document.getElementById('review-panel').classList.add('hidden');
+            document.getElementById('transfer-main-grid').classList.remove('hidden');
+            setProgress('amount');
+        }
+
+        function executeTransfer() {
+            if (!guardFinancialAction()) return;
+            const btn = document.getElementById('modal-confirm-btn');
+            if (btn && btn.disabled) return;
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Authorizing…';
+            }
+            const recipient = compactBankRef(document.getElementById('recipient').value);
+            const displayRecipient = document.getElementById('recipient').value.trim();
+            const amountVal = parseFloat(document.getElementById('amount').value);
+            const description = document.getElementById('description').value.trim();
+            beginMoneyAuthorization({
+                action: 'transfer',
+                amount: amountVal,
+                recipient: recipient,
+                displayRecipient: displayRecipient,
+                description: description,
+                returnTo: 'transfer.html'
+            });
+        }
+
+        function showTransferSuccess(amountVal, recipient, data) {
+            document.getElementById('succ-recipient').textContent = recipient;
+            document.getElementById('succ-amount').textContent = formatINR(amountVal);
+            document.getElementById('succ-ref').textContent = data.transactionRef || '—';
+            document.getElementById('succ-date').textContent = new Date(data.createdAt || Date.now()).toLocaleString('en-IN');
+            document.getElementById('review-panel').classList.add('hidden');
+            document.getElementById('transfer-main-grid').classList.add('hidden');
+            document.getElementById('transfer-success-card').classList.remove('hidden');
+            showToast('Transfer completed.', 'success');
+        }
+
+        const tfResult = takeTxResult();
+        if (tfResult && tfResult.action === 'transfer' && tfResult.success && tfResult.data) {
+            showTransferSuccess(tfResult.amount, tfResult.recipient, tfResult.data);
+            loadAccountBalance();
+        } else {
+            const pending = getPendingMoneyTx();
+            if (pending && pending.action === 'transfer') {
+                document.getElementById('recipient').value = pending.displayRecipient || pending.recipient || '';
+                document.getElementById('amount').value = pending.amount;
+                document.getElementById('description').value = pending.description || '';
+                onTransferInput();
+            }
+            loadAccountBalance();
+        }
+    </script>
+</body>
+</html>

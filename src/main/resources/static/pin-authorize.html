@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction authorization — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb7">
+    <link rel="stylesheet" href="css/pin-security.css?v=vb7">
+</head>
+<body class="page-pin">
+    <a class="skip-link" href="#pin-main">Skip to authorization</a>
+    <header class="pin-top">
+        <a class="pin-brand" id="pin-brand" href="dashboard.html" target="_self">
+            <span class="vb-mark vb-mark-light">VB</span>
+            <span><strong>VirtualBank</strong> <em>Authorize</em></span>
+        </a>
+        <a class="pin-cancel" id="pin-cancel" href="dashboard.html" target="_self">Cancel</a>
+    </header>
+
+    <main id="pin-main" class="pin-stage">
+        <div id="pin-flow">
+            <p class="pin-kicker">Transaction authorization</p>
+            <h1>Authorize this <i>transaction.</i></h1>
+            <p class="pin-lede">Enter your 4-digit transaction PIN to authorize this transaction. This is not a login.</p>
+
+            <div class="pin-layout">
+                <div class="pin-copy">
+                    <p class="pin-kind" id="pin-kind">DEPOSIT</p>
+                    <p class="pin-sum font-amount" id="pin-sum">₹0.00</p>
+                    <p class="pin-to hidden" id="pin-to-wrap">To <strong id="pin-to"></strong></p>
+                    <p class="note">Your login password is not used here. This PIN only authorizes this money operation.</p>
+                </div>
+                <section class="pin-terminal auth" aria-label="Transaction PIN authorization">
+                    <p class="pin-step" id="pin-step">Enter PIN</p>
+                    <p class="pin-hint">Four digits</p>
+                    <div id="pin-pad-host"></div>
+                    <p class="pin-msg" id="pin-msg" role="status"></p>
+                </section>
+            </div>
+        </div>
+
+        <div id="pin-done" class="pin-success hidden">
+            <div class="mark" aria-hidden="true">✓</div>
+            <p class="pin-kicker" id="pin-done-kicker">Complete</p>
+            <h2 id="pin-done-title">Transaction complete.</h2>
+            <p id="pin-done-copy">Updating your account…</p>
+        </div>
+    </main>
+
+    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script src="js/transaction-pin.js?v=vb7"></script>
+    <script>
+        requireCustomer();
+
+        const pending = getPendingMoneyTx();
+        if (!pending) {
+            window.location.replace('dashboard.html');
+            throw new Error('redirect');
+        }
+
+        const returnTo = pending.returnTo || (pending.action + '.html');
+        document.getElementById('pin-cancel').href = returnTo;
+        document.getElementById('pin-brand').href = returnTo;
+
+        const labels = {
+            deposit: { kind: 'DEPOSIT', processing: 'Processing deposit…', done: 'Deposit complete' },
+            withdraw: { kind: 'WITHDRAWAL', processing: 'Processing withdrawal…', done: 'Withdrawal complete' },
+            transfer: { kind: 'TRANSFER', processing: 'Processing transfer…', done: 'Transfer complete' }
+        };
+        const copy = labels[pending.action];
+        document.getElementById('pin-kind').textContent = copy.kind;
+        document.getElementById('pin-sum').textContent = formatINR(pending.amount);
+        if (pending.action === 'transfer' && pending.recipient) {
+            document.getElementById('pin-to').textContent = pending.displayRecipient || pending.recipient;
+            document.getElementById('pin-to-wrap').classList.remove('hidden');
+        }
+
+        const host = document.getElementById('pin-pad-host');
+        let busy = false;
+        let pad = null;
+        const terminal = document.querySelector('.pin-terminal');
+
+        function setBusy(on) {
+            busy = on;
+            terminal.classList.toggle('is-busy', on);
+        }
+
+        function disablePinPad() {
+            document.querySelectorAll('#pin-pad-host button').forEach(b => {
+                b.disabled = true;
+                b.style.opacity = '0.5';
+                b.style.cursor = 'not-allowed';
+            });
+        }
+
+        async function authorize(pin) {
+            if (busy) return;
+            if (!guardFinancialAction()) {
+                disablePinPad();
+                return;
+            }
+            if (!isFourDigitPin(pin)) {
+                document.getElementById('pin-msg').textContent = 'PIN must be exactly 4 digits.';
+                if (pad) pad.markError();
+                return;
+            }
+            setBusy(true);
+            document.getElementById('pin-step').textContent = 'Verifying…';
+            document.getElementById('pin-msg').textContent = 'Verifying…';
+            try {
+                let endpoint = '';
+                let body = { pin, amount: Number(pending.amount) };
+                if (pending.action === 'deposit') {
+                    endpoint = '/accounts/deposit';
+                } else if (pending.action === 'withdraw') {
+                    endpoint = '/accounts/withdraw';
+                } else {
+                    endpoint = '/transfers';
+                    body.recipient = pending.recipient;
+                    body.description = pending.description || '';
+                    if (!pending.idempotencyKey) {
+                        pending.idempotencyKey = 'TRF-' + Date.now() + '-' + Math.random().toString(36).substring(2, 9);
+                        sessionStorage.setItem('vbs_pending_tx', JSON.stringify(pending));
+                    }
+                    body.idempotencyKey = pending.idempotencyKey;
+                }
+                document.getElementById('pin-step').textContent = copy.processing.replace('…', '');
+                document.getElementById('pin-msg').textContent = copy.processing;
+                const res = await apiFetch(endpoint, {
+                    method: 'POST',
+                    body: JSON.stringify(body)
+                });
+                if (pad) pad.wipe();
+                if (res.success && res.data) {
+                    if (pad) pad.markOk();
+                    stashTxResult({
+                        action: pending.action,
+                        success: true,
+                        amount: pending.amount,
+                        recipient: pending.displayRecipient || pending.recipient || '',
+                        data: res.data
+                    });
+                    clearPendingMoneyTx();
+                    document.getElementById('pin-done-kicker').textContent = copy.done;
+                    document.getElementById('pin-done-title').textContent = copy.done + '.';
+                    document.getElementById('pin-flow').classList.add('hidden');
+                    document.getElementById('pin-done').classList.remove('hidden');
+                    setTimeout(() => { window.location.replace(returnTo); }, 700);
+                } else {
+                    document.getElementById('pin-step').textContent = 'Enter PIN';
+                    document.getElementById('pin-msg').textContent = res.message || 'Incorrect PIN. Please try again.';
+                    if (pad) pad.markError();
+                    setBusy(false);
+                }
+            } catch (err) {
+                document.getElementById('pin-step').textContent = 'Enter PIN';
+                document.getElementById('pin-msg').textContent = err.message || 'Incorrect PIN. Please try again.';
+                if (pad) pad.markError();
+                setBusy(false);
+            }
+        }
+
+        (async function () {
+            let frozen = false;
+            try {
+                const acc = await fetchCurrentAccount(true);
+                const card = await fetchCurrentCard(true);
+                applyAccountTransactionRestrictions(acc, card);
+                if (!isFinancialTxAllowed(acc, card)) {
+                    frozen = true;
+                    const msg = isFinancialTransactionBlocked(card)
+                        ? 'Card is frozen. Transactions are not permitted.'
+                        : (isAccountFrozen(acc)
+                            ? 'Account is frozen. Transactions are not permitted.'
+                            : 'This account has been closed. Financial transactions are not permitted.');
+                    showToast(msg, 'error');
+                    document.getElementById('pin-msg').textContent = msg;
+                    document.getElementById('pin-msg').style.color = 'var(--vb-danger, #EF4444)';
+                } else {
+                    const res = await apiFetch('/auth/pin/status');
+                    if (res.data && !res.data.pinSet) {
+                        rememberPinSet(false);
+                        window.location.replace('pin-setup.html');
+                        return;
+                    }
+                    rememberPinSet(true);
+                    if (res.data && res.data.locked) {
+                        document.getElementById('pin-msg').textContent = 'Too many incorrect attempts. Please wait before trying again.';
+                    }
+                }
+            } catch (_) { /* keep going to render keypad, then disable if needed */ }
+
+            host.innerHTML = pinDotsHtml() + pinPadHtml(true);
+            if (frozen || !isFinancialTxAllowed()) {
+                disablePinPad();
+                return;
+            }
+            pad = mountPinPad(terminal, {
+                onFull(pin) { authorize(pin); },
+                onSubmit(pin) { authorize(pin); }
+            });
+        })();
+    </script>
+</body>
+</html>

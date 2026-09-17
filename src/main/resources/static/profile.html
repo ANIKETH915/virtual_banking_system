@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings &amp; Profile — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
+</head>
+<body class="page-bank">
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <main id="main-content" class="dashboard-page">
+                
+                <!-- Page Header Component -->
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <h1 class="page-title">Settings &amp; Preferences</h1>
+                        <p class="page-subtitle">Manage your personal profile, security credentials, appearance themes, and notifications.</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            <span>Back to Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Settings Master 2-Column Grid -->
+                <div class="settings-grid">
+                    
+                    <!-- Left Navigation Rail -->
+                    <aside class="settings-nav" role="tablist">
+                        <button type="button" class="settings-nav-btn is-active" onclick="switchSettingsSection('profile', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span>Profile</span>
+                        </button>
+                        <button type="button" class="settings-nav-btn" onclick="switchSettingsSection('appearance', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                            <span>Appearance</span>
+                        </button>
+                        <button type="button" class="settings-nav-btn" onclick="switchSettingsSection('security', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span>Security</span>
+                        </button>
+                        <button type="button" class="settings-nav-btn" onclick="switchSettingsSection('notifications', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                            <span>Notifications</span>
+                        </button>
+                        <button type="button" class="settings-nav-btn" onclick="switchSettingsSection('preferences', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            <span>Preferences</span>
+                        </button>
+                    </aside>
+
+                    <!-- Right Panels Container -->
+                    <div class="settings-panel">
+                        
+                        <!-- ==============================================
+                             1. PROFILE SECTION
+                             ============================================== -->
+                        <div id="section-profile" class="settings-tab-pane">
+                            <!-- Hero Profile Card -->
+                            <div class="content-card" style="margin-bottom: 24px;">
+                                <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+                                    <div id="profile-avatar-large" style="width:72px; height:72px; border-radius:20px; background:linear-gradient(135deg, #2563EB, #1D4ED8); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; box-shadow: 0 8px 16px rgba(37,99,235,0.25);">
+                                        VB
+                                    </div>
+                                    <div style="flex:1;">
+                                        <h2 id="profile-name-text" style="font-size:22px; font-weight:800; color:var(--vb-text-navy); margin:0 0 4px;">Loading…</h2>
+                                        <div style="font-size:13px; color:var(--vb-text-muted);">
+                                            Account <span id="profile-acc-text" class="font-id" style="color:var(--vb-primary);">•••• •••• •••• ••••</span> · <span style="color:var(--vb-success); font-weight:700;">● Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Personal Information -->
+                            <section class="content-card" style="margin-bottom: 24px;">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h3 class="content-card-title">Personal Details</h3>
+                                        <p class="content-card-subtitle">Your identity attributes associated with this bank account.</p>
+                                    </div>
+                                    <div>
+                                        <button type="button" id="edit-personal-btn" class="btn-secondary" style="padding:6px 14px; font-size:12px;" onclick="toggleEditPersonal(true)">Edit</button>
+                                        <button type="button" id="save-personal-btn" class="btn-primary hidden" style="padding:6px 14px; font-size:12px;" onclick="savePersonal()">Save</button>
+                                        <button type="button" id="cancel-personal-btn" class="btn-secondary hidden" style="padding:6px 14px; font-size:12px;" onclick="toggleEditPersonal(false)">Cancel</button>
+                                    </div>
+                                </div>
+
+                                <div id="view-personal-pane" style="display:flex; flex-direction:column; gap:12px;">
+                                    <div class="dl-row"><dt>Username</dt><dd id="view-username">—</dd></div>
+                                    <div class="dl-row"><dt>Gender</dt><dd id="view-gender">—</dd></div>
+                                </div>
+
+                                <div id="edit-personal-form" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+                                    <div>
+                                        <label class="spec-label" style="display:block; margin-bottom:6px;">Username</label>
+                                        <input type="text" id="prof-username" class="currency-text-input" style="font-size:14px; font-weight:600; padding:10px 14px;" readonly>
+                                        <span style="font-size:12px; color:var(--vb-text-muted); margin-top:4px; display:block;">Username is your permanent sign-in identity.</span>
+                                    </div>
+                                    <div>
+                                        <label class="spec-label" style="display:block; margin-bottom:6px;">Gender</label>
+                                        <select id="gender" class="currency-text-input" style="font-size:14px; font-weight:600; padding:10px 14px;">
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Contact Details -->
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h3 class="content-card-title">Contact Information</h3>
+                                        <p class="content-card-subtitle">Direct communication channels for alerts and statements.</p>
+                                    </div>
+                                    <div>
+                                        <button type="button" id="edit-contact-btn" class="btn-secondary" style="padding:6px 14px; font-size:12px;" onclick="toggleEditContact(true)">Edit</button>
+                                        <button type="button" id="save-contact-btn" class="btn-primary hidden" style="padding:6px 14px; font-size:12px;" onclick="saveContact()">Save</button>
+                                        <button type="button" id="cancel-contact-btn" class="btn-secondary hidden" style="padding:6px 14px; font-size:12px;" onclick="toggleEditContact(false)">Cancel</button>
+                                    </div>
+                                </div>
+
+                                <div id="view-contact-pane" style="display:flex; flex-direction:column; gap:12px;">
+                                    <div class="dl-row"><dt>Email Address</dt><dd id="view-email">—</dd></div>
+                                    <div class="dl-row"><dt>Phone Number</dt><dd id="view-phone">—</dd></div>
+                                </div>
+
+                                <div id="edit-contact-form" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+                                    <div>
+                                        <label class="spec-label" style="display:block; margin-bottom:6px;">Email Address</label>
+                                        <input type="email" id="prof-email" class="currency-text-input" style="font-size:14px; font-weight:600; padding:10px 14px;">
+                                    </div>
+                                    <div>
+                                        <label class="spec-label" style="display:block; margin-bottom:6px;">Phone Number</label>
+                                        <input type="tel" id="prof-phone" class="currency-text-input" style="font-size:14px; font-weight:600; padding:10px 14px;">
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- ==============================================
+                             2. APPEARANCE (THEME: LIGHT / DARK / SYSTEM)
+                             ============================================== -->
+                        <div id="section-appearance" class="settings-tab-pane hidden">
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h2 class="content-card-title">Theme &amp; Appearance</h2>
+                                        <p class="content-card-subtitle">Choose your preferred visual mode for the VirtualBank interface.</p>
+                                    </div>
+                                </div>
+
+                                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:24px;">
+                                    <!-- Light Mode Card -->
+                                    <div class="payment-method-card" id="theme-card-light" onclick="selectThemeMode('light')" style="flex-direction:column; align-items:flex-start; padding:20px;">
+                                        <div style="width:36px; height:36px; border-radius:10px; background:#EFF6FF; color:#2563EB; display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:18px;">
+                                            ☀
+                                        </div>
+                                        <strong style="font-size:15px; color:var(--vb-text-navy);">Light Mode</strong>
+                                        <span style="font-size:12px; color:var(--vb-text-muted); margin-top:2px;">Clean fintech aesthetic (#F6F8FC).</span>
+                                    </div>
+
+                                    <!-- Dark Mode Card -->
+                                    <div class="payment-method-card" id="theme-card-dark" onclick="selectThemeMode('dark')" style="flex-direction:column; align-items:flex-start; padding:20px;">
+                                        <div style="width:36px; height:36px; border-radius:10px; background:#111F33; color:#60A5FA; display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:18px;">
+                                            🌙
+                                        </div>
+                                        <strong style="font-size:15px; color:var(--vb-text-navy);">Dark Mode</strong>
+                                        <span style="font-size:12px; color:var(--vb-text-muted); margin-top:2px;">Deep navy fintech (#07111F).</span>
+                                    </div>
+
+                                    <!-- System Sync Card -->
+                                    <div class="payment-method-card" id="theme-card-system" onclick="selectThemeMode('system')" style="flex-direction:column; align-items:flex-start; padding:20px;">
+                                        <div style="width:36px; height:36px; border-radius:10px; background:#F1F5F9; color:#64748B; display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:18px;">
+                                            💻
+                                        </div>
+                                        <strong style="font-size:15px; color:var(--vb-text-navy);">System Sync</strong>
+                                        <span style="font-size:12px; color:var(--vb-text-muted); margin-top:2px;">Match OS display setting automatically.</span>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- ==============================================
+                             3. SECURITY SETTINGS SECTION
+                             ============================================== -->
+                        <div id="section-security" class="settings-tab-pane hidden">
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h2 class="content-card-title">Change Password</h2>
+                                        <p class="content-card-subtitle">Ensure your account uses a strong, unique password.</p>
+                                    </div>
+                                </div>
+
+                                <form id="pwd-change-form" onsubmit="savePassword(event)" style="display:flex; flex-direction:column; gap:18px; max-width:480px;">
+                                    <div>
+                                        <label class="spec-label" for="new-password" style="display:block; margin-bottom:6px;">New Password</label>
+                                        <input type="password" id="new-password" class="currency-text-input" style="font-size:14px; font-weight:600; padding:10px 14px;" required minlength="6" placeholder="Enter new password">
+                                    </div>
+                                    <div>
+                                        <label class="spec-label" for="confirm-password" style="display:block; margin-bottom:6px;">Confirm New Password</label>
+                                        <input type="password" id="confirm-password" class="currency-text-input" style="font-size:14px; font-weight:600; padding:10px 14px;" required minlength="6" placeholder="Re-enter new password">
+                                    </div>
+                                    <button type="submit" class="btn-primary" style="width:fit-content; padding:10px 24px;">Update Password</button>
+                                </form>
+                            </section>
+                        </div>
+
+                        <!-- ==============================================
+                             4. NOTIFICATIONS PREFERENCES SECTION
+                             ============================================== -->
+                        <div id="section-notifications" class="settings-tab-pane hidden">
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h2 class="content-card-title">Notification Preferences</h2>
+                                        <p class="content-card-subtitle">Choose the frequency and channels for banking notifications.</p>
+                                    </div>
+                                </div>
+
+                                <div style="display:flex; flex-direction:column; gap:18px;">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--vb-border-light);">
+                                        <div>
+                                            <strong style="display:block; font-size:15px; color:var(--vb-text-navy);">Transaction Alerts</strong>
+                                            <span style="font-size:13px; color:var(--vb-text-muted);">Real-time debit, credit and transfer push notifications.</span>
+                                        </div>
+                                        <label class="vb-switch">
+                                            <input type="checkbox" id="pref-tx-alerts" checked onchange="updatePreference('txAlerts', this.checked)">
+                                            <span class="vb-switch-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--vb-border-light);">
+                                        <div>
+                                            <strong style="display:block; font-size:15px; color:var(--vb-text-navy);">Security Alerts</strong>
+                                            <span style="font-size:13px; color:var(--vb-text-muted);">High-priority notices for new device sign-ins and PIN changes.</span>
+                                        </div>
+                                        <label class="vb-switch">
+                                            <input type="checkbox" id="pref-sec-alerts" checked onchange="updatePreference('secAlerts', this.checked)">
+                                            <span class="vb-switch-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                                        <div>
+                                            <strong style="display:block; font-size:15px; color:var(--vb-text-navy);">Promotional &amp; Product Updates</strong>
+                                            <span style="font-size:13px; color:var(--vb-text-muted);">News regarding new banking tiers and investment opportunities.</span>
+                                        </div>
+                                        <label class="vb-switch">
+                                            <input type="checkbox" id="pref-promo-alerts" onchange="updatePreference('promoAlerts', this.checked)">
+                                            <span class="vb-switch-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- ==============================================
+                             5. ACCOUNT PREFERENCES (LANGUAGE, CURRENCY)
+                             ============================================== -->
+                        <div id="section-preferences" class="settings-tab-pane hidden">
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h2 class="content-card-title">Localization &amp; Currency</h2>
+                                        <p class="content-card-subtitle">Set regional preferences for your dashboard ledger.</p>
+                                    </div>
+                                </div>
+
+                                <div style="display:flex; flex-direction:column; gap:20px; max-width:480px;">
+                                    <div>
+                                        <label class="spec-label" style="display:block; margin-bottom:6px;">Display Language</label>
+                                        <select id="pref-language" class="currency-text-input" style="font-size:14px; font-weight:600; padding:10px 14px;" onchange="updatePreference('lang', this.value)">
+                                            <option value="en" selected>English (India) - en-IN</option>
+                                            <option value="hi">हिन्दी (Hindi)</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="spec-label" style="display:block; margin-bottom:6px;">Base Currency</label>
+                                        <select class="currency-text-input" style="font-size:14px; font-weight:600; padding:10px 14px;" onchange="showToast('Base ledger currency is fixed to INR.', 'info')">
+                                            <option value="INR" selected>Indian Rupee (INR - ₹)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script>
+        requireCustomer();
+        injectAppShell('profile');
+
+        let profileData = {};
+
+        function switchSettingsSection(sectionId, btn) {
+            document.querySelectorAll('.settings-nav-btn').forEach(b => b.classList.remove('is-active'));
+            document.querySelectorAll('.settings-tab-pane').forEach(p => p.classList.add('hidden'));
+
+            if (btn) btn.classList.add('is-active');
+            const target = document.getElementById('section-' + sectionId);
+            if (target) target.classList.remove('hidden');
+
+            const url = new URL(window.location);
+            url.hash = sectionId;
+            window.history.replaceState({}, '', url);
+        }
+
+        function toggleEditPersonal(isEditing) {
+            document.getElementById('view-personal-pane').classList.toggle('hidden', isEditing);
+            document.getElementById('edit-personal-form').classList.toggle('hidden', !isEditing);
+            document.getElementById('edit-personal-btn').classList.toggle('hidden', isEditing);
+            document.getElementById('save-personal-btn').classList.toggle('hidden', !isEditing);
+            document.getElementById('cancel-personal-btn').classList.toggle('hidden', !isEditing);
+        }
+
+        function toggleEditContact(isEditing) {
+            document.getElementById('view-contact-pane').classList.toggle('hidden', isEditing);
+            document.getElementById('edit-contact-form').classList.toggle('hidden', !isEditing);
+            document.getElementById('edit-contact-btn').classList.toggle('hidden', isEditing);
+            document.getElementById('save-contact-btn').classList.toggle('hidden', !isEditing);
+            document.getElementById('cancel-contact-btn').classList.toggle('hidden', !isEditing);
+        }
+
+        async function savePersonal() {
+            const gender = document.getElementById('gender').value;
+            try {
+                const res = await apiFetch('/users/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ gender })
+                });
+                if (res.success) {
+                    showToast('Personal details updated.', 'success');
+                    document.getElementById('view-gender').textContent = gender;
+                    toggleEditPersonal(false);
+                }
+            } catch (err) {
+                showToast(err.message || 'Update failed.', 'error');
+            }
+        }
+
+        async function saveContact() {
+            const email = document.getElementById('prof-email').value.trim();
+            const phone = document.getElementById('prof-phone').value.trim();
+            try {
+                const res = await apiFetch('/users/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ email, phone })
+                });
+                if (res.success) {
+                    showToast('Contact details updated.', 'success');
+                    document.getElementById('view-email').textContent = email || '—';
+                    document.getElementById('view-phone').textContent = phone || '—';
+                    toggleEditContact(false);
+                }
+            } catch (err) {
+                showToast(err.message || 'Update failed.', 'error');
+            }
+        }
+
+        async function savePassword(e) {
+            e.preventDefault();
+            const np = document.getElementById('new-password').value;
+            const cp = document.getElementById('confirm-password').value;
+            if (np !== cp) {
+                showToast('Passwords do not match.', 'error');
+                return;
+            }
+            try {
+                const res = await apiFetch('/users/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ password: np })
+                });
+                if (res.success) {
+                    showToast('Password changed successfully.', 'success');
+                    document.getElementById('pwd-change-form').reset();
+                }
+            } catch (err) {
+                showToast(err.message || 'Password update failed.', 'error');
+            }
+        }
+
+        function selectThemeMode(mode) {
+            document.querySelectorAll('#section-appearance .payment-method-card').forEach(c => c.classList.remove('is-active'));
+            const card = document.getElementById('theme-card-' + mode);
+            if (card) card.classList.add('is-active');
+
+            if (mode === 'system') {
+                const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                applyTheme(isDark ? 'dark' : 'light');
+            } else {
+                applyTheme(mode);
+            }
+        }
+
+        async function loadProfile() {
+            try {
+                const [userRes, accRes] = await Promise.all([
+                    apiFetch('/users/profile').catch(() => ({})),
+                    apiFetch('/accounts').catch(() => ({}))
+                ]);
+
+                if (userRes.success && userRes.data) {
+                    const u = userRes.data;
+                    profileData = u;
+                    const fullName = u.fullName || u.username || getUsername() || 'Account Holder';
+                    document.getElementById('profile-name-text').textContent = fullName.toUpperCase();
+                    document.getElementById('view-username').textContent = u.username || '—';
+                    document.getElementById('prof-username').value = u.username || '';
+                    document.getElementById('view-gender').textContent = u.gender || '—';
+                    document.getElementById('gender').value = u.gender || 'Male';
+                    document.getElementById('view-email').textContent = u.email || '—';
+                    document.getElementById('prof-email').value = u.email || '';
+                    document.getElementById('view-phone').textContent = u.phone || '—';
+                    document.getElementById('prof-phone').value = u.phone || '';
+
+                    const initials = fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'VB';
+                    document.getElementById('profile-avatar-large').textContent = initials;
+                }
+
+                if (accRes.success && accRes.data) {
+                    const acc = accRes.data;
+                    document.getElementById('profile-acc-text').textContent = formatAccountGrouped(acc.accountNumber);
+                }
+            } catch (err) {
+                showToast('Unable to load profile data.', 'error');
+            }
+
+            // Highlight current theme
+            const currentTheme = localStorage.getItem('vb_theme') || 'light';
+            selectThemeMode(currentTheme);
+
+            // Load saved user preferences
+            loadUserPreferences();
+
+            // Check URL hash for direct tab linking
+            if (window.location.hash) {
+                const sec = window.location.hash.replace('#', '');
+                const btn = Array.from(document.querySelectorAll('.settings-nav-btn')).find(b => b.textContent.toLowerCase().includes(sec));
+                if (btn) switchSettingsSection(sec, btn);
+            }
+        }
+
+        function loadUserPreferences() {
+            try {
+                const prefs = JSON.parse(localStorage.getItem('vb_user_prefs') || '{"txAlerts":true,"secAlerts":true,"promoAlerts":false,"lang":"en"}');
+                const txEl = document.getElementById('pref-tx-alerts');
+                const secEl = document.getElementById('pref-sec-alerts');
+                const promoEl = document.getElementById('pref-promo-alerts');
+                const langEl = document.getElementById('pref-language');
+                if (txEl) txEl.checked = Boolean(prefs.txAlerts);
+                if (secEl) secEl.checked = Boolean(prefs.secAlerts);
+                if (promoEl) promoEl.checked = Boolean(prefs.promoAlerts);
+                if (langEl) langEl.value = prefs.lang || 'en';
+            } catch (_) {}
+        }
+
+        function updatePreference(key, val) {
+            try {
+                const prefs = JSON.parse(localStorage.getItem('vb_user_prefs') || '{"txAlerts":true,"secAlerts":true,"promoAlerts":false,"lang":"en"}');
+                prefs[key] = val;
+                localStorage.setItem('vb_user_prefs', JSON.stringify(prefs));
+                showToast('Settings saved successfully.', 'success');
+            } catch (_) {
+                showToast('Unable to save preference.', 'error');
+            }
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

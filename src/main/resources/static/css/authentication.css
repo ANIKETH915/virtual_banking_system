@@ -1,0 +1,1616 @@
+/* ==========================================================================
+   VirtualBank — Premium FinTech Authentication Experience
+   - Warm Ivory / Off-white textured canvas with subtle ambient banking narrative
+   - Elevated workspace container with subtle glass surface & ultra-soft shadows
+   - Asymmetric composition: Structured Left Onboarding Console + Dynamic Hero Right
+   - Scaled Hero Visual for Sign Up (326px phone + overlapping card + 4 micro chips)
+   - Compact Balanced Visual for Sign In (232px phone + 2 micro chips + backlight glow)
+   - Visible secondary Staff/Administrator access control below trust row
+   ========================================================================== */
+
+:root {
+  --vb-bg-ivory: #FAF9F5;
+  --vb-surface: #FFFFFF;
+  --vb-surface-subtle: #F8FAFC;
+  --vb-border: #E2E8F0;
+  --vb-border-light: #EDF2F7;
+  --vb-border-focus: #1D4ED8;
+  
+  --vb-text-head: #0F172A;
+  --vb-text-body: #334155;
+  --vb-text-muted: #64748B;
+  --vb-text-placeholder: #94A3B8;
+  
+  --vb-royal-blue: #1D4ED8;
+  --vb-royal-blue-hover: #1E40AF;
+  --vb-blue-accent: #2563EB;
+  --vb-indigo: #4338CA;
+  --vb-mint: #059669;
+  --vb-mint-light: #ECFDF5;
+  --vb-error: #DC2626;
+
+  --vb-shadow-workspace: 0 28px 65px -15px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.9) inset, 0 2px 8px rgba(15, 23, 42, 0.02);
+  --vb-shadow-phone: 0 28px 65px -12px rgba(15, 23, 42, 0.22), 0 6px 18px rgba(15, 23, 42, 0.08);
+  --vb-shadow-card: 0 22px 48px -10px rgba(11, 21, 40, 0.48);
+  --vb-shadow-chip: 0 8px 22px -3px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Base Page */
+.page-auth {
+  min-height: 100vh;
+  background-color: var(--vb-bg-ivory);
+  color: var(--vb-text-head);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   1. Full-Page Premium FinTech Background Environment
+   ========================================================================== */
+.auth-ambient-wrapper {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Large Blurred Gradient Circles */
+.auth-ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.auth-orb-1 {
+  top: -12%;
+  left: 6%;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.045) 0%, transparent 68%);
+  filter: blur(80px);
+}
+
+.auth-orb-2 {
+  bottom: -15%;
+  right: 8%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.04) 0%, transparent 70%);
+  filter: blur(95px);
+}
+
+.auth-orb-3 {
+  bottom: 8%;
+  left: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.035) 0%, transparent 70%);
+  filter: blur(80px);
+}
+
+/* Subtle Dotted Matrix Grid */
+.auth-grid-texture {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+
+/* Thin Curved Financial Lines */
+.auth-decor-curve {
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Very Subtle Currency Symbols Watermark */
+.auth-watermark-symbol {
+  position: absolute;
+  font-weight: 900;
+  color: #0F172A;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sym-1 {
+  top: 18%;
+  left: 3%;
+  font-size: 4rem;
+  opacity: 0.025;
+}
+
+.sym-2 {
+  bottom: 12%;
+  left: 14%;
+  font-size: 5rem;
+  opacity: 0.02;
+}
+
+.sym-3 {
+  top: 32%;
+  right: 4%;
+  font-size: 4.5rem;
+  opacity: 0.03;
+}
+
+.sym-4 {
+  top: 68%;
+  right: 18%;
+  font-size: 3rem;
+  opacity: 0.025;
+}
+
+/* Faint Abstract Security Shield & Card Watermarks - Suppressed for Authentic Human Design */
+.auth-watermark-symbol,
+.auth-watermark-shield,
+.auth-watermark-card {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. Translucent Minimal Header
+   ========================================================================== */
+.auth-minimal-header {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.45);
+}
+
+.auth-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.auth-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1D4ED8 0%, #3B82F6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.2);
+}
+
+.auth-brand-texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--vb-text-head);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.auth-brand-tagline {
+  font-size: 0.7rem;
+  color: var(--vb-text-muted);
+  font-weight: 500;
+}
+
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vb-text-body);
+  text-decoration: none;
+  padding: 0.42rem 0.95rem;
+  border-radius: 100px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.auth-back-link:hover {
+  color: var(--vb-royal-blue);
+  border-color: #BFDBFE;
+  background: #FFFFFF;
+  transform: translateX(-2px);
+}
+
+/* ==========================================================================
+   3. Viewport & Elevated Workspace Container
+   ========================================================================== */
+.auth-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.75rem 2.5rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Elevated Workspace Architecture */
+.auth-console-container {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  border-radius: 26px;
+  box-shadow: var(--vb-shadow-workspace);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Page Proportions: Sign Up vs Sign In */
+.page-register .auth-console-container {
+  max-width: 1220px;
+}
+
+.page-register .auth-console-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 700px;
+}
+
+.page-login .auth-console-container {
+  max-width: 1040px;
+}
+
+.page-login .auth-console-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 520px;
+}
+
+/* ==========================================================================
+   4. Left Form Panel — Elevated Console
+   ========================================================================== */
+.auth-form-panel {
+  padding: 2.5rem 3rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.page-login .auth-form-panel {
+  padding: 2.4rem 2.85rem 2.2rem;
+}
+
+/* Onboarding Step Progress Indicator (Sign Up) */
+.vb-auth-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.vb-prog-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+
+.vb-prog-step.active {
+  opacity: 1;
+}
+
+.vb-prog-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--vb-royal-blue);
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.vb-prog-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--vb-text-head);
+}
+
+.vb-prog-line {
+  flex: 1;
+  height: 1px;
+  background: #E2E8F0;
+  max-width: 32px;
+}
+
+/* Header Text */
+.auth-title {
+  font-size: clamp(1.6rem, 2.2vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--vb-text-head);
+  margin: 0 0 0.4rem;
+  line-height: 1.2;
+}
+
+.auth-subtitle {
+  font-size: 0.88rem;
+  color: var(--vb-text-muted);
+  line-height: 1.5;
+  margin: 0 0 1.25rem;
+  max-width: 440px;
+}
+
+/* 2-Column Responsive Row */
+.auth-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+/* Form Groups & Inputs */
+.auth-form-group {
+  margin-bottom: 0.85rem;
+  position: relative;
+}
+
+.auth-form-group label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 0.32rem;
+  letter-spacing: 0.01em;
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 0.88rem;
+  color: var(--vb-text-head);
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-sizing: border-box;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: inherit;
+}
+
+.auth-input::placeholder {
+  color: var(--vb-text-placeholder);
+  font-size: 0.85rem;
+}
+
+.auth-input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: var(--vb-royal-blue);
+  box-shadow: 0 0 0 3.5px rgba(29, 78, 216, 0.12);
+}
+
+.auth-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.auth-form-group.is-invalid .auth-input {
+  border-color: var(--vb-error);
+  background: #FEF2F2;
+}
+
+.auth-form-group.is-invalid .auth-input:focus {
+  box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.12);
+}
+
+.auth-error-text {
+  font-size: 0.72rem;
+  color: var(--vb-error);
+  margin: 0.25rem 0 0;
+  min-height: 1rem;
+}
+
+.auth-eye-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--vb-text-placeholder);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.auth-eye-btn:hover {
+  color: var(--vb-royal-blue);
+}
+
+.auth-eye-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ==========================================================================
+   Actions Row: Remember Me & Proper Banking Link "Forgot Password?"
+   ========================================================================== */
+.auth-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.85rem 0 1.25rem;
+  padding: 0 2px;
+}
+
+.auth-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-checkbox {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.5px solid #CBD5E1;
+  accent-color: var(--vb-royal-blue);
+  cursor: pointer;
+}
+
+.auth-checkbox-text {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+/* Proper Banking Link for Forgot Password */
+.auth-forgot-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--vb-royal-blue);
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  transition: color 0.15s ease, text-decoration 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.auth-forgot-link:hover {
+  color: var(--vb-royal-blue-hover);
+  text-decoration: underline;
+}
+
+/* Password Strength Indicator */
+.auth-strength-wrap {
+  margin-top: 0.45rem;
+  padding: 0.6rem 0.75rem;
+  background: #F8FAFC;
+  border: 1px solid #EDF2F7;
+  border-radius: 10px;
+}
+
+.auth-strength-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--vb-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.auth-strength-bar {
+  height: 4px;
+  background: #E2E8F0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.45rem;
+}
+
+.auth-strength-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.auth-strength-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.auth-strength-rules li {
+  font-size: 0.68rem;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.2s;
+}
+
+.auth-strength-rules li.ok {
+  color: var(--vb-mint);
+  font-weight: 700;
+}
+
+/* Primary Submit Button (Height ~54px, 13px radius) */
+.auth-submit-btn {
+  width: 100%;
+  height: 54px;
+  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-size: 0.94rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 22px -3px rgba(29, 78, 216, 0.32);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  font-family: inherit;
+  margin-top: 1rem;
+}
+
+.auth-submit-btn:hover {
+  background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px -3px rgba(29, 78, 216, 0.38);
+}
+
+.auth-submit-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.auth-submit-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Card Footer Link */
+.auth-card-footer {
+  margin-top: 1.1rem;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--vb-text-muted);
+}
+
+.auth-card-footer a {
+  color: var(--vb-royal-blue);
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.auth-card-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Security Trust Row with Native SVG Icons */
+.auth-trust-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid #F1F5F9;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.auth-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.auth-trust-item svg {
+  flex-shrink: 0;
+}
+
+.auth-trust-sep {
+  color: #CBD5E1;
+}
+
+/* ==========================================================================
+   Visible Premium Staff or Administrator Access Control
+   ========================================================================== */
+.auth-admin-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.auth-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  padding: 0.48rem 1.15rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1E293B;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.auth-admin-btn:hover {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+  color: var(--vb-royal-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+}
+
+.auth-admin-btn svg {
+  color: #64748B;
+  transition: color 0.2s ease;
+}
+
+.auth-admin-btn:hover svg {
+  color: var(--vb-royal-blue);
+}
+
+.page-auth.is-admin .auth-admin-btn {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: var(--vb-royal-blue);
+}
+
+.page-auth.is-admin .auth-admin-btn svg {
+  color: var(--vb-royal-blue);
+}
+
+/* Success State */
+.auth-success-card {
+  display: none;
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+.page-auth.is-opened .auth-form-inner {
+  display: none;
+}
+
+.page-auth.is-opened .auth-success-card {
+  display: block;
+}
+
+.auth-success-icon {
+  width: 58px;
+  height: 58px;
+  background: var(--vb-mint-light);
+  color: var(--vb-mint);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.2);
+}
+
+.auth-acc-display {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+  text-align: left;
+}
+
+.auth-acc-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--vb-text-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.auth-acc-num {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--vb-royal-blue);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.auth-acc-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--vb-text-body);
+  padding: 0.3rem 0;
+  border-top: 1px solid #EDF2F7;
+}
+
+/* ==========================================================================
+   5. Right Side — Product Showcase (HERO VISUAL)
+   ========================================================================== */
+.auth-scene-panel {
+  background: linear-gradient(150deg, #F8FAFC 0%, #EEF4FF 50%, #F0FDF4 100%);
+  border-left: 1px solid var(--vb-border-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft Ambient Backlight Glow Elevating the Phone Mockup */
+.auth-phone-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(99, 102, 241, 0.04) 50%, transparent 72%);
+  filter: blur(45px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Background Financial Growth Graph Behind Hero Phone */
+.auth-scene-graph-bg {
+  position: absolute;
+  top: 14%;
+  left: -8%;
+  right: -8%;
+  height: 220px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+.auth-scene-top-badge {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.auth-scene-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vb-royal-blue);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #DBEAFE;
+  padding: 4px 12px;
+  border-radius: 100px;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.04);
+}
+
+.auth-pdot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vb-mint);
+}
+
+.pulse-dot {
+  animation: pulseAnim 2s infinite ease-in-out;
+}
+
+@keyframes pulseAnim {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.7; }
+}
+
+.auth-scene-arena {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Hero Smartphone UI Mockup
+   ========================================================================== */
+.auth-phone-chassis {
+  background: #FFFFFF;
+  box-shadow: var(--vb-shadow-phone);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: phoneSubtleFloat 5s ease-in-out infinite;
+}
+
+@keyframes phoneSubtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.auth-phone-notch {
+  background: #0F172A;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.auth-phone-speaker {
+  background: #334155;
+  border-radius: 2px;
+}
+
+.auth-phone-cam {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1E293B;
+  border: 1px solid #334155;
+}
+
+.auth-phone-screen {
+  background: #FAFAFA;
+}
+
+.auth-phone-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  color: var(--vb-text-head);
+}
+
+.auth-phone-brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--vb-royal-blue);
+  font-weight: 800;
+}
+
+.auth-phone-time {
+  font-size: 0.68rem;
+  color: var(--vb-mint);
+  font-weight: 700;
+  background: #ECFDF5;
+  padding: 1px 7px;
+  border-radius: 100px;
+}
+
+/* Balance Hero Card inside Phone */
+.auth-phone-bal-card {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-phone-bal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.auth-phone-bal-label {
+  font-weight: 700;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.auth-phone-bal-cur {
+  font-size: 0.65rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #93C5FD;
+}
+
+.auth-phone-bal-amt {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.auth-phone-bal-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.auth-phone-bal-tag {
+  color: #34D399;
+  font-weight: 700;
+}
+
+/* Mini Quick Actions inside Phone */
+.auth-phone-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 0.85rem;
+}
+
+.auth-paction-btn {
+  background: #FFFFFF;
+  border: 1px solid #F1F5F9;
+  border-radius: 8px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.auth-paction-icon {
+  font-size: 0.72rem;
+  color: var(--vb-royal-blue);
+}
+
+.auth-phone-sec-title {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vb-text-muted);
+}
+
+/* Phone Micro-Transactions List */
+.auth-phone-txs {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-ptx-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #F1F5F9;
+}
+
+.auth-ptx-left {
+  display: flex;
+  align-items: center;
+}
+
+.auth-ptx-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.ptx-av-blue { background: #EFF6FF; color: #1D4ED8; }
+.ptx-av-amber { background: #FEF3C7; color: #D97706; }
+.ptx-av-mint { background: #ECFDF5; color: #059669; }
+
+.auth-ptx-name {
+  font-weight: 700;
+  color: var(--vb-text-head);
+  display: block;
+  line-height: 1.15;
+}
+
+.auth-ptx-meta {
+  color: var(--vb-text-muted);
+}
+
+.auth-ptx-amt {
+  font-weight: 800;
+}
+
+.ptx-plus { color: var(--vb-mint); }
+.ptx-minus { color: var(--vb-text-head); }
+
+.auth-phone-bottom-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--vb-text-muted);
+  font-weight: 600;
+}
+
+.auth-phone-prot-chip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--vb-mint);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   VirtualBank Virtual Debit Card (Naturally Overlapping Bottom Right)
+   ========================================================================== */
+.auth-overlap-card {
+  position: absolute;
+  background: linear-gradient(135deg, #091428 0%, #172554 60%, #0F172A 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: var(--vb-shadow-card);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotate(-3.5deg);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+  animation: cardSubtleFloat 5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+@keyframes cardSubtleFloat {
+  0%, 100% { transform: rotate(-3.5deg) translateY(0); }
+  50% { transform: rotate(-2.5deg) translateY(-4px); }
+}
+
+.auth-overlap-card:hover {
+  transform: rotate(-1deg) translateY(-6px);
+}
+
+.auth-card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.auth-card-brand-name {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.auth-card-badge-txt {
+  font-weight: 800;
+  color: #60A5FA;
+  letter-spacing: 0.06em;
+}
+
+.auth-card-mid-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.auth-card-chip {
+  background: linear-gradient(135deg, #FDE047 0%, #CA8A04 100%);
+  border-radius: 2.5px;
+}
+
+.auth-card-contactless {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.auth-card-pan {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.auth-card-bot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.auth-card-lbl {
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.auth-card-holder, .auth-card-exp {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Floating Micro UI Elements (Notification Chips)
+   ========================================================================== */
+.auth-float-ui {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  border-radius: 100px;
+  box-shadow: var(--vb-shadow-chip);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--vb-text-head);
+  z-index: 3;
+  animation: badgeFloat 4s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.auth-chip-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.chip-icon-mint { background: #ECFDF5; color: #059669; }
+.chip-icon-green { background: #ECFDF5; color: #10B981; }
+.chip-icon-shield { background: #EFF6FF; color: #1D4ED8; }
+
+.auth-chip-bold {
+  color: #059669;
+  font-weight: 800;
+}
+
+.auth-chip-sub {
+  color: #64748B;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.auth-scene-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 0.72rem;
+  color: var(--vb-text-muted);
+  font-weight: 600;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* ==========================================================================
+   PAGE-SPECIFIC SCALE 1: SIGN UP (LARGE HERO COMPOSITION ~326px wide phone)
+   ========================================================================== */
+.page-register .auth-scene-panel {
+  padding: 2.85rem 2.4rem 2.25rem;
+}
+
+.page-register .auth-scene-top-badge {
+  margin-bottom: 1.6rem;
+}
+
+.page-register .auth-scene-arena {
+  max-width: 440px;
+  margin: 1rem auto 2.2rem;
+}
+
+.page-register .auth-phone-chassis {
+  width: 326px;
+  min-height: 600px;
+  border-radius: 38px;
+  border: 6px solid #0F172A;
+}
+
+.page-register .auth-phone-notch {
+  height: 20px;
+}
+
+.page-register .auth-phone-speaker {
+  width: 46px;
+  height: 3.5px;
+}
+
+.page-register .auth-phone-screen {
+  padding: 1.15rem 1.25rem 1.35rem;
+}
+
+.page-register .auth-phone-bar {
+  font-size: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.page-register .auth-phone-bal-card {
+  border-radius: 15px;
+  padding: 1.05rem 1.15rem;
+  margin-bottom: 0.85rem;
+}
+
+.page-register .auth-phone-bal-label {
+  font-size: 0.65rem;
+}
+
+.page-register .auth-phone-bal-amt {
+  font-size: 1.52rem;
+  margin: 0.25rem 0;
+}
+
+.page-register .auth-phone-bal-sub {
+  font-size: 0.68rem;
+}
+
+.page-register .auth-phone-sec-title {
+  font-size: 0.74rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-register .auth-phone-txs {
+  gap: 0.55rem;
+  margin-bottom: 0.95rem;
+}
+
+.page-register .auth-ptx-row {
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.page-register .auth-ptx-left {
+  gap: 8px;
+}
+
+.page-register .auth-ptx-name {
+  font-size: 0.82rem;
+}
+
+.page-register .auth-ptx-meta {
+  font-size: 0.66rem;
+}
+
+.page-register .auth-ptx-amt {
+  font-size: 0.84rem;
+}
+
+.page-register .auth-phone-bottom-status {
+  padding-top: 0.75rem;
+  font-size: 0.74rem;
+  border-top: 1px solid #EDF2F7;
+}
+
+.page-register .auth-overlap-card {
+  right: -26px;
+  bottom: 18px;
+  width: 245px;
+  height: 148px;
+  border-radius: 15px;
+  padding: 0.9rem 1.05rem;
+}
+
+.page-register .auth-card-brand-name {
+  font-size: 0.84rem;
+}
+
+.page-register .auth-card-badge-txt {
+  font-size: 0.64rem;
+}
+
+.page-register .auth-card-chip {
+  width: 26px;
+  height: 18px;
+  margin: 0.2rem 0;
+}
+
+.page-register .auth-card-pan {
+  font-size: 0.88rem;
+}
+
+.page-register .auth-card-holder, .page-register .auth-card-exp {
+  font-size: 0.75rem;
+}
+
+.page-register .auth-float-ui {
+  padding: 5px 12px;
+  font-size: 0.74rem;
+}
+
+.page-register .float-top-left {
+  top: -14px;
+  left: -24px;
+  color: var(--vb-mint);
+}
+
+.page-register .float-top-right {
+  top: 24px;
+  right: -24px;
+  animation-delay: 1.5s;
+  color: var(--vb-royal-blue);
+}
+
+.page-register .float-mid-right {
+  top: 190px;
+  right: -32px;
+  animation-delay: 2.2s;
+  padding: 6px 14px;
+}
+
+.page-register .float-bot-left {
+  bottom: 25px;
+  left: -22px;
+  animation-delay: 3s;
+  color: #4F46E5;
+}
+
+/* ==========================================================================
+   PAGE-SPECIFIC SCALE 2: SIGN IN (COMPACT HERO COMPOSITION ~232px wide phone)
+   ========================================================================== */
+.page-login .auth-scene-panel {
+  padding: 2.4rem 2rem 2rem;
+  background: linear-gradient(150deg, rgba(248, 250, 252, 0.9) 0%, rgba(238, 242, 255, 0.6) 50%, rgba(240, 253, 244, 0.4) 100%);
+}
+
+.page-login .auth-scene-graph-bg {
+  height: 130px;
+  opacity: 0.12;
+}
+
+.page-login .auth-scene-top-badge {
+  margin-bottom: 1.25rem;
+}
+
+.page-login .auth-scene-arena {
+  max-width: 320px;
+  margin: 0.5rem auto 1.5rem;
+}
+
+/* Sign In Compact Phone: 232px width x ~465px height */
+.page-login .auth-phone-chassis {
+  width: 232px;
+  min-height: 460px;
+  border-radius: 28px;
+  border: 4.5px solid #0F172A;
+}
+
+.page-login .auth-phone-notch {
+  height: 13px;
+}
+
+.page-login .auth-phone-speaker {
+  width: 32px;
+  height: 2.5px;
+}
+
+.page-login .auth-phone-screen {
+  padding: 0.8rem 0.9rem 1rem;
+}
+
+.page-login .auth-phone-bar {
+  font-size: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.page-login .auth-phone-bal-card {
+  border-radius: 11px;
+  padding: 0.75rem 0.85rem;
+  margin-bottom: 0.7rem;
+}
+
+.page-login .auth-phone-bal-label {
+  font-size: 0.58rem;
+}
+
+.page-login .auth-phone-bal-amt {
+  font-size: 1.18rem;
+  margin: 0.15rem 0;
+}
+
+.page-login .auth-phone-bal-type {
+  font-size: 0.62rem;
+  margin-top: 0.15rem;
+}
+
+.page-login .auth-phone-sec-title {
+  font-size: 0.64rem;
+  margin-bottom: 0.35rem;
+}
+
+.page-login .auth-phone-txs {
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.page-login .auth-ptx-row {
+  border-radius: 7px;
+  padding: 0.38rem 0.55rem;
+  font-size: 0.68rem;
+}
+
+.page-login .auth-ptx-left {
+  gap: 5px;
+}
+
+.page-login .auth-ptx-name {
+  font-size: 0.7rem;
+}
+
+.page-login .auth-ptx-meta {
+  font-size: 0.58rem;
+}
+
+.page-login .auth-ptx-amt {
+  font-size: 0.7rem;
+}
+
+.page-login .auth-phone-bottom-status {
+  padding-top: 0.5rem;
+  font-size: 0.62rem;
+  border-top: 1px solid #EDF2F7;
+}
+
+/* Overlapping Virtual Card for Sign In */
+.page-login .auth-overlap-card {
+  right: -16px;
+  bottom: 12px;
+  width: 185px;
+  height: 112px;
+  border-radius: 11px;
+  padding: 0.68rem 0.82rem;
+}
+
+.page-login .auth-card-brand-name {
+  font-size: 0.68rem;
+}
+
+.page-login .auth-card-badge-txt {
+  font-size: 0.52rem;
+}
+
+.page-login .auth-card-chip {
+  width: 19px;
+  height: 13px;
+  margin: 0.15rem 0;
+}
+
+.page-login .auth-card-pan {
+  font-size: 0.68rem;
+}
+
+.page-login .auth-card-bot-row {
+  font-size: 0.52rem;
+}
+
+.page-login .auth-card-holder {
+  font-size: 0.62rem;
+}
+
+.page-login .auth-float-ui {
+  padding: 4px 10px;
+  font-size: 0.66rem;
+}
+
+.page-login .float-top-right {
+  top: 15px;
+  right: -14px;
+  color: var(--vb-royal-blue);
+}
+
+.page-login .float-bot-right {
+  bottom: -10px;
+  right: 15px;
+  color: #4F46E5;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .auth-console-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .auth-form-panel {
+    padding: 2.25rem 2rem;
+  }
+
+  .auth-scene-panel {
+    border-left: none;
+    border-top: 1px solid var(--vb-border-light);
+    padding: 2.5rem 1.5rem;
+  }
+
+  .auth-scene-arena {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-row-2col {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-viewport {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .auth-form-panel {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .page-register .auth-phone-chassis {
+    width: 280px;
+    min-height: 520px;
+  }
+
+  .page-register .auth-overlap-card {
+    width: 200px;
+    height: 120px;
+    right: -10px;
+    bottom: 10px;
+  }
+
+  .float-mid-right {
+    display: none;
+  }
+}
