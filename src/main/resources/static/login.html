@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="description" content="VirtualBank is an educational banking simulation and portfolio project developed for learning and software engineering demonstration purposes.">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,10 @@
     <link rel="stylesheet" href="css/authentication.css?v=vb35">
 </head>
 <body class="page-auth page-login">
+    <!-- Educational Demonstration Notice Banner -->
+    <div class="vb-demo-disclaimer-banner" role="region" aria-label="Educational Demonstration Notice" style="background-color: #f1f5f9; border-bottom: 1px solid #cbd5e1; padding: 10px 16px; font-size: 13px; color: #334155; line-height: 1.5; text-align: center; position: relative; z-index: 100;">
+        <strong style="color: #0f172a; font-weight: 600;">Educational Demonstration Notice:</strong> VirtualBank is an academic banking simulation and portfolio project. It is <strong>NOT</strong> a real financial institution. Do not enter real banking credentials, real credit-card information, or actual financial data.
+    </div>
     <a class="skip-link" href="#login-form">Skip to sign in</a>
 
     <!-- Premium Full-Page Fintech Ambient Environment -->
@@ -91,7 +96,7 @@
                 <!-- Left: Form Column -->
                 <section class="auth-form-panel" aria-labelledby="login-heading">
                     <h1 id="login-heading" class="auth-title">Welcome Back</h1>
-                    <p class="auth-subtitle">Sign in securely to manage your money, payments and digital account.</p>
+                    <p class="auth-subtitle">Sign in to your educational simulation account. (Do not enter real banking credentials).</p>
 
                     <form id="login-form" novalidate>
                         <!-- Email or Username Field -->
@@ -322,7 +327,7 @@
             if (loginSubtitle) {
                 loginSubtitle.textContent = active 
                     ? 'Sign in with privileged credentials to access administrative systems.' 
-                    : 'Sign in securely to manage your money, payments and digital account.';
+                    : 'Sign in to your educational simulation account. (Do not enter real banking credentials).';
             }
             if (adminText) {
                 adminText.textContent = active ? 'Switch to Customer Sign In' : 'Staff or Administrator Access';
