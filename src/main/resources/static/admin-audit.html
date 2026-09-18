@@ -4,11 +4,11 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System Ledger — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
-    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb600">
+    <title>Audit Logs — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb900">
 </head>
 <body class="page-bank">
     <!-- Master Admin Shell -->
@@ -28,16 +28,16 @@
             <main id="main-content" class="dashboard-page">
                 <div class="page-header-row">
                     <div class="page-header-text">
-                        <div class="admin-kicker">Financial Audit &amp; Compliance</div>
+                        <div class="admin-kicker">VirtualBank Admin</div>
                         <h1 class="page-title">System Ledger Statement</h1>
-                        <p class="page-subtitle">General banking ledger, double-entry audit statement, and transaction reconciliation history.</p>
+                        <p class="page-subtitle">Project ledger and transaction history.</p>
                     </div>
                 </div>
 
                 <article class="ops-stmt">
                     <header class="ops-letter">
                         <div>
-                            <p class="house">VirtualBank Official Audit Ledger</p>
+                            <p class="house">VirtualBank Ledger</p>
                             <h1>Comprehensive Statement</h1>
                             <p id="led-period" style="margin:0.5rem 0 0; font-size:0.85rem; color:var(--muted);">Statement period — Loading…</p>
                         </div>
@@ -71,8 +71,8 @@
         </div>
     </div>
 
-    <script src="js/banking-api-client.js?v=vb6"></script>
-    <script src="js/admin-operations.js?v=vb6"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
+    <script src="js/admin-operations.js?v=vb900"></script>
     <script>
         requireAdmin();
         injectOpsShell('audit');

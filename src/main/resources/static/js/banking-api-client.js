@@ -508,6 +508,7 @@ function injectAppShell(activePage) {
                 </button>
                 <div class="topbar-heading">
                     <h1 class="topbar-page-title bk-page-title">${pageTitle}</h1>
+                    <span class="vb-sim-chip">Educational Simulation</span>
                 </div>
             </div>
 
@@ -551,7 +552,7 @@ function injectAppShell(activePage) {
                         <div class="profile-avatar bk-avatar">${avatarInitials}</div>
                         <div class="profile-info bk-profile-details" style="text-align:left;">
                             <span class="profile-name bk-profile-name">${username}</span>
-                            <span class="profile-role bk-profile-role">Savings Account</span>
+                            <span class="profile-role bk-profile-role">Customer</span>
                         </div>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <polyline points="6 9 12 15 18 9"></polyline>
@@ -561,7 +562,7 @@ function injectAppShell(activePage) {
                     <div id="user-dropdown-card" class="user-dropdown-card hidden">
                         <div class="user-dropdown-header">
                             <div style="font-weight:700; color:var(--vb-text-navy); font-size:14px;">${fullName}</div>
-                            <div style="font-size:12px; color:var(--vb-text-muted);">@${username} · Digital Savings</div>
+                            <div style="font-size:12px; color:var(--vb-text-muted);">@${username}</div>
                         </div>
                         <a href="profile.html" target="_self" class="user-dropdown-item">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -606,7 +607,7 @@ function injectAppShell(activePage) {
                     </div>
                     <div class="brand-text bk-brand-text">
                         <span class="brand-title bk-brand-title">VirtualBank</span>
-                        <span class="brand-tagline bk-brand-tagline">Digital Banking</span>
+                        <span class="brand-tagline bk-brand-tagline">Full-Stack Banking System</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn bk-sidebar-close" onclick="closeNavDrawer()" aria-label="Close navigation menu">

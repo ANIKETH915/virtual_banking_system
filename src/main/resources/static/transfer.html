@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transfer — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
 </head>
 <body class="page-bank">
     <!-- Master Dashboard Shell -->
@@ -29,7 +29,7 @@
                 <div class="page-header-row">
                     <div class="page-header-text">
                         <h1 class="page-title">Send Money</h1>
-                        <p class="page-subtitle">Transfer funds instantly and securely to any VirtualBank account or beneficiary.</p>
+                        <p class="page-subtitle">Transfer funds between VirtualBank accounts.</p>
                     </div>
                     <div class="page-header-actions">
                         <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
@@ -161,7 +161,7 @@
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">Speed</span>
-                                <span class="summary-value">Instant (IMPS)</span>
+                                <span class="summary-value">Instant transfer</span>
                             </div>
                             <div class="summary-divider"></div>
                             <div class="summary-row">
@@ -203,7 +203,7 @@
                             <div class="tf-review-row"><span>From</span><strong id="rev-from">—</strong></div>
                             <div class="tf-review-row"><span>Beneficiary</span><strong id="rev-to">—</strong></div>
                             <div class="tf-review-row"><span>Transfer Amount</span><strong id="rev-amount" class="font-amount" style="font-size: 20px; color: var(--vb-primary);">₹0.00</strong></div>
-                            <div class="tf-review-row"><span>Transfer Mode</span><strong>Instant IMPS (24x7)</strong></div>
+                            <div class="tf-review-row"><span>Transfer Mode</span><strong>Internal ledger transfer</strong></div>
                             <div class="tf-review-row"><span>Note</span><strong id="rev-desc">—</strong></div>
                         </div>
 
@@ -227,7 +227,7 @@
                         <div style="background: var(--vb-surface-secondary); border: 1px solid var(--vb-border); border-radius: var(--vb-radius-md); padding: 18px; text-align: left; margin-bottom: 28px;">
                             <div class="tf-rcpt-row"><span>Transaction Reference</span><strong id="succ-ref" class="font-id">—</strong></div>
                             <div class="tf-rcpt-row"><span>Date &amp; Time</span><strong id="succ-date">—</strong></div>
-                            <div class="tf-rcpt-row"><span>Payment Channel</span><strong>VirtualBank Instant IMPS</strong></div>
+                            <div class="tf-rcpt-row"><span>Payment Channel</span><strong>VirtualBank Ledger</strong></div>
                             <div class="tf-rcpt-row"><span>Transfer Status</span><span class="status-badge-complete">Completed</span></div>
                         </div>
 
@@ -241,7 +241,7 @@
         </div>
     </div>
 
-    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
     <script>
         requireCustomer();
         injectAppShell('transfer');

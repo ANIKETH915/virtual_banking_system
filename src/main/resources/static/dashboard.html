@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
 </head>
 <body class="page-bank">
     <!-- Master Dashboard Shell -->
@@ -35,8 +35,8 @@
                 <!-- Welcome Greeting Header -->
                 <div class="page-header-row">
                     <div class="page-header-text">
-                        <h1 class="page-title" id="welcome-greeting">Welcome back 👋</h1>
-                        <p class="page-subtitle">Here's your financial overview and real-time account ledger for today.</p>
+                        <h1 class="page-title" id="welcome-greeting">Dashboard</h1>
+                        <p class="page-subtitle">Account overview, balances, and recent activity.</p>
                     </div>
                 </div>
 
@@ -63,7 +63,7 @@
                             </div>
                             <div class="account-brand-details">
                                 <span class="account-brand-name">VirtualBank</span>
-                                <span class="account-brand-type">Digital Savings Account · INR</span>
+                                <span class="account-brand-type">Savings Account</span>
                             </div>
                         </div>
 
@@ -99,7 +99,7 @@
 
                         <div class="account-info-block">
                             <span class="account-info-lbl">Account Tier</span>
-                            <span class="account-info-val">Digital Savings</span>
+                            <span class="account-info-val">Savings Account</span>
                         </div>
 
                         <div style="display:flex; gap:10px; align-items:center;">
@@ -169,7 +169,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">Deposit Money</h3>
-                                <p class="quick-action-desc">Add instant funds via UPI or Card.</p>
+                                <p class="quick-action-desc">Add funds to your account.</p>
                             </div>
                         </button>
 
@@ -182,7 +182,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">Withdraw Money</h3>
-                                <p class="quick-action-desc">Transfer out to linked accounts.</p>
+                                <p class="quick-action-desc">Withdraw funds from your account.</p>
                             </div>
                         </button>
 
@@ -195,7 +195,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">Send Money</h3>
-                                <p class="quick-action-desc">Instant peer-to-peer bank transfer.</p>
+                                <p class="quick-action-desc">Transfer between VirtualBank accounts.</p>
                             </div>
                         </button>
 
@@ -208,7 +208,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">View Transactions</h3>
-                                <p class="quick-action-desc">Passbook ledger & statements.</p>
+                                <p class="quick-action-desc">View transaction history.</p>
                             </div>
                         </a>
 
@@ -221,7 +221,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">Account Details</h3>
-                                <p class="quick-action-desc">Savings overview & IFSC.</p>
+                                <p class="quick-action-desc">Account specifications.</p>
                             </div>
                         </a>
 
@@ -234,7 +234,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">Virtual Cards</h3>
-                                <p class="quick-action-desc">Card controls & limits.</p>
+                                <p class="quick-action-desc">Virtual card controls.</p>
                             </div>
                         </a>
 
@@ -376,7 +376,7 @@
         </div>
     </div>
 
-    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
     <script>
         requireCustomer();
         injectAppShell('dashboard');

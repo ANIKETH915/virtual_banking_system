@@ -359,6 +359,23 @@
   max-width: 440px;
 }
 
+.auth-demo-callout {
+  margin: 0 0 1.15rem;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  max-width: 440px;
+}
+
+.auth-demo-callout strong {
+  color: #1e40af;
+  font-weight: 700;
+}
+
 /* 2-Column Responsive Row */
 .auth-row-2col {
   display: grid;

@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accounts — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
 </head>
 <body class="page-bank">
     <div class="dashboard-shell">
@@ -21,7 +21,7 @@
                 <div class="page-header-row">
                     <div class="page-header-text">
                         <h1 class="page-title">Accounts</h1>
-                        <p class="page-subtitle">Manage your VirtualBank accounts and view complete account specifications.</p>
+                        <p class="page-subtitle">Manage your VirtualBank accounts and view account specifications.</p>
                     </div>
                     <div class="page-header-actions">
                         <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
@@ -49,7 +49,7 @@
                             </div>
                             <div class="account-brand-details">
                                 <span class="account-brand-name">VirtualBank</span>
-                                <span class="account-brand-type">Digital Savings Account · INR</span>
+                                <span class="account-brand-type">Savings Account</span>
                             </div>
                         </div>
                         <div class="account-status-pill">
@@ -100,7 +100,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">Deposit Money</h3>
-                                <p class="quick-action-desc">Add funds instantly via UPI or debit card.</p>
+                                <p class="quick-action-desc">Add funds to your account.</p>
                             </div>
                         </button>
 
@@ -113,7 +113,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">Withdraw Money</h3>
-                                <p class="quick-action-desc">Transfer funds out to linked bank accounts.</p>
+                                <p class="quick-action-desc">Withdraw funds from your account.</p>
                             </div>
                         </button>
 
@@ -126,7 +126,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">Send Money</h3>
-                                <p class="quick-action-desc">Instant peer-to-peer bank-wire transfer.</p>
+                                <p class="quick-action-desc">Transfer between VirtualBank accounts.</p>
                             </div>
                         </button>
 
@@ -139,7 +139,7 @@
                             </div>
                             <div>
                                 <h3 class="quick-action-title">View Transactions</h3>
-                                <p class="quick-action-desc">Track passbook ledger and digital statements.</p>
+                                <p class="quick-action-desc">View transaction history.</p>
                             </div>
                         </a>
                     </div>
@@ -162,7 +162,7 @@
                         <div class="spec-grid-2col">
                             <div class="spec-item">
                                 <span class="spec-label">Account Type</span>
-                                <span class="spec-value">Digital Savings</span>
+                                <span class="spec-value">Savings Account</span>
                             </div>
 
                             <div class="spec-item">
@@ -194,8 +194,8 @@
                         <div style="margin-top: 20px; padding: 14px 16px; background: #F8FAFC; border: 1px solid var(--vb-border-light); border-radius: var(--vb-radius-md); display: flex; align-items: flex-start; gap: 12px;">
                             <div style="color: var(--vb-primary); font-size: 18px; margin-top: -1px;">ℹ</div>
                             <div style="font-size: 13px; color: var(--vb-text-muted); line-height: 1.45;">
-                                <strong style="color: var(--vb-text-navy); display:block; margin-bottom:2px;">Standard Domestic Tier</strong>
-                                Account limits automatically adjust after KYC validation. Funds are protected up to ₹5,00,000 via statutory deposit reserve.
+                                <strong style="color: var(--vb-text-navy); display:block; margin-bottom:2px;">Account Limits</strong>
+                                Application limits apply inside this project. These are not real bank funds, KYC verification, or deposit insurance.
                             </div>
                         </div>
                     </section>
@@ -204,17 +204,17 @@
                     <section class="content-card" aria-label="Transfer & Routing Information">
                         <div class="content-card-header">
                             <div class="content-card-title-group">
-                                <h2 class="content-card-title">Routing &amp; Transfer Details</h2>
-                                <p class="content-card-subtitle">Identifiers for domestic wires, direct deposits and settlements.</p>
+                                <h2 class="content-card-title">Routing Details</h2>
+                                <p class="content-card-subtitle">Identifiers used inside this application.</p>
                             </div>
                         </div>
 
                         <div class="spec-grid-2col">
                             <div class="spec-item">
-                                <span class="spec-label">IFSC Code</span>
+                                <span class="spec-label">Routing ID</span>
                                 <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px;">
                                     <span class="spec-value" style="font-family: 'JetBrains Mono', monospace; font-weight: 700;">VIRT0004921</span>
-                                    <button type="button" class="account-copy-btn" onclick="navigator.clipboard.writeText('VIRT0004921'); showToast('IFSC Code copied to clipboard', 'success');" title="Copy IFSC" aria-label="Copy IFSC">
+                                    <button type="button" class="account-copy-btn" onclick="navigator.clipboard.writeText('VIRT0004921'); showToast('Routing ID copied', 'success');" title="Copy routing ID" aria-label="Copy routing ID">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                         <span>Copy</span>
                                     </button>
@@ -223,17 +223,17 @@
 
                             <div class="spec-item">
                                 <span class="spec-label">Branch</span>
-                                <span class="spec-value">Digital HQ, Mumbai</span>
+                                <span class="spec-value">Digital HQ</span>
                             </div>
 
                             <div class="spec-item">
                                 <span class="spec-label">Clearing System</span>
-                                <span class="spec-value">IMPS / NEFT / RTGS</span>
+                                <span class="spec-value">Internal ledger</span>
                             </div>
 
                             <div class="spec-item">
                                 <span class="spec-label">Settlement Mode</span>
-                                <span class="spec-value">Real-Time Gross (Instant)</span>
+                                <span class="spec-value">Immediate</span>
                             </div>
 
                             <div class="spec-item">
@@ -275,7 +275,7 @@
         </div>
     </div>
 
-    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
     <script>
         requireCustomer();
         injectAppShell('account');

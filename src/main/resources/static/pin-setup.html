@@ -4,9 +4,9 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Transaction PIN — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb40">
-    <link rel="stylesheet" href="css/pin-security.css?v=vb40">
+    <title>Transaction PIN Setup — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/pin-security.css?v=vb900">
 </head>
 <body class="page-pin">
     <a class="skip-link" href="#pin-main">Skip to PIN setup</a>
@@ -64,9 +64,9 @@
             <div class="pin-brand-texts">
                 <div class="pin-brand-row">
                     <span class="pin-brand-title">VirtualBank</span>
-                    <span class="pin-brand-badge">SECURE</span>
+                    <span class="pin-brand-badge">EDU</span>
                 </div>
-                <span class="pin-brand-tagline">Transaction Authorization Engine</span>
+                <span class="pin-brand-tagline">Educational Banking Simulation</span>
             </div>
         </a>
 
@@ -91,7 +91,7 @@
                     
                     <div class="pin-kicker-pill">
                         <span class="pin-pdot"></span>
-                        <span>SECURE YOUR ACCOUNT</span>
+                        <span>TRANSACTION PIN SETUP</span>
                     </div>
 
                     <h1 id="pin-title" class="pin-main-heading">
@@ -99,7 +99,7 @@
                     </h1>
 
                     <p class="pin-main-lede" id="pin-lede">
-                        Your 4-digit PIN authorizes deposits, withdrawals and transfers. It is not your login password.
+                        This 4-digit PIN authorizes deposits, withdrawals, and transfers in the application.
                     </p>
 
                     <!-- Large Subtle Banking Security Core Card -->
@@ -107,9 +107,9 @@
                         <div class="pin-sec-header">
                             <div class="pin-sec-chip">
                                 <span class="pin-pdot pulse-dot"></span>
-                                <span>SECURE CORE</span>
+                                <span>SECURITY CORE</span>
                             </div>
-                            <span class="pin-sec-enc">256-BIT ENCRYPTED</span>
+                            <span class="pin-sec-enc">BCRYPT HASHED</span>
                         </div>
 
                         <div class="pin-sec-center">
@@ -129,8 +129,8 @@
                                 </div>
                             </div>
                             
-                            <div class="pin-sec-title">TRANSACTION PROTECTED</div>
-                            <div class="pin-sec-sub">Biometric &amp; Cryptographic Guard Active</div>
+                            <div class="pin-sec-title">TRANSACTION PIN</div>
+                            <div class="pin-sec-sub">BCrypt-hashed authorization for protected operations</div>
                         </div>
 
                         <!-- Mini Floating Virtual Debit Card Preview -->
@@ -140,22 +140,22 @@
                                 <span class="pin-mcard-pill">VIRTUAL</span>
                             </div>
                             <div class="pin-mcard-chip"></div>
-                            <div class="pin-mcard-pan">•••• 4821</div>
+                            <div class="pin-mcard-pan">•••• •••• •••• 0000</div>
                         </div>
 
                         <!-- Core Features Row -->
                         <div class="pin-sec-features">
-                            <span>✓ Secure PIN</span>
+                            <span>✓ Transaction PIN</span>
                             <span>•</span>
-                            <span>✓ Encrypted</span>
+                            <span>✓ BCrypt hashing</span>
                             <span>•</span>
-                            <span>✓ Transaction Protected</span>
+                            <span>✓ Protected APIs</span>
                         </div>
                     </div>
 
                     <!-- Security Information Section -->
                     <div class="pin-info-section">
-                        <h2 class="pin-info-heading">Your PIN protects every transaction.</h2>
+                        <h2 class="pin-info-heading">Protect transfers, withdrawals, and card reveals.</h2>
                         
                         <div class="pin-info-grid">
                             <div class="pin-info-item">
@@ -188,8 +188,8 @@
                     <div class="pin-notice-card">
                         <div class="pin-notice-icon">🛡</div>
                         <div class="pin-notice-texts">
-                            <strong>NEVER SHARE YOUR PIN</strong>
-                            <span>VirtualBank will never ask for your transaction PIN by email, phone or chat.</span>
+                            <strong>EDUCATIONAL CONTEXT</strong>
+                            <span>Do not reuse a real banking PIN. This PIN only authorizes operations in this educational project.</span>
                         </div>
                     </div>
 
@@ -201,9 +201,9 @@
                         
                         <!-- Console Header -->
                         <div class="pin-console-header">
-                            <span class="pin-console-badge">SECURE TRANSACTION</span>
+                            <span class="pin-console-badge">TRANSACTION PIN</span>
                             <h2 class="pin-step" id="pin-step">Create your PIN</h2>
-                            <p class="pin-hint" id="pin-hint">Enter a 4-digit transaction PIN</p>
+                            <p class="pin-hint" id="pin-hint">Enter a 4-digit PIN</p>
                         </div>
 
                         <!-- PIN Dots & Keypad Host -->
@@ -225,7 +225,7 @@
                                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                             </svg>
-                            <span>Your PIN is encrypted and never stored in plain text.</span>
+                            <span>Transaction PIN is hashed and never stored in plain text.</span>
                         </div>
 
                     </section>
@@ -248,8 +248,8 @@
         </div>
     </main>
 
-    <script src="js/banking-api-client.js?v=vb40"></script>
-    <script src="js/transaction-pin.js?v=vb40"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
+    <script src="js/transaction-pin.js?v=vb900"></script>
     <script>
         requireCustomer({ skipPinSetup: true });
 
@@ -319,9 +319,9 @@
                 pad.markError();
                 setCopy(
                     'Create your PIN',
-                    'Enter a 4-digit transaction PIN',
+                    'Enter a 4-digit PIN',
                     'Create your transaction <span class="vb-blue-accent">PIN.</span>',
-                    'Your 4-digit PIN authorizes deposits, withdrawals and transfers. It is not your login password.'
+                    'This 4-digit PIN authorizes deposits, withdrawals, and transfers in the application.'
                 );
                 document.getElementById('pin-continue').innerHTML = '<span>Continue →</span>';
                 return;

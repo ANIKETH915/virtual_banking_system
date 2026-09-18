@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cards — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
 </head>
 <body class="page-bank">
     <div class="dashboard-shell">
@@ -22,7 +22,7 @@
                 <div class="page-header-row">
                     <div class="page-header-text">
                         <h1 class="page-title">Cards</h1>
-                        <p class="page-subtitle">Manage your virtual debit card, instant freeze controls, and transaction permissions.</p>
+                        <p class="page-subtitle">Manage your virtual card, freeze controls, and transaction permissions.</p>
                     </div>
                     <div class="page-header-actions">
                         <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
@@ -80,7 +80,7 @@
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value" style="font-size: 20px;">Virtual Platinum</div>
+                        <div class="tx-stat-value" style="font-size: 20px;">Virtual Card</div>
                     </div>
                 </section>
 
@@ -101,7 +101,7 @@
                                         </div>
                                         <div>
                                             <span class="card-brand-title">VirtualBank</span>
-                                            <span style="display:block; font-size:10px; color:rgba(255,255,255,0.7); font-weight:600;">VIRTUAL DEBIT</span>
+                                            <span style="display:block; font-size:10px; color:rgba(255,255,255,0.7); font-weight:600;">VIRTUAL CARD</span>
                                         </div>
                                     </div>
                                     <span class="badge-active" id="visual-card-badge" style="font-size:11px; padding:3px 10px;">ACTIVE</span>
@@ -251,7 +251,7 @@
                 <h3 id="card-pin-title" style="font-size: 18px; font-weight:800; color:var(--vb-text-navy); margin:0;">Authorize Card Access</h3>
                 <button type="button" onclick="closePinModal()" aria-label="Close" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
             </div>
-            <p style="font-size:13px; color:var(--vb-text-muted); margin-bottom:16px;">Enter your 4-digit transaction PIN to reveal unmasked card number and CVV.</p>
+            <p style="font-size:13px; color:var(--vb-text-muted); margin-bottom:16px;">Enter your 4-digit transaction PIN to reveal the card number and CVV.</p>
             <form id="card-reveal-form" onsubmit="event.preventDefault(); submitRevealPin();" autocomplete="off">
                 <input type="password" id="card-reveal-pin" name="cardRevealPin" autocomplete="current-password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" style="width:100%; text-align:center; font-size:28px; letter-spacing:8px; font-weight:700; padding:12px; border:1px solid var(--vb-border); border-radius:12px; margin-bottom:10px; background:var(--vb-surface);" />
                 <div id="card-pin-error" class="hidden" role="alert" style="color:var(--vb-danger); font-size:13px; font-weight:600; margin-bottom:14px; text-align:center;"></div>
@@ -275,15 +275,15 @@
                 <div class="dl-row"><dt>Card Number</dt><dd id="modal-full-pan" class="font-id">•••• •••• •••• ••••</dd></div>
                 <div class="dl-row"><dt>Expiry Date</dt><dd id="modal-expiry">-- / ----</dd></div>
                 <div class="dl-row"><dt>Dynamic CVV</dt><dd id="modal-cvv" class="font-id" style="color:var(--vb-primary);">•••</dd></div>
-                <div class="dl-row"><dt>Card Network</dt><dd>VirtualBank Platinum Debit</dd></div>
-                <div class="dl-row"><dt>Billing Address</dt><dd>Registered Indian Hub</dd></div>
+                <div class="dl-row"><dt>Card Network</dt><dd>VirtualBank Card</dd></div>
+                <div class="dl-row"><dt>Billing Address</dt><dd>Registered profile address</dd></div>
             </div>
 
             <button type="button" id="close-card-details-btn" class="btn-secondary" style="width:100%;" onclick="closeCardDetailsModal()">Close Details</button>
         </div>
     </div>
 
-    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
     <script>
         requireCustomer();
         injectAppShell('cards');

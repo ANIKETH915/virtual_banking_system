@@ -4,11 +4,11 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administration Dashboard — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
-    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb600">
+    <title>VirtualBank Admin Console</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb900">
 </head>
 <body class="page-bank">
     <!-- Master Admin Shell -->
@@ -29,9 +29,9 @@
                 <!-- Page Header Row -->
                 <div class="page-header-row">
                     <div class="page-header-text">
-                        <div class="admin-kicker">Operations Console</div>
+                        <div class="admin-kicker">VirtualBank Admin</div>
                         <h1 class="page-title" id="ops-hello-title">Good morning, <i>Admin</i></h1>
-                        <p class="page-subtitle">Real-time system overview, banking activity ledger, and customer accounts.</p>
+                        <p class="page-subtitle">Overview of customers, accounts, and ledger activity.</p>
                     </div>
                 </div>
 
@@ -109,8 +109,8 @@
         </div>
     </div>
 
-    <script src="js/banking-api-client.js?v=vb6"></script>
-    <script src="js/admin-operations.js?v=vb6"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
+    <script src="js/admin-operations.js?v=vb900"></script>
     <script>
         requireAdmin();
         injectOpsShell('brief');
@@ -256,7 +256,7 @@
                                             <div class="cust-avatar-sm">${opsEscape(opsInitials(u.username))}</div>
                                             <div class="cust-info-block">
                                                 <span class="cust-name-main">${opsEscape(u.username)}</span>
-                                                <span class="cust-id-sub">${opsEscape(u.email || 'Digital Savings')}</span>
+                                                <span class="cust-id-sub">${opsEscape(u.email || 'Customer Account')}</span>
                                             </div>
                                         </div>
                                     </td>
@@ -297,7 +297,7 @@
                                 <div class="cust-avatar-sm">${opsEscape(opsInitials(u.username))}</div>
                                 <div class="cust-info-block">
                                     <span class="cust-name-main">${opsEscape(u.username)}</span>
-                                    <span class="cust-id-sub">${opsEscape(u.email || 'Digital Savings')}</span>
+                                    <span class="cust-id-sub">${opsEscape(u.email || 'Customer Account')}</span>
                                 </div>
                             </div>
                             <p style="margin:0 0 12px;">

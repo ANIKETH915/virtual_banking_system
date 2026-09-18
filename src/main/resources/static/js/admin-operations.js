@@ -11,8 +11,8 @@ function injectOpsShell(active) {
     const avatarInitials = (fullName.split(' ').map(n => n[0]).join('').substring(0, 2) || 'AD').toUpperCase();
 
     const titles = {
-        brief: 'Administration Dashboard',
-        admin: 'Administration Dashboard',
+        brief: 'Admin Console',
+        admin: 'Admin Console',
         directory: 'Customer Directory',
         accounts: 'Customer Accounts',
         transactions: 'Transactions Ledger',
@@ -35,6 +35,7 @@ function injectOpsShell(active) {
                 </button>
                 <div class="topbar-heading">
                     <h1 class="topbar-page-title bk-page-title">${pageTitle}</h1>
+                    <span class="vb-sim-chip">Educational Simulation</span>
                 </div>
             </div>
 
@@ -107,7 +108,7 @@ function injectOpsShell(active) {
                     </div>
                     <div class="brand-text bk-brand-text">
                         <span class="brand-title bk-brand-title">VirtualBank</span>
-                        <span class="brand-tagline bk-brand-tagline">Administration Portal</span>
+                        <span class="brand-tagline bk-brand-tagline">Full-Stack Banking System</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn bk-sidebar-close" onclick="closeNavDrawer()" aria-label="Close navigation menu">

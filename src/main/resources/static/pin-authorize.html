@@ -4,10 +4,10 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transaction authorization — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb850">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb850">
-    <link rel="stylesheet" href="css/pin-security.css?v=vb850">
+    <title>Transaction PIN — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/pin-security.css?v=vb900">
 </head>
 <body class="page-pin">
     <a class="skip-link" href="#pin-main">Skip to authorization</a>
@@ -54,9 +54,9 @@
             <div class="pin-brand-texts">
                 <div class="pin-brand-row">
                     <span class="pin-brand-title">VirtualBank</span>
-                    <span class="pin-brand-badge">AUTHORIZE</span>
+                    <span class="pin-brand-badge">EDU</span>
                 </div>
-                <span class="pin-brand-tagline">Transaction Authorization Engine</span>
+                <span class="pin-brand-tagline">Educational Banking Simulation</span>
             </div>
         </a>
 
@@ -88,14 +88,14 @@
                     </h1>
 
                     <p class="pin-main-lede">
-                        Enter your 4-digit transaction PIN to authorize this transaction. This is not a login.
+                        Enter your 4-digit transaction PIN to authorize this operation.
                     </p>
 
                     <!-- Polished Banking Transaction Summary Card -->
                     <div class="pin-tx-summary-card">
                         <div class="pin-tx-header">
                             <span class="pin-tx-chip" id="pin-kind">DEPOSIT</span>
-                            <span class="pin-tx-badge">INSTANT SETTLEMENT</span>
+                            <span class="pin-tx-badge">PROTECTED</span>
                         </div>
 
                         <div class="pin-tx-amount-wrap">
@@ -110,11 +110,11 @@
 
                         <!-- Core Features Row -->
                         <div class="pin-sec-features">
-                            <span>✓ 256-Bit Encrypted</span>
+                            <span>✓ Transaction PIN</span>
                             <span>•</span>
-                            <span>✓ Fraud Shield</span>
+                            <span>✓ JWT session</span>
                             <span>•</span>
-                            <span>✓ Core Ledger Active</span>
+                            <span>✓ Protected APIs</span>
                         </div>
                     </div>
 
@@ -122,8 +122,8 @@
                     <div class="pin-notice-card">
                         <div class="pin-notice-icon">🛡</div>
                         <div class="pin-notice-texts">
-                            <strong>CONFIDENTIAL AUTHORIZATION</strong>
-                            <span>Your login password is not used here. This PIN only authorizes this specific financial operation.</span>
+                            <strong>EDUCATIONAL CONTEXT</strong>
+                            <span>Do not enter a real banking PIN. This PIN only authorizes operations in this educational project.</span>
                         </div>
                     </div>
 
@@ -135,7 +135,7 @@
                         
                         <!-- Console Header -->
                         <div class="pin-console-header">
-                            <span class="pin-console-badge">SECURITY VERIFICATION</span>
+                            <span class="pin-console-badge">TRANSACTION PIN</span>
                             <h2 class="pin-step" id="pin-step">Enter PIN</h2>
                             <p class="pin-hint">Four digits</p>
                         </div>
@@ -152,7 +152,7 @@
                                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                             </svg>
-                            <span>End-to-end encrypted session</span>
+                            <span>PIN is hashed and never stored in plain text.</span>
                         </div>
 
                     </section>
@@ -175,8 +175,8 @@
         </div>
     </main>
 
-    <script src="js/banking-api-client.js?v=vb850"></script>
-    <script src="js/transaction-pin.js?v=vb850"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
+    <script src="js/transaction-pin.js?v=vb900"></script>
     <script>
         requireCustomer();
 

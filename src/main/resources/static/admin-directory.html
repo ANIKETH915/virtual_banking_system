@@ -4,11 +4,11 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customers Directory — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
-    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb600">
+    <title>Customer Directory — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb900">
 </head>
 <body class="page-bank">
     <!-- Master Admin Shell -->
@@ -30,9 +30,9 @@
                 <div id="dir-list">
                     <div class="page-header-row">
                         <div class="page-header-text">
-                            <div class="admin-kicker">Customer Management</div>
+                            <div class="admin-kicker">VirtualBank Admin</div>
                             <h1 class="page-title">Customer Directory</h1>
-                            <p class="page-subtitle">Search, inspect customer accounts, contact information and banking dossiers.</p>
+                            <p class="page-subtitle">Search and inspect customer accounts.</p>
                         </div>
                         <div class="page-header-actions" style="margin-left:auto;">
                             <a href="register.html" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:600;" target="_self">
@@ -70,8 +70,8 @@
         </div>
     </div>
 
-    <script src="js/banking-api-client.js?v=vb6"></script>
-    <script src="js/admin-operations.js?v=vb6"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
+    <script src="js/admin-operations.js?v=vb900"></script>
     <script>
         requireAdmin();
         injectOpsShell('directory');
@@ -187,7 +187,7 @@
                 <div class="ops-dossier">
                     <section class="ops-plate" aria-label="Customer identity card">
                         <div>
-                            <p class="prod">VirtualBank · Customer Identity</p>
+                                    <p class="prod">VirtualBank Customer</p>
                             <div class="ops-avatar">${opsEscape(opsInitials(u.username))}</div>
                             <h2 class="holder">${opsEscape(u.username)}</h2>
                             <p class="pan">${opsEscape(acc)}</p>
@@ -200,10 +200,10 @@
 
                     <div class="ops-spec">
                         <div class="admin-kicker">Account Information</div>
-                        <h2 style="font-size:1.3rem; margin:0 0 16px; color:var(--text); text-transform:none; letter-spacing:-0.02em;">Digital Savings Record</h2>
+                        <h2 style="font-size:1.3rem; margin:0 0 16px; color:var(--text); text-transform:none; letter-spacing:-0.02em;">Account Record</h2>
                         
                         <dl style="margin:0 0 20px;">
-                            <div class="dl-row"><dt>Account Type</dt><dd>Digital Savings / INR</dd></div>
+                            <div class="dl-row"><dt>Account Type</dt><dd>Savings Account</dd></div>
                             <div class="dl-row"><dt>Available Balance</dt><dd class="font-amount" style="color:var(--primary); font-size:1.05rem;">${formatINR(u.balance)}</dd></div>
                             <div class="dl-row"><dt>Daily Withdrawal Limit</dt><dd class="font-amount">${formatINR(u.withdrawalLimit)}</dd></div>
                             <div class="dl-row"><dt>Account Opened</dt><dd>${opsEscape(opsDate(u.createdAt))}</dd></div>

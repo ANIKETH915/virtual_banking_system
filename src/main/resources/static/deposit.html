@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deposit &amp; Withdraw — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
 </head>
 <body class="page-bank">
     <div class="dashboard-shell">
@@ -21,7 +21,7 @@
                 <div class="page-header-row">
                     <div class="page-header-text">
                         <h1 class="page-title">Deposit &amp; Withdraw</h1>
-                        <p class="page-subtitle">Move money securely between your bank account and VirtualBank.</p>
+                        <p class="page-subtitle">Move funds between operations in this application. Simulated financial environment.</p>
                     </div>
                     <div class="page-header-actions">
                         <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
@@ -133,7 +133,7 @@
                                             <div class="method-icon-box" style="color: var(--vb-primary);">⚡</div>
                                             <div>
                                                 <span class="method-info-title">UPI</span>
-                                                <span class="method-info-sub">GPay, PhonePe, Paytm</span>
+                                                <span class="method-info-sub">Instant transfer</span>
                                             </div>
                                         </div>
 
@@ -141,7 +141,7 @@
                                             <div class="method-icon-box" style="color: var(--vb-success);">🏛</div>
                                             <div>
                                                 <span class="method-info-title">Bank Transfer</span>
-                                                <span class="method-info-sub">NEFT / RTGS / IMPS</span>
+                                                <span class="method-info-sub">Ledger transfer</span>
                                             </div>
                                         </div>
                                     </div>
@@ -150,7 +150,7 @@
                                 <!-- Transaction Note (Optional) -->
                                 <div style="margin-bottom: 24px;">
                                     <label for="dep-note" class="spec-label" style="display:block; margin-bottom: 6px;">Transaction Note (Optional)</label>
-                                    <input type="text" id="dep-note" class="bk-in" placeholder="Add a note (e.g. Salary deposit)">
+                                    <input type="text" id="dep-note" class="bk-in" placeholder="Add a note (optional)">
                                 </div>
 
                                 <!-- Security Notice -->
@@ -178,7 +178,7 @@
                                 </div>
                                 <div class="dl-row">
                                     <dt>Selected Method</dt>
-                                    <dd id="dep-method-label">UPI Transfer</dd>
+                                    <dd id="dep-method-label">UPI</dd>
                                 </div>
                                 <div class="dl-row">
                                     <dt>Processing Fee</dt>
@@ -272,7 +272,7 @@
                             <div style="display: flex; flex-direction: column; gap: 14px;">
                                 <div class="dl-row">
                                     <dt>Transfer Routing</dt>
-                                    <dd>Instant IMPS / Wire</dd>
+                                    <dd>Ledger transfer</dd>
                                 </div>
                                 <div class="dl-row">
                                     <dt>Estimated Settlement</dt>
@@ -294,7 +294,7 @@
                                     <span style="font-size: 13px; font-weight: 700; color: #991B1B;">Withdrawal Safeguard</span>
                                 </div>
                                 <p style="font-size: 12px; color: #7F1D1D; margin: 0; line-height: 1.45;">
-                                    Every withdrawal is secured by 256-bit authentication and protected by your personal 4-digit transaction PIN.
+                                    Every withdrawal requires your 4-digit transaction PIN.
                                 </p>
                             </div>
                         </div>
@@ -335,7 +335,7 @@
                     <div class="modal-card" role="dialog" aria-labelledby="modal-pin-title">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 16px;">
                             <div>
-                                <span class="spec-label" style="color: var(--vb-primary);">SECURE TRANSACTION</span>
+                                <span class="spec-label" style="color: var(--vb-primary);">TRANSACTION CONFIRMED</span>
                                 <h3 id="modal-pin-title" style="font-size: 20px; font-weight: 800; color: var(--vb-text-navy); margin: 4px 0 0;">Enter Transaction PIN</h3>
                             </div>
                             <button type="button" onclick="closePinModal()" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
@@ -381,7 +381,7 @@
         </div>
     </div>
 
-    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
     <script>
         requireCustomer();
         injectAppShell('deposit');
@@ -437,7 +437,7 @@
             selectedMethod = method;
             document.querySelectorAll('#mode-deposit .payment-method-card').forEach(c => c.classList.remove('is-active'));
             cardEl.classList.add('is-active');
-            document.getElementById('dep-method-label').textContent = method === 'UPI' ? 'UPI Transfer' : 'Bank Transfer (NEFT/RTGS)';
+            document.getElementById('dep-method-label').textContent = method === 'UPI' ? 'UPI' : 'Bank Transfer';
         }
 
         function updateDepositCalc() {
@@ -695,7 +695,7 @@
             document.getElementById('confirm-new-bal').textContent = formatINR(data.balance);
             document.getElementById('confirm-tx-id').textContent = data.transactionRef || ('TXN-' + Math.floor(1000000 + Math.random() * 9000000));
             document.getElementById('confirm-time').textContent = new Date(data.createdAt || Date.now()).toLocaleString('en-IN');
-            document.getElementById('confirm-method').textContent = isDep ? (selectedMethod === 'UPI' ? 'UPI Transfer' : 'Bank Transfer') : 'Direct Bank Wire';
+            document.getElementById('confirm-method').textContent = isDep ? (selectedMethod === 'UPI' ? 'UPI' : 'Bank Transfer') : 'Withdrawal';
 
             showToast(`${isDep ? 'Deposit' : 'Withdrawal'} completed!`, 'success');
         }

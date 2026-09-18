@@ -5,16 +5,13 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Your Account — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb25">
-    <link rel="stylesheet" href="css/landing.css?v=vb25">
-    <link rel="stylesheet" href="css/authentication.css?v=vb25">
+    <meta name="robots" content="noindex, nofollow">
+    <title>VirtualBank — Create Account</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/landing.css?v=vb900">
+    <link rel="stylesheet" href="css/authentication.css?v=vb900">
 </head>
 <body class="page-auth page-register">
-    <!-- Educational Demonstration Notice Banner -->
-    <div class="vb-demo-disclaimer-banner" role="region" aria-label="Educational Demonstration Notice" style="background-color: #f1f5f9; border-bottom: 1px solid #cbd5e1; padding: 10px 16px; font-size: 13px; color: #334155; line-height: 1.5; text-align: center; position: relative; z-index: 100;">
-        <strong style="color: #0f172a; font-weight: 600;">Educational Demonstration Notice:</strong> VirtualBank is an academic banking simulation and portfolio project. It is <strong>NOT</strong> a real financial institution. Do not enter real banking credentials, real credit-card information, or actual financial data.
-    </div>
     <a class="skip-link" href="#register-form">Skip to application</a>
 
     <!-- Premium Full-Page Fintech Ambient Environment -->
@@ -61,7 +58,7 @@
             </div>
             <div class="auth-brand-texts">
                 <span class="auth-brand-title">VirtualBank</span>
-                <span class="auth-brand-tagline">Your Money. Your Way.</span>
+                <span class="auth-brand-tagline">Educational Banking Simulation</span>
             </div>
         </a>
 
@@ -101,8 +98,11 @@
                         </div>
 
                         <!-- Header & Editorial Intro -->
-                        <h1 id="reg-heading" class="auth-title">Create Your VirtualBank Account</h1>
-                        <p class="auth-subtitle">Create an educational simulation account for testing and demonstration. (Do not enter real personal data).</p>
+                        <h1 id="reg-heading" class="auth-title">Create Your Account</h1>
+                        <p class="auth-subtitle">Create an account to explore the VirtualBank application.</p>
+                        <div class="auth-demo-callout" role="note">
+                            Use test information only. Do not enter real personal or financial data.
+                        </div>
 
                         <!-- Registration Form -->
                         <form id="register-form" novalidate>
@@ -210,13 +210,13 @@
 
                         <!-- Reassuring Bank Trust Footnote -->
                         <div class="auth-trust-strip">
-                            <span class="auth-trust-item"><span class="auth-trust-icon">🔒</span> Bank-grade security</span>
+                            <span class="auth-trust-item"><span class="auth-trust-icon">🔒</span> JWT authentication</span>
                             <span class="auth-trust-sep">•</span>
-                            <span class="auth-trust-item"><span class="auth-trust-icon">✓</span> 256-bit encryption</span>
+                            <span class="auth-trust-item"><span class="auth-trust-icon">✓</span> BCrypt hashing</span>
                             <span class="auth-trust-sep">•</span>
-                            <span class="auth-trust-item"><span class="auth-trust-icon">✓</span> Secure onboarding</span>
+                            <span class="auth-trust-item"><span class="auth-trust-icon">✓</span> Role-based access</span>
                             <span class="auth-trust-sep">•</span>
-                            <span class="auth-trust-item"><span class="auth-trust-icon">✓</span> Your data stays protected</span>
+                            <span class="auth-trust-item"><span class="auth-trust-icon">✓</span> PostgreSQL persistence</span>
                         </div>
                     </div>
 
@@ -225,8 +225,8 @@
                         <div class="auth-success-icon">
                             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                         </div>
-                        <h2 id="opened-h" tabindex="-1">Account Activated!</h2>
-                        <p>Welcome to VirtualBank. Your digital savings account has been successfully provisioned.</p>
+                        <h2 id="opened-h" tabindex="-1">Account Created Successfully</h2>
+                        <p>Your VirtualBank account is ready. Continue to set a transaction PIN for transfers and withdrawals.</p>
 
                         <div class="auth-acc-display">
                             <div class="auth-acc-label">Your New Account Number</div>
@@ -242,7 +242,7 @@
                         </div>
 
                         <p style="font-size: 0.84rem; color: #667085; margin-bottom: 1.25rem;">
-                            Next, configure your personal 4-digit Transaction PIN to protect future money transfers and withdrawals.
+                            Next, configure a 4-digit transaction PIN for transfers and withdrawals.
                         </p>
 
                         <a href="pin-setup.html" class="auth-submit-btn" target="_self">
@@ -285,7 +285,7 @@
                     <div class="auth-scene-top-badge">
                         <span class="auth-scene-pill">
                             <span class="auth-pdot"></span>
-                            <span>Live Product Showcase</span>
+                            <span>Product Preview</span>
                         </span>
                     </div>
 
@@ -293,29 +293,29 @@
                     <div class="auth-scene-arena">
                         
                         <!-- 4 Floating Micro UI Notification Chips -->
-                        <!-- 1. Identity Verified (Top-Left) -->
+                        <!-- 1. Account (Top-Left) -->
                         <div class="auth-float-ui float-top-left">
                             <span class="auth-chip-icon chip-icon-mint">✓</span>
-                            <span>Identity Verified</span>
+                            <span>Account Ready</span>
                         </div>
 
-                        <!-- 2. Secure Session Active (Top-Right) -->
+                        <!-- 2. Session (Top-Right) -->
                         <div class="auth-float-ui float-top-right">
                             <span class="auth-pdot pulse-dot"></span>
-                            <span>Secure Session Active</span>
+                            <span>Active Session</span>
                         </div>
 
-                        <!-- 3. Money Received (Mid-Right, Over Phone) -->
+                        <!-- 3. Sample credit (Mid-Right, Over Phone) -->
                         <div class="auth-float-ui float-mid-right">
                             <span class="auth-chip-icon chip-icon-green">↓</span>
-                            <span class="auth-chip-bold">+₹5,000</span>
-                            <span class="auth-chip-sub">Money Received</span>
+                            <span class="auth-chip-bold">₹0.00</span>
+                            <span class="auth-chip-sub">Sample Data</span>
                         </div>
 
-                        <!-- 4. 256-bit Encryption (Bottom-Left) -->
+                        <!-- 4. JWT Authentication (Bottom-Left) -->
                         <div class="auth-float-ui float-bot-left">
                             <span class="auth-chip-icon chip-icon-shield">🔒</span>
-                            <span>256-bit Encryption</span>
+                            <span>JWT Authentication</span>
                         </div>
 
                         <!-- Smartphone App Mockup UI (HERO VISUAL) -->
@@ -342,9 +342,9 @@
                                         <span class="auth-phone-bal-label">Available Balance</span>
                                         <span class="auth-phone-bal-cur">INR</span>
                                     </div>
-                                    <div class="auth-phone-bal-amt">₹1,25,430.00</div>
+                                    <div class="auth-phone-bal-amt">₹0.00</div>
                                     <div class="auth-phone-bal-sub">
-                                        <span>Primary Savings Account</span>
+                                        <span>Savings Account</span>
                                         <span class="auth-phone-bal-tag">Active</span>
                                     </div>
                                 </div>
@@ -376,53 +376,53 @@
                                 <div class="auth-phone-txs">
                                     <div class="auth-ptx-row">
                                         <div class="auth-ptx-left">
-                                            <div class="auth-ptx-avatar ptx-av-blue">RS</div>
+                                            <div class="auth-ptx-avatar ptx-av-blue">IN</div>
                                             <div>
-                                                <span class="auth-ptx-name">Rahul Sharma</span>
-                                                <span class="auth-ptx-meta">UPI Transfer • Today</span>
+                                                <span class="auth-ptx-name">Sample Inflow</span>
+                                                <span class="auth-ptx-meta">Transfer • Sample</span>
                                             </div>
                                         </div>
-                                        <span class="auth-ptx-amt ptx-plus">+₹5,000</span>
+                                        <span class="auth-ptx-amt ptx-plus">₹0.00</span>
                                     </div>
 
                                     <div class="auth-ptx-row">
                                         <div class="auth-ptx-left">
-                                            <div class="auth-ptx-avatar ptx-av-amber">AM</div>
+                                            <div class="auth-ptx-avatar ptx-av-amber">OUT</div>
                                             <div>
-                                                <span class="auth-ptx-name">Amazon India</span>
-                                                <span class="auth-ptx-meta">Card Payment • Yesterday</span>
+                                                <span class="auth-ptx-name">Sample Outflow</span>
+                                                <span class="auth-ptx-meta">Payment • Sample</span>
                                             </div>
                                         </div>
-                                        <span class="auth-ptx-amt ptx-minus">-₹1,299</span>
+                                        <span class="auth-ptx-amt ptx-minus">₹0.00</span>
                                     </div>
 
                                     <div class="auth-ptx-row">
                                         <div class="auth-ptx-left">
-                                            <div class="auth-ptx-avatar ptx-av-mint">SC</div>
+                                            <div class="auth-ptx-avatar ptx-av-mint">CR</div>
                                             <div>
-                                                <span class="auth-ptx-name">Salary Credit</span>
-                                                <span class="auth-ptx-meta">Direct Deposit • Sep 01</span>
+                                                <span class="auth-ptx-name">Sample Credit</span>
+                                                <span class="auth-ptx-meta">Deposit • Sample</span>
                                             </div>
                                         </div>
-                                        <span class="auth-ptx-amt ptx-plus">+₹45,000</span>
+                                        <span class="auth-ptx-amt ptx-plus">₹0.00</span>
                                     </div>
                                 </div>
 
                                 <!-- Live Protected Status -->
                                 <div class="auth-phone-bottom-status">
-                                    <span>Bank-Grade Encryption</span>
+                                    <span>JWT · BCrypt · RBAC</span>
                                     <span class="auth-phone-prot-chip">Protected ✓</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Overlapping Virtual Debit Card (Bottom Right of Phone) -->
-                        <div class="auth-overlap-card" aria-label="Virtual Debit Card">
+                        <div class="auth-overlap-card" aria-label="Virtual card">
                             <div class="auth-card-top-row">
                                 <div class="auth-card-brand-wrap">
                                     <span class="auth-card-brand-name">VirtualBank</span>
                                 </div>
-                                <span class="auth-card-badge-txt">VIRTUAL DEBIT</span>
+                                <span class="auth-card-badge-txt">VIRTUAL CARD</span>
                             </div>
                             
                             <div class="auth-card-mid-row">
@@ -436,12 +436,12 @@
                                 </div>
                             </div>
 
-                            <div class="auth-card-pan">•••• 4821</div>
+                            <div class="auth-card-pan">•••• •••• •••• 0000</div>
 
                             <div class="auth-card-bot-row">
                                 <div>
                                     <div class="auth-card-lbl">Cardholder</div>
-                                    <div class="auth-card-holder">ANIKETH</div>
+                                    <div class="auth-card-holder">VIRTUAL USER</div>
                                 </div>
                                 <div>
                                     <div class="auth-card-lbl">Valid Thru</div>
@@ -454,8 +454,8 @@
 
                     <!-- Bottom Showcase Footer -->
                     <div class="auth-scene-footer">
-                        <span>⚡ Instant Account Setup</span>
-                        <span>🔒 Protected by 4-digit PIN</span>
+                        <span>VirtualBank</span>
+                        <span>Transaction PIN</span>
                     </div>
                 </aside>
 
@@ -463,7 +463,7 @@
         </div>
     </main>
 
-    <script src="js/banking-api-client.js?v=vb26"></script>
+    <script src="js/banking-api-client.js?v=vb900"></script>
     <script>
         const isAdminSession = isAuthenticated() && isAdminRole();
         if (isAuthenticated() && !isAdminSession) {
