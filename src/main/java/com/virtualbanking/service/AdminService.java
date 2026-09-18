@@ -85,6 +85,7 @@ public class AdminService {
                         .withdrawalLimit(user.getAccount() != null ? user.getAccount().getWithdrawalLimit() : BigDecimal.ZERO)
                         .createdAt(user.getCreatedAt())
                         .status(user.getAccount() != null ? user.getAccount().getStatus() : null)
+                        .freezeSource(user.getAccount() != null ? user.getAccount().getFreezeSource() : null)
                         .build())
                 .collect(Collectors.toList());
     }
@@ -102,6 +103,11 @@ public class AdminService {
             throw new InvalidTransactionException("Invalid status: " + status + ". Must be ACTIVE, FROZEN, or CLOSED.");
         }
         account.setStatus(upperStatus);
+        if ("FROZEN".equals(upperStatus)) {
+            account.setFreezeSource("ADMIN");
+        } else {
+            account.setFreezeSource(null);
+        }
         Account savedAccount = accountRepository.save(account);
 
         return UserProfileResponse.builder()
@@ -116,6 +122,7 @@ public class AdminService {
                 .withdrawalLimit(savedAccount.getWithdrawalLimit())
                 .createdAt(user.getCreatedAt())
                 .status(savedAccount.getStatus())
+                .freezeSource(savedAccount.getFreezeSource())
                 .build();
     }
 

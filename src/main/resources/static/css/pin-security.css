@@ -570,6 +570,101 @@
 }
 
 /* ==========================================================================
+   4b. Transaction Authorization Summary Card (Authorize Flow)
+   ========================================================================== */
+.pin-tx-summary-card {
+  background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 1.6rem 1.8rem;
+  color: #FFFFFF;
+  box-shadow: var(--vb-shadow-sec-card);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.pin-tx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.pin-tx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93C5FD;
+  background: rgba(30, 58, 138, 0.45);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.pin-tx-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 3px 8px;
+  border-radius: 100px;
+}
+
+.pin-tx-amount-wrap {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.pin-tx-amount-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-bottom: 0.35rem;
+}
+
+.pin-sum.font-amount {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.pin-to-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.pin-to-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94A3B8;
+}
+
+.pin-to-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #60A5FA;
+}
+
+/* ==========================================================================
    5. Right Side — Elevated PIN Terminal Console (~45%)
    ========================================================================== */
 .pin-terminal-col {
@@ -826,6 +921,12 @@
   box-shadow: 0 4px 16px rgba(5, 150, 105, 0.22);
 }
 
+.pin-success-card .pin-kicker-pill {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0.75rem;
+}
+
 .pin-done-title {
   font-size: 1.65rem;
   font-weight: 800;
@@ -896,3 +997,69 @@
     display: none;
   }
 }
+
+.pin-terminal.is-busy {
+  pointer-events: none;
+  opacity: 0.72;
+  filter: grayscale(20%);
+}
+
+/* ==========================================================================
+   Dark Mode Support for PIN Security Suite
+   ========================================================================== */
+html.theme-dark .page-pin, body.theme-dark .page-pin {
+  background-color: #07111F !important;
+  color: #F8FAFC !important;
+}
+
+html.theme-dark .pin-workspace-card, body.theme-dark .pin-workspace-card {
+  background: rgba(13, 26, 43, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.theme-dark .pin-terminal, body.theme-dark .pin-terminal {
+  background: #0B1624 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.theme-dark .pin-key, body.theme-dark .pin-key {
+  background: #111F33 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #F8FAFC !important;
+}
+
+html.theme-dark .pin-key:hover, body.theme-dark .pin-key:hover {
+  background: #16263D !important;
+  border-color: #3B82F6 !important;
+  color: #60A5FA !important;
+}
+
+html.theme-dark .pin-key.is-fn, body.theme-dark .pin-key.is-fn {
+  background: #0E1A2B !important;
+  color: #94A3B8 !important;
+}
+
+html.theme-dark .pin-step, body.theme-dark .pin-step {
+  color: #F8FAFC !important;
+}
+
+html.theme-dark .pin-main-heading, body.theme-dark .pin-main-heading {
+  color: #F8FAFC !important;
+}
+
+html.theme-dark .pin-cancel-btn, body.theme-dark .pin-cancel-btn {
+  background: #101D30 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #94A3B8 !important;
+}
+
+html.theme-dark .pin-success-card, body.theme-dark .pin-success-card {
+  background: #0D1A2B !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.theme-dark .pin-notice-card, body.theme-dark .pin-notice-card {
+  background: rgba(30, 58, 138, 0.18) !important;
+  border-color: rgba(96, 165, 250, 0.25) !important;
+}
+

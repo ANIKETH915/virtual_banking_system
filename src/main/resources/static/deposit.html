@@ -371,7 +371,7 @@
                             <button type="button" class="btn-secondary" style="padding:14px; font-size:16px; font-weight:700;" onclick="backspacePin()">⌫</button>
                         </div>
 
-                        <button type="button" id="btn-modal-submit" class="btn-primary" style="width:100%; padding:12px;" onclick="submitAuthorizedAction()" disabled>
+                        <button type="button" id="btn-modal-submit" class="btn-primary" style="width:100%; padding:12px;" disabled>
                             Authorize &amp; Complete →
                         </button>
                     </div>
@@ -446,11 +446,16 @@
             document.getElementById('dep-est-bal').textContent = formatINR(next);
 
             const errEl = document.getElementById('dep-amount-error');
+            const depBtn = document.getElementById('btn-deposit-submit');
             if (add <= 0 && document.getElementById('dep-amount').value !== '') {
                 errEl.textContent = 'Please enter an amount greater than ₹0.';
                 errEl.classList.remove('hidden');
+                if (depBtn) depBtn.disabled = true;
             } else {
                 errEl.classList.add('hidden');
+                if (depBtn) {
+                    depBtn.disabled = !isFinancialTxAllowed() || isAccRestricted || add < 1;
+                }
             }
         }
 
@@ -462,17 +467,25 @@
             remEl.style.color = remaining < 0 ? '#DC2626' : '';
 
             const errEl = document.getElementById('wd-amount-error');
+            const wdBtn = document.getElementById('btn-withdraw-submit');
+            let hasErr = false;
             if (amt > currentBalanceVal) {
                 errEl.textContent = "You don't have enough available balance for this withdrawal.";
                 errEl.classList.remove('hidden');
+                hasErr = true;
             } else if (amt > withdrawalLimitVal) {
                 errEl.textContent = 'This amount exceeds your daily limit of ' + formatINR(withdrawalLimitVal) + '.';
                 errEl.classList.remove('hidden');
+                hasErr = true;
             } else if (amt <= 0 && document.getElementById('wd-amount').value !== '') {
                 errEl.textContent = 'Please enter an amount greater than ₹0.';
                 errEl.classList.remove('hidden');
+                hasErr = true;
             } else {
                 errEl.classList.add('hidden');
+            }
+            if (wdBtn) {
+                wdBtn.disabled = !isFinancialTxAllowed() || isAccRestricted || amt < 1 || hasErr;
             }
         }
 
@@ -514,15 +527,22 @@
             pendingAction.amount = amountVal;
             pinBuffer = '';
             paintPinDots();
+            const modalBtn = document.getElementById('btn-modal-submit');
+            if (modalBtn) modalBtn.disabled = true;
             document.getElementById('modal-pin-err').textContent = '';
             document.getElementById('modal-auth-amount').textContent = `Authorizing ${actionType === 'deposit' ? 'Deposit' : 'Withdrawal'} of ${formatINR(amountVal)}`;
             document.getElementById('pin-security-modal').classList.remove('hidden');
         }
 
+        let isSubmittingAction = false;
+
         function closePinModal() {
             document.getElementById('pin-security-modal').classList.add('hidden');
             pinBuffer = '';
             paintPinDots();
+            isSubmittingAction = false;
+            const modalBtn = document.getElementById('btn-modal-submit');
+            if (modalBtn) modalBtn.disabled = true;
         }
 
         function pressPin(d) {
@@ -579,6 +599,7 @@
                 } else if (e.key === 'Escape') {
                     closePinModal();
                 } else if (e.key === 'Enter' && pinBuffer.length === 4) {
+                    e.preventDefault();
                     submitAuthorizedAction();
                 }
             }
@@ -623,11 +644,13 @@
         }
 
         async function submitAuthorizedAction() {
+            if (isSubmittingAction) return;
             if (pinBuffer.length !== 4) return;
             if (!guardFinancialAction()) {
                 closePinModal();
                 return;
             }
+            isSubmittingAction = true;
             const btn = document.getElementById('btn-modal-submit');
             btn.disabled = true;
             btn.textContent = 'Verifying & Processing…';
@@ -655,6 +678,7 @@
                 document.getElementById('modal-pin-err').textContent = err.message || 'Authorization failed. Please try again.';
                 clearPin();
             } finally {
+                isSubmittingAction = false;
                 btn.textContent = 'Authorize & Complete →';
                 btn.disabled = !isFinancialTxAllowed() || pinBuffer.length !== 4;
             }
@@ -674,6 +698,19 @@
             document.getElementById('confirm-method').textContent = isDep ? (selectedMethod === 'UPI' ? 'UPI Transfer' : 'Bank Transfer') : 'Direct Bank Wire';
 
             showToast(`${isDep ? 'Deposit' : 'Withdrawal'} completed!`, 'success');
+        }
+
+        const modalSubmitBtn = document.getElementById('btn-modal-submit');
+        if (modalSubmitBtn) {
+            modalSubmitBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                submitAuthorizedAction();
+            });
+        }
+
+        const depWdResult = takeTxResult();
+        if (depWdResult && (depWdResult.action === 'deposit' || depWdResult.action === 'withdraw') && depWdResult.success && depWdResult.data) {
+            showConfirmationScreen(depWdResult.action, depWdResult.amount, depWdResult.data);
         }
 
         // Initialize Tab from URL

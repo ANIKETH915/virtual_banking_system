@@ -28,6 +28,9 @@ public class Account {
     @Column(nullable = false, length = 20)
     private String status;
 
+    @Column(name = "freeze_source", length = 20)
+    private String freezeSource;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -43,11 +46,16 @@ public class Account {
     public Account() {}
 
     public Account(Long id, String accountNumber, BigDecimal balance, BigDecimal withdrawalLimit, String status, LocalDateTime createdAt, User user, List<Transaction> transactions) {
+        this(id, accountNumber, balance, withdrawalLimit, status, null, createdAt, user, transactions);
+    }
+
+    public Account(Long id, String accountNumber, BigDecimal balance, BigDecimal withdrawalLimit, String status, String freezeSource, LocalDateTime createdAt, User user, List<Transaction> transactions) {
         this.id = id;
         this.accountNumber = accountNumber;
         this.balance = balance;
         this.withdrawalLimit = withdrawalLimit;
         this.status = status;
+        this.freezeSource = freezeSource;
         this.createdAt = createdAt;
         this.user = user;
         this.transactions = transactions != null ? transactions : new ArrayList<>();
@@ -77,6 +85,7 @@ public class Account {
         private BigDecimal balance;
         private BigDecimal withdrawalLimit;
         private String status;
+        private String freezeSource;
         private LocalDateTime createdAt;
         private User user;
         private List<Transaction> transactions = new ArrayList<>();
@@ -86,12 +95,13 @@ public class Account {
         public AccountBuilder balance(BigDecimal balance) { this.balance = balance; return this; }
         public AccountBuilder withdrawalLimit(BigDecimal withdrawalLimit) { this.withdrawalLimit = withdrawalLimit; return this; }
         public AccountBuilder status(String status) { this.status = status; return this; }
+        public AccountBuilder freezeSource(String freezeSource) { this.freezeSource = freezeSource; return this; }
         public AccountBuilder createdAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
         public AccountBuilder user(User user) { this.user = user; return this; }
         public AccountBuilder transactions(List<Transaction> transactions) { this.transactions = transactions; return this; }
 
         public Account build() {
-            return new Account(id, accountNumber, balance, withdrawalLimit, status, createdAt, user, transactions);
+            return new Account(id, accountNumber, balance, withdrawalLimit, status, freezeSource, createdAt, user, transactions);
         }
     }
 
@@ -110,6 +120,9 @@ public class Account {
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    public String getFreezeSource() { return freezeSource; }
+    public void setFreezeSource(String freezeSource) { this.freezeSource = freezeSource; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

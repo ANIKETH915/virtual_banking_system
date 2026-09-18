@@ -5,51 +5,178 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transaction authorization — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb7">
-    <link rel="stylesheet" href="css/pin-security.css?v=vb7">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb850">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb850">
+    <link rel="stylesheet" href="css/pin-security.css?v=vb850">
 </head>
 <body class="page-pin">
     <a class="skip-link" href="#pin-main">Skip to authorization</a>
-    <header class="pin-top">
-        <a class="pin-brand" id="pin-brand" href="dashboard.html" target="_self">
-            <span class="vb-mark vb-mark-light">VB</span>
-            <span><strong>VirtualBank</strong> <em>Authorize</em></span>
-        </a>
-        <a class="pin-cancel" id="pin-cancel" href="dashboard.html" target="_self">Cancel</a>
-    </header>
 
-    <main id="pin-main" class="pin-stage">
-        <div id="pin-flow">
-            <p class="pin-kicker">Transaction authorization</p>
-            <h1>Authorize this <i>transaction.</i></h1>
-            <p class="pin-lede">Enter your 4-digit transaction PIN to authorize this transaction. This is not a login.</p>
+    <!-- Full-Page FinTech Security Ambient Canvas -->
+    <div class="pin-ambient-wrapper" aria-hidden="true">
+        <!-- Blurred Gradient Ambient Orbs -->
+        <div class="pin-ambient-orb pin-orb-1"></div>
+        <div class="pin-ambient-orb pin-orb-2"></div>
+        <div class="pin-ambient-orb pin-orb-3"></div>
 
-            <div class="pin-layout">
-                <div class="pin-copy">
-                    <p class="pin-kind" id="pin-kind">DEPOSIT</p>
-                    <p class="pin-sum font-amount" id="pin-sum">₹0.00</p>
-                    <p class="pin-to hidden" id="pin-to-wrap">To <strong id="pin-to"></strong></p>
-                    <p class="note">Your login password is not used here. This PIN only authorizes this money operation.</p>
-                </div>
-                <section class="pin-terminal auth" aria-label="Transaction PIN authorization">
-                    <p class="pin-step" id="pin-step">Enter PIN</p>
-                    <p class="pin-hint">Four digits</p>
-                    <div id="pin-pad-host"></div>
-                    <p class="pin-msg" id="pin-msg" role="status"></p>
-                </section>
-            </div>
+        <!-- Subtle Dotted Matrix Grid Canvas -->
+        <div class="pin-grid-texture"></div>
+
+        <!-- Flowing Security Network Curves -->
+        <div class="pin-decor-curve">
+            <svg width="100%" height="100%" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+                <path d="M-80 300 C 280 140, 620 420, 1040 200 S 1480 320, 1600 160" stroke="rgba(29, 78, 216, 0.05)" stroke-width="1.5" stroke-dasharray="6 8"/>
+                <path d="M-40 660 C 320 460, 680 700, 1080 460 S 1440 540, 1580 400" stroke="rgba(99, 102, 241, 0.04)" stroke-width="1.2"/>
+                <path d="M 80 800 C 440 620, 820 740, 1260 540" stroke="rgba(16, 185, 129, 0.035)" stroke-width="1.2"/>
+                <circle cx="260" cy="210" r="3.5" fill="#3B82F6" opacity="0.4"/>
+                <circle cx="680" cy="380" r="3" fill="#6366F1" opacity="0.35"/>
+                <circle cx="1060" cy="210" r="3.5" fill="#10B981" opacity="0.45"/>
+            </svg>
         </div>
 
-        <div id="pin-done" class="pin-success hidden">
-            <div class="mark" aria-hidden="true">✓</div>
-            <p class="pin-kicker" id="pin-done-kicker">Complete</p>
-            <h2 id="pin-done-title">Transaction complete.</h2>
-            <p id="pin-done-copy">Updating your account…</p>
+        <!-- Faint Security Watermarks -->
+        <div class="pin-watermark-symbol sym-1">₹</div>
+        <div class="pin-watermark-symbol sym-2">🛡</div>
+        <div class="pin-watermark-symbol sym-3">🔒</div>
+    </div>
+
+    <!-- Translucent Minimal Header -->
+    <header class="pin-minimal-header">
+        <a href="dashboard.html" class="pin-brand-link" id="pin-brand" target="_self">
+            <div class="pin-brand-icon">
+                <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+                    <path d="M7 9L14 27L21 9" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 27C17 27 26 27 26 21.5C26 17 20 17 14.5 17" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M14.5 17C18.5 17 24.5 17 24.5 13C24.5 9 19.5 9 14 9" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+                    <circle cx="26" cy="9" r="2.2" fill="#10B981"/>
+                </svg>
+            </div>
+            <div class="pin-brand-texts">
+                <div class="pin-brand-row">
+                    <span class="pin-brand-title">VirtualBank</span>
+                    <span class="pin-brand-badge">AUTHORIZE</span>
+                </div>
+                <span class="pin-brand-tagline">Transaction Authorization Engine</span>
+            </div>
+        </a>
+
+        <a class="pin-cancel-btn" id="pin-cancel" href="dashboard.html" target="_self">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Cancel</span>
+        </a>
+    </header>
+
+    <!-- Main Viewport Container -->
+    <main id="pin-main" class="pin-viewport">
+        <div id="pin-flow" class="pin-workspace-card">
+            
+            <div class="pin-two-col-grid">
+                
+                <!-- Left Side: Transaction Summary & Security Context (~55%) -->
+                <section class="pin-story-col" aria-label="Transaction Information">
+                    
+                    <div class="pin-kicker-pill">
+                        <span class="pin-pdot pulse-dot"></span>
+                        <span class="pin-kicker">TRANSACTION AUTHORIZATION</span>
+                    </div>
+
+                    <h1 class="pin-main-heading">
+                        Authorize this <span class="vb-blue-accent">transaction.</span>
+                    </h1>
+
+                    <p class="pin-main-lede">
+                        Enter your 4-digit transaction PIN to authorize this transaction. This is not a login.
+                    </p>
+
+                    <!-- Polished Banking Transaction Summary Card -->
+                    <div class="pin-tx-summary-card">
+                        <div class="pin-tx-header">
+                            <span class="pin-tx-chip" id="pin-kind">DEPOSIT</span>
+                            <span class="pin-tx-badge">INSTANT SETTLEMENT</span>
+                        </div>
+
+                        <div class="pin-tx-amount-wrap">
+                            <span class="pin-tx-amount-label">Transaction Amount</span>
+                            <div class="pin-sum font-amount" id="pin-sum">₹0.00</div>
+                        </div>
+
+                        <div class="pin-to-row hidden" id="pin-to-wrap">
+                            <span class="pin-to-label">Beneficiary / Payee</span>
+                            <strong class="pin-to-val" id="pin-to"></strong>
+                        </div>
+
+                        <!-- Core Features Row -->
+                        <div class="pin-sec-features">
+                            <span>✓ 256-Bit Encrypted</span>
+                            <span>•</span>
+                            <span>✓ Fraud Shield</span>
+                            <span>•</span>
+                            <span>✓ Core Ledger Active</span>
+                        </div>
+                    </div>
+
+                    <!-- Security Notice Box -->
+                    <div class="pin-notice-card">
+                        <div class="pin-notice-icon">🛡</div>
+                        <div class="pin-notice-texts">
+                            <strong>CONFIDENTIAL AUTHORIZATION</strong>
+                            <span>Your login password is not used here. This PIN only authorizes this specific financial operation.</span>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Right Side: Elevated PIN Keypad Console (~45%) -->
+                <aside class="pin-terminal-col" aria-label="Transaction PIN Console">
+                    <section class="pin-terminal auth" aria-label="Transaction PIN authorization">
+                        
+                        <!-- Console Header -->
+                        <div class="pin-console-header">
+                            <span class="pin-console-badge">SECURITY VERIFICATION</span>
+                            <h2 class="pin-step" id="pin-step">Enter PIN</h2>
+                            <p class="pin-hint">Four digits</p>
+                        </div>
+
+                        <!-- Keypad Host -->
+                        <div id="pin-pad-host"></div>
+
+                        <!-- Validation / Error Message -->
+                        <p class="pin-msg" id="pin-msg" role="status"></p>
+
+                        <!-- Encryption Assurance Footnote -->
+                        <div class="pin-terminal-footnote">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <span>End-to-end encrypted session</span>
+                        </div>
+
+                    </section>
+                </aside>
+
+            </div>
+
+        </div>
+
+        <!-- Success State Overlay Card -->
+        <div id="pin-done" class="pin-success-card hidden">
+            <div class="pin-success-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <p class="pin-kicker-pill" id="pin-done-kicker">Complete</p>
+            <h2 class="pin-done-title" id="pin-done-title">Transaction complete.</h2>
+            <p class="pin-done-desc" id="pin-done-copy">Updating your account…</p>
         </div>
     </main>
 
     <script src="js/banking-api-client.js?v=vb850"></script>
-    <script src="js/transaction-pin.js?v=vb7"></script>
+    <script src="js/transaction-pin.js?v=vb850"></script>
     <script>
         requireCustomer();
 
@@ -59,7 +186,7 @@
             throw new Error('redirect');
         }
 
-        const returnTo = pending.returnTo || (pending.action + '.html');
+        const returnTo = pending.returnTo || (pending.action === 'withdraw' ? 'deposit.html?tab=withdraw' : (pending.action + '.html'));
         document.getElementById('pin-cancel').href = returnTo;
         document.getElementById('pin-brand').href = returnTo;
 

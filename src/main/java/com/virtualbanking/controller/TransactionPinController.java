@@ -3,6 +3,8 @@ package com.virtualbanking.controller;
 import com.virtualbanking.dto.ApiResponse;
 import com.virtualbanking.dto.PinCreateRequest;
 import com.virtualbanking.dto.PinStatusResponse;
+import com.virtualbanking.dto.PinVerifyRequest;
+import com.virtualbanking.dto.PinVerifyResponse;
 import com.virtualbanking.service.TransactionPinService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -31,5 +33,13 @@ public class TransactionPinController {
             @Valid @RequestBody PinCreateRequest request) {
         transactionPinService.create(authentication.getName(), request);
         return ResponseEntity.ok(ApiResponse.success("PIN created"));
+    }
+
+    @PostMapping("/verify")
+    public ResponseEntity<ApiResponse<PinVerifyResponse>> verify(
+            Authentication authentication,
+            @Valid @RequestBody PinVerifyRequest request) {
+        PinVerifyResponse response = transactionPinService.verify(authentication.getName(), request.getPin());
+        return ResponseEntity.ok(ApiResponse.success("PIN verified", response));
     }
 }

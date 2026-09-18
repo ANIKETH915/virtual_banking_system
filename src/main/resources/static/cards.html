@@ -246,26 +246,29 @@
 
     <!-- PIN Verification Modal for Card Reveal -->
     <div id="card-pin-modal" class="modal-backdrop hidden" aria-hidden="true">
-        <div class="modal-card" role="dialog" aria-labelledby="card-pin-title">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="card-pin-title">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
                 <h3 id="card-pin-title" style="font-size: 18px; font-weight:800; color:var(--vb-text-navy); margin:0;">Authorize Card Access</h3>
-                <button type="button" onclick="closePinModal()" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
+                <button type="button" onclick="closePinModal()" aria-label="Close" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
             </div>
-            <p style="font-size:13px; color:var(--vb-text-muted); margin-bottom:18px;">Enter your 4-digit transaction PIN to reveal unmasked card number and CVV.</p>
-            <input type="password" id="card-reveal-pin" maxlength="4" placeholder="••••" style="width:100%; text-align:center; font-size:28px; letter-spacing:8px; font-weight:700; padding:12px; border:1px solid var(--vb-border); border-radius:12px; margin-bottom:18px; background:var(--vb-surface);" />
-            <div style="display:flex; gap:10px;">
-                <button type="button" class="btn-secondary" style="flex:1;" onclick="closePinModal()">Cancel</button>
-                <button type="button" id="confirm-reveal-btn" class="btn-primary" style="flex:1;" onclick="submitRevealPin()">Verify &amp; View</button>
-            </div>
+            <p style="font-size:13px; color:var(--vb-text-muted); margin-bottom:16px;">Enter your 4-digit transaction PIN to reveal unmasked card number and CVV.</p>
+            <form id="card-reveal-form" onsubmit="event.preventDefault(); submitRevealPin();" autocomplete="off">
+                <input type="password" id="card-reveal-pin" name="cardRevealPin" autocomplete="current-password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" style="width:100%; text-align:center; font-size:28px; letter-spacing:8px; font-weight:700; padding:12px; border:1px solid var(--vb-border); border-radius:12px; margin-bottom:10px; background:var(--vb-surface);" />
+                <div id="card-pin-error" class="hidden" role="alert" style="color:var(--vb-danger); font-size:13px; font-weight:600; margin-bottom:14px; text-align:center;"></div>
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn-secondary" style="flex:1;" onclick="closePinModal()">Cancel</button>
+                    <button type="submit" id="confirm-reveal-btn" class="btn-primary" style="flex:1;">Verify &amp; View</button>
+                </div>
+            </form>
         </div>
     </div>
 
     <!-- View Card Details Modal -->
     <div id="card-details-modal" class="modal-backdrop hidden" aria-hidden="true">
-        <div class="modal-card" role="dialog" aria-labelledby="modal-card-title">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px;">
                 <h3 id="modal-card-title" style="font-size: 18px; font-weight:800; color:var(--vb-text-navy); margin:0;">Card Specifications</h3>
-                <button type="button" onclick="toggleCardDetailsModal()" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
+                <button type="button" onclick="closeCardDetailsModal()" aria-label="Close" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
             </div>
 
             <div style="display:flex; flex-direction:column; gap:12px; margin-bottom: 24px;">
@@ -276,7 +279,7 @@
                 <div class="dl-row"><dt>Billing Address</dt><dd>Registered Indian Hub</dd></div>
             </div>
 
-            <button type="button" class="btn-secondary" style="width:100%;" onclick="toggleCardDetailsModal()">Close Details</button>
+            <button type="button" id="close-card-details-btn" class="btn-secondary" style="width:100%;" onclick="closeCardDetailsModal()">Close Details</button>
         </div>
     </div>
 
@@ -548,48 +551,114 @@
         }
 
         function openPinModal() {
+            const modal = document.getElementById('card-pin-modal');
             const input = document.getElementById('card-reveal-pin');
+            const err = document.getElementById('card-pin-error');
+            if (err) {
+                err.textContent = '';
+                err.classList.add('hidden');
+            }
             input.value = '';
-            document.getElementById('card-pin-modal').classList.remove('hidden');
+            input.style.borderColor = 'var(--vb-border)';
+            modal.classList.remove('hidden');
+            modal.setAttribute('aria-hidden', 'false');
             input.focus();
         }
 
         function closePinModal() {
-            document.getElementById('card-pin-modal').classList.add('hidden');
+            const input = document.getElementById('card-reveal-pin');
+            if (input) {
+                input.blur();
+            }
+            const modal = document.getElementById('card-pin-modal');
+            modal.classList.add('hidden');
+            modal.setAttribute('aria-hidden', 'true');
+            const err = document.getElementById('card-pin-error');
+            if (err) {
+                err.textContent = '';
+                err.classList.add('hidden');
+            }
+        }
+
+        function openCardDetailsModal() {
+            const modal = document.getElementById('card-details-modal');
+            modal.classList.remove('hidden');
+            modal.setAttribute('aria-hidden', 'false');
+            const closeBtn = document.getElementById('close-card-details-btn');
+            if (closeBtn) closeBtn.focus();
+        }
+
+        function closeCardDetailsModal() {
+            const closeBtn = document.getElementById('close-card-details-btn');
+            if (closeBtn) closeBtn.blur();
+            const modal = document.getElementById('card-details-modal');
+            modal.classList.add('hidden');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        function toggleCardDetailsModal() {
+            const modal = document.getElementById('card-details-modal');
+            if (modal.classList.contains('hidden')) {
+                openCardDetailsModal();
+            } else {
+                closeCardDetailsModal();
+            }
         }
 
         async function submitRevealPin() {
-            const pin = document.getElementById('card-reveal-pin').value.trim();
-            if (pin.length !== 4) {
+            const input = document.getElementById('card-reveal-pin');
+            const errEl = document.getElementById('card-pin-error');
+            const pin = input.value.trim();
+
+            if (errEl) {
+                errEl.textContent = '';
+                errEl.classList.add('hidden');
+            }
+            input.style.borderColor = 'var(--vb-border)';
+
+            if (pin.length !== 4 || !/^\d{4}$/.test(pin)) {
+                if (errEl) {
+                    errEl.textContent = 'Please enter your 4-digit PIN.';
+                    errEl.classList.remove('hidden');
+                }
+                input.style.borderColor = 'var(--vb-danger)';
+                input.focus();
                 showToast('Please enter your 4-digit PIN.', 'error');
                 return;
             }
+
             const btn = document.getElementById('confirm-reveal-btn');
             btn.disabled = true;
             btn.textContent = 'Verifying…';
+
             try {
                 const res = await apiFetch('/cards/reveal', {
                     method: 'POST',
                     body: JSON.stringify({ pin })
                 });
+
                 if (res.success && res.data) {
                     closePinModal();
                     document.getElementById('modal-full-pan').textContent = res.data.cardNumber;
                     document.getElementById('modal-expiry').textContent = res.data.expiryDate;
                     document.getElementById('modal-cvv').textContent = res.data.cvv;
-                    document.getElementById('card-details-modal').classList.remove('hidden');
+                    openCardDetailsModal();
                     showToast('Card specifications authorized.', 'success');
                 }
             } catch (err) {
-                showToast(err.message || 'PIN verification failed.', 'error');
+                const message = err.message || 'PIN verification failed.';
+                if (errEl) {
+                    errEl.textContent = message;
+                    errEl.classList.remove('hidden');
+                }
+                input.style.borderColor = 'var(--vb-danger)';
+                input.value = '';
+                input.focus();
+                showToast(message, 'error');
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Verify & View';
             }
-        }
-
-        function toggleCardDetailsModal() {
-            document.getElementById('card-details-modal').classList.toggle('hidden');
         }
 
         loadCard();

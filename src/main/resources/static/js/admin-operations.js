@@ -448,7 +448,13 @@ function opsStatusBadge(userOrStatus) {
         return `<span class="status-pill status-active"><span class="status-dot"></span>Active</span>`;
     }
     if (label === 'FROZEN') {
-        return `<span class="status-pill" style="background:rgba(245,158,11,0.12); color:#D97706; border:1px solid rgba(245,158,11,0.3); font-weight:700;"><span class="status-dot" style="background:#F59E0B;"></span>Frozen</span>`;
+        let freezeText = 'Frozen';
+        if (typeof userOrStatus === 'object' && userOrStatus && userOrStatus.freezeSource) {
+            const fs = String(userOrStatus.freezeSource).toUpperCase();
+            if (fs === 'ADMIN') freezeText = 'Frozen (Admin)';
+            else if (fs === 'CUSTOMER') freezeText = 'Frozen (Customer)';
+        }
+        return `<span class="status-pill" style="background:rgba(245,158,11,0.12); color:#D97706; border:1px solid rgba(245,158,11,0.3); font-weight:700;"><span class="status-dot" style="background:#F59E0B;"></span>${freezeText}</span>`;
     }
     if (label === 'COMPLETED') {
         return `<span class="status-pill status-completed"><span class="status-dot"></span>Completed</span>`;
