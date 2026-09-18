@@ -11,3 +11,10 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+app:
+  jwt:
+    # In production (postgresql profile), JWT_SECRET must be supplied via environment variable.
+    # Leaving the fallback empty ensures fail-fast startup rejection if JWT_SECRET is not provided on Render.
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}

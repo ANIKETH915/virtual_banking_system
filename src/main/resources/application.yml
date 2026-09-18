@@ -15,7 +15,8 @@ server:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b}
+    # Development fallback secret (dev only). Production must supply JWT_SECRET via environment variables.
+    secret: ${JWT_SECRET:dev-only-local-secret-key-must-be-at-least-32-chars-long-for-testing}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
 
 logging:

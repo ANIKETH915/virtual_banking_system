@@ -110,7 +110,7 @@
                                 <input class="auth-input" type="password" id="password" name="password" required autocomplete="current-password" placeholder="•••••••••••••••">
                                 <button type="button" class="auth-eye-btn" onclick="togglePasswordVisibility('password', 'eye-icon')" aria-label="Show or hide password">
                                     <svg id="eye-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
                                         <circle cx="12" cy="12" r="3" stroke-width="2"/>
                                     </svg>
                                 </button>
@@ -476,7 +476,7 @@
                 </div>
                 <div>
                     <label style="font-size:13px; font-weight:600; color:var(--vb-text-navy); display:block; margin-bottom:6px;">New Password</label>
-                    <input type="password" id="reset-new-password" class="auth-input" required minlength="6" placeholder="Min. 6 characters" style="width:100%; padding:10px 14px; border:1px solid var(--vb-border); border-radius:10px; font-size:14px; background:var(--vb-surface-secondary); color:var(--vb-text-navy);" />
+                    <input type="password" id="reset-new-password" class="auth-input" required minlength="6" autocomplete="new-password" placeholder="Min. 6 characters" style="width:100%; padding:10px 14px; border:1px solid var(--vb-border); border-radius:10px; font-size:14px; background:var(--vb-surface-secondary); color:var(--vb-text-navy);" />
                 </div>
                 <div style="display:flex; gap:10px; margin-top:10px;">
                     <button type="button" class="btn-secondary" style="flex:1; padding:10px; border-radius:10px;" onclick="closeResetModal()">Cancel</button>
