@@ -4,7 +4,7 @@
 const API_BASE_URL = window.ENV_API_URL || (
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
         ? 'http://localhost:8080/api'
-        : window.location.origin + '/api'
+        : 'https://virtual-banking-system-hapz.onrender.com/api'
 );
 
 const AUTH_KEYS = ['vbs_token', 'vbs_username', 'vbs_role', 'vbs_account_number', 'vbs_fullname'];

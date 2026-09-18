@@ -1,4 +1,4 @@
-﻿# ------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------
 # Build Stage: Compile and package the Spring Boot application using Maven & Java 17
 # ------------------------------------------------------------------------------
 FROM maven:3.9-eclipse-temurin-17 AS builder
@@ -11,6 +11,9 @@ RUN mvn dependency:go-offline -B
 
 # Copy project source code
 COPY src ./src
+
+# Exclude static frontend files from backend container build so static/ is not bundled into the JAR
+RUN rm -rf src/main/resources/static
 
 # Build the executable Spring Boot JAR skipping tests
 RUN mvn clean package -DskipTests -B
