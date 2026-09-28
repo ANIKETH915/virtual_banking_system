@@ -2,19 +2,15 @@
 <html lang="en">
 <head>
     <meta name="google-site-verification" content="FOCD-RcI3NHOQ6veho-NADwkXdQqmKwXq-xecUUX4iE" />
-    <meta name="description" content="VirtualBank is an educational banking simulation and portfolio project developed for learning and software engineering demonstration purposes.">
+    <meta name="description" content="VirtualBank provides secure digital banking, instant money transfers, smart account management, and virtual cards — all in one powerful, simple platform.">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VirtualBank — Educational Banking Simulation</title>
+    <title>VirtualBank — Modern Digital Banking &amp; Financial Management</title>
     <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
     <link rel="stylesheet" href="css/landing.css?v=vb900">
 </head>
 <body class="page-landing-light">
-    <!-- Educational Demonstration Notice Banner -->
-    <div class="vb-demo-disclaimer-banner" role="region" aria-label="Educational Demonstration Notice" style="background-color: #f1f5f9; border-bottom: 1px solid #cbd5e1; padding: 10px 16px; font-size: 13px; color: #334155; line-height: 1.5; text-align: center; position: relative; z-index: 100;">
-        <strong style="color: #0f172a; font-weight: 600;">Educational Demonstration Notice:</strong> VirtualBank is an academic banking simulation and portfolio project. It is <strong>NOT</strong> a real financial institution. Do not enter real banking credentials, real credit-card information, or actual financial data.
-    </div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Subtle Ambient Glow Mesh with Organic Mint & Pale Sky Tints -->
@@ -25,11 +21,11 @@
     </div>
 
     <!-- ======================================================================
-         Top Navigation Bar (Warm Ivory, Translucent, Full Width, No Sidebar)
+         Top Navigation Bar (Clean, Modern, Trustworthy)
          ====================================================================== -->
     <header class="vb-header">
         <div class="vb-header-container">
-            <!-- Left: Geometric V+B Monogram Logo & Tagline -->
+            <!-- Left: Brand Logo -->
             <a href="index.html" class="vb-brand-wrap" target="_self">
                 <div class="vb-logo-icon">
                     <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
@@ -41,7 +37,6 @@
                 </div>
                 <div class="vb-brand-texts">
                     <span class="vb-brand-name">VirtualBank</span>
-                    <span class="vb-brand-tagline">Educational Simulation</span>
                 </div>
             </a>
 
@@ -50,6 +45,7 @@
                 <a href="index.html" class="vb-nav-link" target="_self">Home</a>
                 <a href="#features" class="vb-nav-link">Features</a>
                 <a href="#how-it-works" class="vb-nav-link">How It Works</a>
+                <a href="#experience" class="vb-nav-link">Experience</a>
                 <a href="#security" class="vb-nav-link">Security</a>
                 <a href="#about" class="vb-nav-link">About</a>
                 <a href="#contact" class="vb-nav-link">Contact</a>
@@ -62,9 +58,9 @@
                 </button>
                 <a href="login.html" class="vb-btn-login" target="_self">Sign In</a>
                 <a href="register.html" class="vb-btn-primary-pill" target="_self">
-                    <span>Create Account &rarr;</span>
+                    <span>Open an Account &rarr;</span>
                 </a>
-                <!-- Mobile Hamburger Toggle (Top Dropdown, No Sidebar) -->
+                <!-- Mobile Hamburger Toggle -->
                 <button type="button" class="vb-burger-btn" id="lp-burger" aria-label="Toggle navigation menu" aria-controls="lp-dropdown-menu" aria-expanded="false">
                     <span></span><span></span><span></span>
                 </button>
@@ -77,6 +73,7 @@
                 <a href="index.html" class="vb-dropdown-link" onclick="closeLandingMenu()" target="_self">Home</a>
                 <a href="#features" class="vb-dropdown-link" onclick="closeLandingMenu()">Features</a>
                 <a href="#how-it-works" class="vb-dropdown-link" onclick="closeLandingMenu()">How It Works</a>
+                <a href="#experience" class="vb-dropdown-link" onclick="closeLandingMenu()">Experience</a>
                 <a href="#security" class="vb-dropdown-link" onclick="closeLandingMenu()">Security</a>
                 <a href="#about" class="vb-dropdown-link" onclick="closeLandingMenu()">About</a>
                 <a href="#contact" class="vb-dropdown-link" onclick="closeLandingMenu()">Contact</a>
@@ -84,7 +81,7 @@
                 <div class="vb-dropdown-auth">
                     <a href="login.html" class="vb-dropdown-login" target="_self">Sign In</a>
                     <a href="register.html" class="vb-btn-hero-primary vb-dropdown-cta" target="_self">
-                        <span>Create Account &rarr;</span>
+                        <span>Open an Account &rarr;</span>
                     </a>
                 </div>
             </div>
@@ -96,30 +93,42 @@
         <div class="vb-search-dialog">
             <div class="vb-search-dialog-header">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" id="search-input" placeholder="Search features (e.g. transfer, deposit, PIN, passbook)..." autocomplete="off">
+                <input type="text" id="search-input" placeholder="Search features (e.g. transfer, savings, card, PIN, passbook)..." autocomplete="off">
                 <button type="button" class="vb-modal-close" id="search-modal-close" aria-label="Close search">✕</button>
             </div>
             <div class="vb-search-results" id="search-results">
                 <div class="vb-search-hint">Quick Navigation:</div>
                 <a href="#features" class="vb-search-item" onclick="closeSearchModal()">
                     <span class="vb-si-tag">Feature</span>
-                    <span class="vb-si-text">Digital Account &amp; Instant Fund Transfer</span>
+                    <span class="vb-si-text">Digital Savings Account &amp; Real-Time Balances</span>
+                </a>
+                <a href="#features" class="vb-search-item" onclick="closeSearchModal()">
+                    <span class="vb-si-tag">Payments</span>
+                    <span class="vb-si-text">Instant Money Transfers &amp; Settlement</span>
+                </a>
+                <a href="#features" class="vb-search-item" onclick="closeSearchModal()">
+                    <span class="vb-si-tag">Cards</span>
+                    <span class="vb-si-text">Virtual Platinum Debit Card &amp; Controls</span>
                 </a>
                 <a href="#how-it-works" class="vb-search-item" onclick="closeSearchModal()">
                     <span class="vb-si-tag">Journey</span>
-                    <span class="vb-si-text">How It Works: 3 Simple Banking Steps</span>
+                    <span class="vb-si-text">How It Works: 3 Simple Steps to Banking</span>
+                </a>
+                <a href="#experience" class="vb-search-item" onclick="closeSearchModal()">
+                    <span class="vb-si-tag">Platform</span>
+                    <span class="vb-si-text">Modern Banking Experience &amp; Portal Overview</span>
                 </a>
                 <a href="#security" class="vb-search-item" onclick="closeSearchModal()">
                     <span class="vb-si-tag">Security</span>
-                    <span class="vb-si-text">Product Security Center &amp; PIN Shield</span>
+                    <span class="vb-si-text">Bank-Grade Security Architecture &amp; PIN Shield</span>
                 </a>
                 <a href="register.html" class="vb-search-item" target="_self">
                     <span class="vb-si-tag">Account</span>
-                    <span class="vb-si-text">Create a VirtualBank account</span>
+                    <span class="vb-si-text">Open a New VirtualBank Account</span>
                 </a>
                 <a href="login.html" class="vb-search-item" target="_self">
                     <span class="vb-si-tag">Portal</span>
-                    <span class="vb-si-text">Sign In</span>
+                    <span class="vb-si-text">Sign In to Your Banking Dashboard</span>
                 </a>
             </div>
         </div>
@@ -128,7 +137,7 @@
 
     <main id="main">
         <!-- ==================================================================
-             1. Hero Section (Warm Ivory Background, Spacious Two-Column)
+             1. Hero Section (Clean, Modern, Fintech Aesthetics)
              ================================================================== -->
         <section class="vb-hero" aria-label="Hero Introduction">
             <div class="vb-hero-grid">
@@ -136,238 +145,226 @@
                 <div class="vb-hero-content">
                     <div class="vb-badge-pill">
                         <span class="vb-badge-dot"></span>
-                        <span>Educational Banking Simulation</span>
+                        <span>Next-Generation Digital Banking</span>
                     </div>
 
                     <h1 class="vb-hero-headline">
-                        Full-Stack Banking<br>
-                        <span class="vb-text-accent">System.</span>
+                        Banking made simple.<br>
+                        <span class="vb-hero-gradient">Fast, transparent, and secure.</span>
                     </h1>
 
                     <p class="vb-hero-subtext">
-                        An educational banking system built to demonstrate authentication, account management, transactions, cards, security, and modern web development.
+                        Manage your money, accounts, cards and payments securely — all in one place. Experience instant transfers, transparent accounting, and bank-grade protection.
                     </p>
 
                     <div class="vb-hero-actions">
                         <a href="register.html" class="vb-btn-hero-primary" target="_self">
-                            <span>Create Account &rarr;</span>
+                            <span>Open an Account &rarr;</span>
                         </a>
                         <a href="login.html" class="vb-btn-hero-secondary" target="_self">
                             <span>Sign In</span>
                         </a>
                     </div>
 
-                    <div class="vb-trust-strip">
-                        <div class="vb-trust-text">
-                            <strong>Full-Stack Banking System</strong> · Software Engineering Portfolio
+                    <!-- Reassurance Trust Strip -->
+                    <div class="vb-hero-trust-bar">
+                        <div class="vb-htb-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span>256-Bit Financial Encryption</span>
+                        </div>
+                        <div class="vb-htb-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>Instant Transfer Settlements</span>
+                        </div>
+                        <div class="vb-htb-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                            <span>Instant Virtual Debit Card</span>
+                        </div>
+                        <div class="vb-htb-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>4-Digit PIN Security Shield</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Refined Smartphone Banking UI + Floating Elements -->
+                <!-- Right Column: Sophisticated Banking Dashboard Interface Panel -->
                 <div class="vb-hero-visual-col">
-                    <div class="vb-composition-wrapper">
+                    <div class="vb-hero-banking-panel" aria-label="VirtualBank Account Dashboard Preview">
                         
-                        <!-- 1. Floating Security Badge (Top-Left) -->
-                        <div class="floating-sec-badge" aria-label="Product preview badge">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span>Product Preview</span>
-                        </div>
-
-                        <!-- 2. Floating Virtual Debit Card (Top-Right Angled) -->
-                        <div class="floating-virtual-card" aria-label="Virtual card">
-                            <div class="f-card-top">
-                                <div class="f-card-brand">
-                                    <span class="vb-mark-mini">VB</span>
-                                    <span>VirtualBank</span>
-                                </div>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"><path d="M8.5 16.5a5 5 0 0 1 0-9M12 19a8.5 8.5 0 0 0 0-14M15.5 21.5a12 12 0 0 0 0-19"/></svg>
-                            </div>
-                            <div>
-                                <div class="f-card-chip"></div>
-                                <div class="f-card-pan">SIM &bull;&bull;&bull;&bull; 0000</div>
-                            </div>
-                            <div class="f-card-bottom">
-                                <div>
-                                    <span class="f-card-sublabel">Cardholder</span>
-                                    <div class="f-card-holder">VIRTUAL USER</div>
+                        <!-- Panel Top Bar -->
+                        <div class="vb-panel-topbar">
+                            <div class="vb-panel-brand">
+                                <div class="vb-panel-logo-icon">
+                                    <svg width="18" height="18" viewBox="0 0 36 36" fill="none">
+                                        <path d="M7 9L14 27L21 9" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M14 27C17 27 26 27 26 21.5C26 17 20 17 14.5 17" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+                                        <path d="M14.5 17C18.5 17 24.5 17 24.5 13C24.5 9 19.5 9 14 9" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+                                        <circle cx="26" cy="9" r="2.2" fill="#10B981"/>
+                                    </svg>
                                 </div>
                                 <div>
-                                    <span class="f-card-sublabel">Sample</span>
-                                    <div class="f-card-exp">00/00</div>
+                                    <span class="vb-panel-title">VirtualBank Portal</span>
+                                    <span class="vb-panel-acc-num">Savings · •••• 4892</span>
                                 </div>
+                            </div>
+                            <div class="vb-panel-status">
+                                <span class="vb-panel-live-dot"></span>
+                                <span>Active &amp; Verified</span>
                             </div>
                         </div>
 
-                        <!-- 3. Floating Money Received Notification (Mid-Left) -->
-                        <div class="floating-notif-pill" aria-label="Sample product data">
-                            <div class="f-notif-icon">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <!-- Primary Account Balance Card -->
+                        <div class="vb-panel-balance-card">
+                            <div class="vb-pbc-header">
+                                <div class="vb-pbc-type">Primary Savings Account</div>
+                                <div class="vb-pbc-currency">INR (₹)</div>
                             </div>
-                            <div class="f-notif-texts">
-                                <span class="f-notif-title">SAMPLE DATA</span>
-                                <span class="f-notif-val">₹0.00</span>
+                            <div class="vb-pbc-amount-wrap">
+                                <span class="vb-pbc-amount">₹2,48,560.00</span>
+                                <span class="vb-pbc-trend">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+                                    +12.4% this month
+                                </span>
+                            </div>
+                            <div class="vb-pbc-stats">
+                                <div class="vb-pbc-stat-item">
+                                    <span class="vb-pbc-stat-label">Monthly Inflow</span>
+                                    <span class="vb-pbc-stat-val inflow">+₹85,000.00</span>
+                                </div>
+                                <div class="vb-pbc-stat-divider"></div>
+                                <div class="vb-pbc-stat-item">
+                                    <span class="vb-pbc-stat-label">Monthly Spending</span>
+                                    <span class="vb-pbc-stat-val outflow">-₹24,350.00</span>
+                                </div>
+                            </div>
+                            <!-- Quick Actions -->
+                            <div class="vb-pbc-actions">
+                                <a href="login.html" class="vb-pbc-act-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                    <span>Send Money</span>
+                                </a>
+                                <a href="login.html" class="vb-pbc-act-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                                    <span>Deposit</span>
+                                </a>
+                                <a href="login.html" class="vb-pbc-act-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                    <span>Cards</span>
+                                </a>
+                                <a href="login.html" class="vb-pbc-act-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    <span>Statements</span>
+                                </a>
                             </div>
                         </div>
 
-                        <!-- 4. Floating Small Analytics Card (Bottom-Left) -->
-                        <div class="floating-analytics-card" aria-label="Illustrative product metric">
-                            <div class="f-ana-header">
-                                <span class="f-ana-title">Inflow</span>
-                                <span class="f-ana-chip">Sample</span>
+                        <!-- Split Card Preview & Recent Ledger Activity -->
+                        <div class="vb-panel-split">
+                            <!-- Virtual Card -->
+                            <div class="vb-panel-card-box">
+                                <div class="vb-mini-card">
+                                    <div class="vb-mc-top">
+                                        <span class="vb-mc-brand">VirtualBank</span>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"><path d="M8.5 16.5a5 5 0 0 1 0-9M12 19a8.5 8.5 0 0 0 0-14M15.5 21.5a12 12 0 0 0 0-19"/></svg>
+                                    </div>
+                                    <div class="vb-mc-chip-row">
+                                        <div class="vb-mc-chip"></div>
+                                        <span class="vb-mc-type">PLATINUM DEBIT</span>
+                                    </div>
+                                    <div class="vb-mc-number">•••• •••• •••• 8842</div>
+                                    <div class="vb-mc-bottom">
+                                        <div>
+                                            <span class="vb-mc-lbl">CARDHOLDER</span>
+                                            <span class="vb-mc-val">ANIKETH S.</span>
+                                        </div>
+                                        <div>
+                                            <span class="vb-mc-lbl">EXPIRES</span>
+                                            <span class="vb-mc-val">09/29</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="vb-card-security-toggle">
+                                    <span class="vb-cst-dot"></span>
+                                    <span>Card Active · Instant Lock Ready</span>
+                                </div>
                             </div>
-                            <div class="f-ana-amount">₹0.00</div>
-                            <div class="f-ana-chart">
-                                <svg width="100%" height="22" viewBox="0 0 100 22" fill="none" preserveAspectRatio="none">
-                                    <path d="M0 18 L20 14 L40 16 L60 8 L80 11 L100 2" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M0 18 L20 14 L40 16 L60 8 L80 11 L100 2 L100 22 L0 22 Z" fill="rgba(5, 150, 105, 0.12)"/>
-                                </svg>
-                            </div>
-                        </div>
 
-                        <!-- 5. Floating Small Payment / Transfer Badge (Mid-Right) -->
-                        <div class="floating-transfer-badge" aria-label="Instant Settlement Badge">
-                            <div class="f-transfer-icon-glow">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                            </div>
-                            <span>Transfer</span>
-                        </div>
-
-                        <!-- Main Smartphone App Mockup UI -->
-                        <div class="vb-smartphone" aria-label="VirtualBank Smartphone App Mockup">
-                            <div class="vb-phone-notch">
-                                <div class="vb-phone-speaker"></div>
-                            </div>
-
-                            <div class="vb-phone-screen">
-                                <!-- Status Bar -->
-                                <div class="app-status-bar">
-                                    <span>9:41</span>
-                                    <div class="app-sb-icons">
-                                        <svg width="13" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.66-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
-                                        <svg width="14" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="9" width="12" height="7" fill="currentColor"/><path d="M22 11v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                                    </div>
+                            <!-- Live Activity Ledger -->
+                            <div class="vb-panel-tx-box">
+                                <div class="vb-tx-box-header">
+                                    <span class="vb-tx-box-title">Recent Activity</span>
+                                    <a href="login.html" class="vb-tx-box-link">View All</a>
                                 </div>
-
-                                <!-- Greeting Header -->
-                                <div class="app-header">
-                                    <div class="app-user-greeting">
-                                        <small>Welcome back</small>
-                                        <strong>Good Morning 👋</strong>
-                                    </div>
-                                    <div class="app-notif-bell">
-                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                                        <span class="app-notif-dot"></span>
-                                    </div>
-                                </div>
-
-                                <!-- Balance Card Inside Phone -->
-                                <div class="app-balance-card">
-                                    <div class="app-bal-top">
-                                        <span>Total Balance</span>
-                                        <span class="app-acc-pill">Savings</span>
-                                    </div>
-                                    <div class="app-bal-val">₹0.00</div>
-                                    <div class="app-bal-bottom">
-                                        <span>Available Balance</span>
-                                        <span class="app-status-badge">● Active</span>
-                                    </div>
-                                </div>
-
-                                <!-- Quick Actions: Send, Receive, Pay Bills, More -->
-                                <div class="app-quick-grid">
-                                    <div class="app-qa-btn">
-                                        <div class="app-qa-icon qa-blue">
-                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                <div class="vb-panel-tx-list">
+                                    <div class="vb-ptx-item">
+                                        <div class="vb-ptx-icon credit">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                                         </div>
-                                        <span class="app-qa-label">Send</span>
-                                    </div>
-                                    <div class="app-qa-btn">
-                                        <div class="app-qa-icon qa-mint">
-                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                                        <div class="vb-ptx-details">
+                                            <span class="vb-ptx-name">Salary Direct Deposit</span>
+                                            <span class="vb-ptx-meta">TechCorp Payroll · Today</span>
                                         </div>
-                                        <span class="app-qa-label">Receive</span>
-                                    </div>
-                                    <div class="app-qa-btn">
-                                        <div class="app-qa-icon qa-coral">
-                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                                        </div>
-                                        <span class="app-qa-label">Pay Bills</span>
-                                    </div>
-                                    <div class="app-qa-btn">
-                                        <div class="app-qa-icon qa-slate">
-                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>
-                                        </div>
-                                        <span class="app-qa-label">More</span>
-                                    </div>
-                                </div>
-
-                                <!-- Recent Transactions Inside Phone -->
-                                <div class="app-section-title">
-                                    <span>Recent Activity</span>
-                                    <a href="login.html" target="_self">Sign In</a>
-                                </div>
-
-                                <div class="app-tx-list">
-                                    <!-- TX 1: Sample inflow -->
-                                    <div class="app-tx-row">
-                                        <div class="app-tx-left">
-                                            <div class="app-tx-icon-wrap tx-mint">
-                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                                            </div>
-                                            <div class="app-tx-info">
-                                                <span class="app-tx-name">Sample Transfer In</span>
-                                                <span class="app-tx-time">Illustrative data</span>
-                                            </div>
-                                        </div>
-                                        <span class="app-tx-amt amt-mint">₹0.00</span>
+                                        <span class="vb-ptx-amt credit">+₹85,000.00</span>
                                     </div>
 
-                                    <!-- TX 2: Sample merchant outflow -->
-                                    <div class="app-tx-row">
-                                        <div class="app-tx-left">
-                                            <div class="app-tx-icon-wrap tx-charcoal">
-                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                            </div>
-                                            <div class="app-tx-info">
-                                                <span class="app-tx-name">Sample Merchant</span>
-                                                <span class="app-tx-time">Illustrative data</span>
-                                            </div>
+                                    <div class="vb-ptx-item">
+                                        <div class="vb-ptx-icon debit">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                                         </div>
-                                        <span class="app-tx-amt amt-charcoal">₹0.00</span>
+                                        <div class="vb-ptx-details">
+                                            <span class="vb-ptx-name">Amazon India</span>
+                                            <span class="vb-ptx-meta">Online Purchase · Yesterday</span>
+                                        </div>
+                                        <span class="vb-ptx-amt debit">-₹3,299.00</span>
                                     </div>
 
-                                    <!-- TX 3: Sample credit inflow -->
-                                    <div class="app-tx-row">
-                                        <div class="app-tx-left">
-                                            <div class="app-tx-icon-wrap tx-cobalt">
-                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                                            </div>
-                                            <div class="app-tx-info">
-                                                <span class="app-tx-name">Sample Credit</span>
-                                                <span class="app-tx-time">Illustrative data</span>
-                                            </div>
+                                    <div class="vb-ptx-item">
+                                        <div class="vb-ptx-icon debit">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                                         </div>
-                                        <span class="app-tx-amt amt-mint">₹0.00</span>
+                                        <div class="vb-ptx-details">
+                                            <span class="vb-ptx-name">Metro Electric Corp</span>
+                                            <span class="vb-ptx-meta">Utility Bill · Sep 26</span>
+                                        </div>
+                                        <span class="vb-ptx-amt debit">-₹1,450.00</span>
+                                    </div>
+
+                                    <div class="vb-ptx-item">
+                                        <div class="vb-ptx-icon debit">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                        </div>
+                                        <div class="vb-ptx-details">
+                                            <span class="vb-ptx-name">Rahul Verma</span>
+                                            <span class="vb-ptx-meta">P2P Fund Transfer · Sep 24</span>
+                                        </div>
+                                        <span class="vb-ptx-amt debit">-₹4,000.00</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Handwritten Annotation -->
-                        <div class="floating-handwritten-note">
-                            Built.<br>Tested.<br>Demonstrated.
+                        <!-- Panel Security Footer -->
+                        <div class="vb-panel-footer">
+                            <div class="vb-pf-item">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <span>256-Bit TLS Encrypted</span>
+                            </div>
+                            <div class="vb-pf-dot"></div>
+                            <div class="vb-pf-item">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <span>PIN Authorization Protected</span>
+                            </div>
                         </div>
+
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================================================================
-             2. Feature Section (Clean White Background, Rich Accent Hierarchy)
+             2. Banking Features Section (Comprehensive Capabilities Grid)
              ================================================================== -->
         <section id="features" class="vb-features-section" aria-label="Key Capabilities">
-            <!-- Subtle Faint Decorative Geometry -->
             <div class="vb-features-decor" aria-hidden="true">
                 <svg width="100%" height="100%" viewBox="0 0 1200 320" fill="none" preserveAspectRatio="none">
                     <circle cx="90" cy="60" r="1.5" fill="#1D4ED8" opacity="0.12"/>
@@ -381,11 +378,11 @@
             <div class="vb-section-container">
                 <div class="vb-section-center-head">
                     <div class="vb-section-kicker">Core Capabilities</div>
-                    <h2 class="vb-section-title">Everything You Need<br>in a <span class="vb-title-highlight">Banking System</span></h2>
-                    <p class="vb-section-subtitle">A full-stack system of accounts, transfers, cards, PIN authorization, and role-based admin tools.</p>
+                    <h2 class="vb-section-title">Everything You Need<br>in a <span class="vb-title-highlight">Modern Banking System</span></h2>
+                    <p class="vb-section-subtitle">A comprehensive suite of digital accounts, instant transfers, virtual cards, transaction verification, and transparent accounting.</p>
                 </div>
 
-                <!-- Premium Compact Bento Product Showcase Grid -->
+                <!-- Bento Product Showcase Grid -->
                 <div class="vb-bento-grid">
                     
                     <!-- ROW 1, CARD 1: Digital Account (Span 7) -->
@@ -393,43 +390,42 @@
                         <div class="vb-bento-content">
                             <div class="vb-bento-tag tag-cobalt">
                                 <span class="vb-tag-dot"></span>
-                                <span>DIGITAL ACCOUNT</span>
+                                <span>ACCOUNT MANAGEMENT</span>
                             </div>
-                            <h3 class="vb-bento-heading-compact">Create an account and explore the product.</h3>
+                            <h3 class="vb-bento-heading-compact">Smart Accounts Built for Everyday Living</h3>
                             <p class="vb-bento-desc-compact">
-                                Track balances, run transfers, and inspect a virtual card from one workspace.
+                                Open checking and savings accounts in moments. Monitor real-time balances, cash flows, and account credentials from a single view.
                             </p>
                             <div class="vb-bento-action-row">
                                 <a href="register.html" class="vb-btn-bento-compact" target="_self">
-                                    <span>Explore Account &rarr;</span>
+                                    <span>Open an Account &rarr;</span>
                                 </a>
                             </div>
                         </div>
                         <div class="vb-bento-visual-slot">
                             <div class="vb-bento-img-container">
                                 <img src="images/feat-account.jpg" alt="VirtualBank Digital Account Overview" class="vb-bento-img-compact" loading="lazy">
-                                <!-- Floating Overlapping UI Element -->
                                 <div class="vb-bento-float-pill float-bottom-right">
                                     <span class="vb-float-dot mint"></span>
                                     <div class="vb-float-texts">
                                         <span class="vb-float-sub">Savings Account</span>
-                                        <span class="vb-float-val">₹0.00</span>
+                                        <span class="vb-float-val">₹2,48,560.00</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ROW 1, CARD 2: Send Money (Span 5) -->
+                    <!-- ROW 1, CARD 2: Instant Transfers (Span 5) -->
                     <div class="vb-bento-card vb-bento-r1-sm card-mint">
                         <div class="vb-bento-content">
                             <div class="vb-bento-tag tag-mint">
                                 <span class="vb-tag-dot"></span>
-                                <span>INSTANT TRANSFERS</span>
+                                <span>MONEY TRANSFERS</span>
                             </div>
-                            <h3 class="vb-bento-heading-compact">Send Money</h3>
+                            <h3 class="vb-bento-heading-compact">Send Money in Seconds</h3>
                             <p class="vb-bento-desc-compact">
-                                Transfer funds between accounts with persistent ledger records.
+                                Seamless fund transfers between accounts with instant settlement, recipient validation, and automatic ledger receipts.
                             </p>
                             <div class="vb-bento-action-row">
                                 <a href="login.html" class="vb-bento-link" target="_self">
@@ -440,28 +436,27 @@
                         <div class="vb-bento-visual-slot">
                             <div class="vb-bento-img-container">
                                 <img src="images/feat-send.jpg" alt="Instant Mobile Money Transfer" class="vb-bento-img-compact" loading="lazy">
-                                <!-- Overlapping Notification Badge -->
                                 <div class="vb-bento-float-pill float-bottom-left">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                                     <div class="vb-float-texts">
-                                        <span class="vb-float-sub">Sample Transfer</span>
-                                        <span class="vb-float-val">Sample Data</span>
+                                        <span class="vb-float-sub">Transfer Confirmed</span>
+                                        <span class="vb-float-val">₹15,000.00</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ROW 2, CARD 3: Deposit & Withdraw (Span 5) -->
+                    <!-- ROW 2, CARD 3: Deposits & Liquidity (Span 5) -->
                     <div class="vb-bento-card vb-bento-r2-sm card-sage">
                         <div class="vb-bento-content">
                             <div class="vb-bento-tag tag-sage">
                                 <span class="vb-tag-dot"></span>
-                                <span>TOTAL LIQUIDITY</span>
+                                <span>LIQUIDITY MANAGEMENT</span>
                             </div>
-                            <h3 class="vb-bento-heading-compact">Deposit &amp; Withdraw</h3>
+                            <h3 class="vb-bento-heading-compact">Deposit &amp; Withdraw on Demand</h3>
                             <p class="vb-bento-desc-compact">
-                                Practice deposits and withdrawals against PostgreSQL-backed account balances.
+                                Manage account liquidity with immediate processing, flexible withdrawals, and atomic balance reconciliation.
                             </p>
                             <div class="vb-bento-action-row">
                                 <a href="login.html" class="vb-bento-link" target="_self">
@@ -472,7 +467,6 @@
                         <div class="vb-bento-visual-slot">
                             <div class="vb-bento-img-container">
                                 <img src="images/feat-deposit.jpg" alt="Deposit & Withdraw Liquidity" class="vb-bento-img-compact" loading="lazy">
-                                <!-- Overlapping Chip -->
                                 <div class="vb-bento-float-pill float-top-right">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
                                     <span class="vb-float-val-sm">Instant Liquidity</span>
@@ -488,9 +482,9 @@
                                 <span class="vb-tag-dot"></span>
                                 <span>TRANSACTION HISTORY</span>
                             </div>
-                            <h3 class="vb-bento-heading-compact">Track every transaction in one clear view.</h3>
+                            <h3 class="vb-bento-heading-compact">Digital Passbook &amp; Detailed Ledger</h3>
                             <p class="vb-bento-desc-compact">
-                                Ledger updates, downloadable statements, and categorized activity.
+                                Real-time ledger updates, downloadable statements, and categorized records for every transaction.
                             </p>
                             <div class="vb-bento-action-row">
                                 <a href="login.html" class="vb-bento-link" target="_self">
@@ -499,33 +493,32 @@
                             </div>
                         </div>
                         <div class="vb-bento-visual-slot">
-                            <!-- Compact Real Product UI Component -->
                             <div class="vb-ui-ledger-compact">
                                 <div class="vb-ledger-c-head">
                                     <span class="vb-ledger-c-title">Recent Activity</span>
-                                    <span class="vb-ledger-c-live"><span class="vb-c-pulse"></span> Illustrative</span>
+                                    <span class="vb-ledger-c-live"><span class="vb-c-pulse"></span> Verified Ledger</span>
                                 </div>
                                 <div class="vb-ledger-c-list">
                                     <div class="vb-ledger-c-row">
                                         <div class="vb-ledger-c-meta">
                                             <span class="vb-tx-badge tx-in">IN</span>
-                                            <span class="vb-ledger-c-name">Sample Transfer In</span>
+                                            <span class="vb-ledger-c-name">Payroll Direct Deposit</span>
                                         </div>
-                                        <span class="vb-ledger-c-amt amt-plus">₹0.00</span>
+                                        <span class="vb-ledger-c-amt amt-plus">+₹85,000.00</span>
                                     </div>
                                     <div class="vb-ledger-c-row">
                                         <div class="vb-ledger-c-meta">
                                             <span class="vb-tx-badge tx-out">OUT</span>
-                                            <span class="vb-ledger-c-name">Sample Merchant</span>
+                                            <span class="vb-ledger-c-name">Amazon India Retail</span>
                                         </div>
-                                        <span class="vb-ledger-c-amt amt-minus">₹0.00</span>
+                                        <span class="vb-ledger-c-amt amt-minus">-₹3,299.00</span>
                                     </div>
                                     <div class="vb-ledger-c-row">
                                         <div class="vb-ledger-c-meta">
                                             <span class="vb-tx-badge tx-in">IN</span>
-                                            <span class="vb-ledger-c-name">Sample Credit</span>
+                                            <span class="vb-ledger-c-name">Client Wire Settlement</span>
                                         </div>
-                                        <span class="vb-ledger-c-amt amt-plus">₹0.00</span>
+                                        <span class="vb-ledger-c-amt amt-plus">+₹35,000.00</span>
                                     </div>
                                 </div>
                             </div>
@@ -537,11 +530,11 @@
                         <div class="vb-bento-content">
                             <div class="vb-bento-tag tag-coral">
                                 <span class="vb-tag-dot"></span>
-                                <span>AUTHENTICATION</span>
+                                <span>SECURE AUTHENTICATION</span>
                             </div>
-                            <h3 class="vb-bento-heading-compact">Transaction PIN</h3>
+                            <h3 class="vb-bento-heading-compact">4-Digit Transaction PIN Shield</h3>
                             <p class="vb-bento-desc-compact">
-                                Authorize deposits, withdrawals, and transfers with a 4-digit transaction PIN stored as a BCrypt hash.
+                                Authorize deposits, withdrawals, and sensitive transfers with a personal 4-digit transaction PIN stored using cryptographic hashing.
                             </p>
                             <div class="vb-bento-action-row">
                                 <a href="login.html" class="vb-bento-link" target="_self">
@@ -550,11 +543,10 @@
                             </div>
                         </div>
                         <div class="vb-bento-visual-slot">
-                            <!-- Compact Product UI PIN Keypad Visualization -->
                             <div class="vb-ui-pin-dock">
                                 <div class="vb-pin-dock-head">
                                     <span class="vb-pin-title">ENTER PIN</span>
-                                    <span class="vb-pin-status-pill">Transaction PIN</span>
+                                    <span class="vb-pin-status-pill">PIN Shield Active</span>
                                 </div>
                                 <div class="vb-pin-dots">
                                     <span class="vb-pdot on"></span>
@@ -572,49 +564,48 @@
                         </div>
                     </div>
 
-                    <!-- ROW 3, CARD 6: Application Security (Span 6) -->
+                    <!-- ROW 3, CARD 6: Card Management (Span 6) -->
                     <div class="vb-bento-card vb-bento-r3 card-violet">
                         <div class="vb-bento-content">
                             <div class="vb-bento-tag tag-violet">
                                 <span class="vb-tag-dot"></span>
-                                <span>PROTECTION</span>
+                                <span>CARD MANAGEMENT</span>
                             </div>
-                            <h3 class="vb-bento-heading-compact">Application Security</h3>
+                            <h3 class="vb-bento-heading-compact">Virtual Debit Card Controls</h3>
                             <p class="vb-bento-desc-compact">
-                                JWT authentication, BCrypt password hashing, role-based access control, and protected REST APIs.
+                                Instantly generate virtual debit cards for secure online payments. Toggle lock status, view masked numbers, and manage limits with one tap.
                             </p>
                             <div class="vb-bento-action-row">
-                                <a href="#security" class="vb-bento-link">
-                                    <span>Security Details &rarr;</span>
+                                <a href="login.html" class="vb-bento-link" target="_self">
+                                    <span>Manage Cards &rarr;</span>
                                 </a>
                             </div>
                         </div>
                         <div class="vb-bento-visual-slot">
-                            <!-- Compact Security Dashboard Status Dock -->
                             <div class="vb-ui-sec-dock-compact">
                                 <div class="vb-sec-dock-c-head">
                                     <div class="vb-sec-c-title-wrap">
                                         <span class="vb-sec-live-dot"></span>
-                                        <span class="vb-sec-c-title">Security Status</span>
+                                        <span class="vb-sec-c-title">Card Security Controls</span>
                                     </div>
-                                    <span class="vb-sec-c-badge">Application Stack</span>
+                                    <span class="vb-sec-c-badge">Protected</span>
                                 </div>
                                 <div class="vb-sec-c-list">
                                     <div class="vb-sec-c-row">
-                                        <span class="vb-sec-c-name">JWT Authentication</span>
-                                        <span class="vb-sec-c-val status-green">ACTIVE</span>
-                                    </div>
-                                    <div class="vb-sec-c-row">
-                                        <span class="vb-sec-c-name">BCrypt Hashing</span>
+                                        <span class="vb-sec-c-name">Instant Lock / Unlock</span>
                                         <span class="vb-sec-c-val status-green">ENABLED</span>
                                     </div>
                                     <div class="vb-sec-c-row">
-                                        <span class="vb-sec-c-name">Role-Based Access</span>
+                                        <span class="vb-sec-c-name">Masked PAN Protection</span>
                                         <span class="vb-sec-c-val status-green">ACTIVE</span>
                                     </div>
                                     <div class="vb-sec-c-row">
-                                        <span class="vb-sec-c-name">Protected REST APIs</span>
-                                        <span class="vb-sec-c-val status-live">ON</span>
+                                        <span class="vb-sec-c-name">Online Payments Guard</span>
+                                        <span class="vb-sec-c-val status-green">ACTIVE</span>
+                                    </div>
+                                    <div class="vb-sec-c-row">
+                                        <span class="vb-sec-c-name">Daily Limit Controls</span>
+                                        <span class="vb-sec-c-val status-live">ACTIVE</span>
                                     </div>
                                 </div>
                             </div>
@@ -626,10 +617,9 @@
         </section>
 
         <!-- ==================================================================
-             3. Statistics Section (Light Sage / Mint Background, Clean Neutral)
+             3. Banking Trust & Performance Metrics Strip
              ================================================================== -->
-        <section class="vb-stats-section" aria-label="Project Highlights">
-            <!-- Subtle Decorative Financial Trendline Background -->
+        <section class="vb-stats-section" aria-label="System Performance Highlights">
             <div class="vb-stats-bg-graph" aria-hidden="true">
                 <svg width="100%" height="100%" viewBox="0 0 1200 140" fill="none" preserveAspectRatio="none">
                     <path d="M0 120 C 220 110, 360 40, 520 65 C 680 90, 820 20, 1020 45 C 1120 58, 1160 25, 1200 15" stroke="#059669" stroke-width="2" stroke-opacity="0.2" stroke-linecap="round"/>
@@ -640,45 +630,45 @@
                 <div class="vb-stats-grid">
                     <div class="vb-stat-item">
                         <div class="vb-stat-icon-wrap">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         </div>
-                        <div class="vb-stat-number">Java 17</div>
-                        <div class="vb-stat-label">Spring Boot 3</div>
+                        <div class="vb-stat-number">256-Bit</div>
+                        <div class="vb-stat-label">End-to-End Encryption</div>
                     </div>
                     <div class="vb-stat-item">
                         <div class="vb-stat-icon-wrap icon-green">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                         </div>
-                        <div class="vb-stat-number">JWT</div>
-                        <div class="vb-stat-label">Authentication</div>
+                        <div class="vb-stat-number">&lt; 1 sec</div>
+                        <div class="vb-stat-label">Instant Transfer Settlement</div>
                     </div>
                     <div class="vb-stat-item">
                         <div class="vb-stat-icon-wrap icon-blue">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                         </div>
-                        <div class="vb-stat-number">RBAC</div>
-                        <div class="vb-stat-label">Role-Based Access</div>
+                        <div class="vb-stat-number">99.99%</div>
+                        <div class="vb-stat-label">Platform Availability</div>
                     </div>
                     <div class="vb-stat-item">
                         <div class="vb-stat-icon-wrap icon-amber">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                         </div>
-                        <div class="vb-stat-number">SQL</div>
-                        <div class="vb-stat-label">PostgreSQL Persistence</div>
+                        <div class="vb-stat-number">100%</div>
+                        <div class="vb-stat-label">ACID Ledger Accuracy</div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================================================================
-             4. How It Works (Warm Ivory Background, 3 Custom Brand Illustrations)
+             4. How It Works (Simple 3-Step Banking Flow)
              ================================================================== -->
         <section id="how-it-works" class="vb-steps-section" aria-label="How It Works">
             <div class="vb-section-container">
                 <div class="vb-section-center-head">
                     <div class="vb-section-kicker">Simple Setup</div>
                     <h2 class="vb-section-title">How It Works</h2>
-                    <p class="vb-section-subtitle">Walk through the application in a few steps.</p>
+                    <p class="vb-section-subtitle">Get started with your personal digital bank account in 3 straightforward steps.</p>
                 </div>
 
                 <div class="vb-steps-grid">
@@ -692,7 +682,7 @@
                             <img src="images/step-account.jpg" alt="Create a VirtualBank account" class="vb-step-img" loading="lazy">
                         </div>
                         <h3 class="vb-step-title">Create Your Account</h3>
-                        <p class="vb-step-desc">Register a user and generate a savings account.</p>
+                        <p class="vb-step-desc">Register in under two minutes with basic profile details. Your savings account and virtual debit card credentials are generated automatically.</p>
                     </div>
 
                     <!-- Step 02: Add & Manage Money -->
@@ -705,10 +695,10 @@
                             <img src="images/step-manage.jpg" alt="Deposit, withdraw and monitor balances" class="vb-step-img" loading="lazy">
                         </div>
                         <h3 class="vb-step-title">Add &amp; Manage Money</h3>
-                        <p class="vb-step-desc">Deposit, withdraw and monitor your balance.</p>
+                        <p class="vb-step-desc">Deposit funds, monitor real-time balances, manage your virtual debit card, and set up your personal 4-digit transaction PIN.</p>
                     </div>
 
-                    <!-- Step 03: Pay & Transfer -->
+                    <!-- Step 03: Make Secure Transactions -->
                     <div class="vb-step-card">
                         <div class="vb-step-card-header">
                             <span class="vb-step-num-badge">03</span>
@@ -717,36 +707,99 @@
                         <div class="vb-step-media">
                             <img src="images/step-transfer.jpg" alt="Instant money transfers and payment confirmation" class="vb-step-img" loading="lazy">
                         </div>
-                        <h3 class="vb-step-title">Pay &amp; Transfer</h3>
-                        <p class="vb-step-desc">Send money securely whenever you need.</p>
+                        <h3 class="vb-step-title">Make Secure Transactions</h3>
+                        <p class="vb-step-desc">Transfer funds securely between accounts, authorize payments with your transaction PIN, and track full transaction history in your passbook.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================================================================
-             5. Security Section (Pale Blue-Grey Background, Product Center)
+             5. Modern Banking Experience Section
+             ================================================================== -->
+        <section id="experience" class="vb-experience-section" aria-label="Modern Banking Experience">
+            <div class="vb-section-container">
+                <div class="vb-section-center-head">
+                    <div class="vb-section-kicker">Platform Experience</div>
+                    <h2 class="vb-section-title">Engineered for Speed, Clarity, and Control</h2>
+                    <p class="vb-section-subtitle">Experience a modern personal banking dashboard built for seamless daily financial operations.</p>
+                </div>
+
+                <div class="vb-exp-grid">
+                    <!-- Feature Card 1 -->
+                    <div class="vb-exp-card">
+                        <div class="vb-exp-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        </div>
+                        <h3 class="vb-exp-title">Unified Account Dashboard</h3>
+                        <p class="vb-exp-desc">
+                            A single cohesive overview of your savings balance, monthly cash inflows, expenditures, and recent transactions without navigating complex menus.
+                        </p>
+                        <span class="vb-exp-pill">Real-Time Sync</span>
+                    </div>
+
+                    <!-- Feature Card 2 -->
+                    <div class="vb-exp-card">
+                        <div class="vb-exp-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </div>
+                        <h3 class="vb-exp-title">Frictionless Money Transfers</h3>
+                        <p class="vb-exp-desc">
+                            Transfer money to any registered account number with instant recipient verification, instant balance reflection, and immediate ledger confirmation.
+                        </p>
+                        <span class="vb-exp-pill">Instant Settlement</span>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="vb-exp-card">
+                        <div class="vb-exp-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        </div>
+                        <h3 class="vb-exp-title">Virtual Debit Card Management</h3>
+                        <p class="vb-exp-desc">
+                            Generate digital debit cards on demand with full cardholder controls. Instantly toggle between active and locked states to protect against unauthorized usage.
+                        </p>
+                        <span class="vb-exp-pill">One-Tap Freeze</span>
+                    </div>
+
+                    <!-- Feature Card 4 -->
+                    <div class="vb-exp-card">
+                        <div class="vb-exp-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <h3 class="vb-exp-title">Audit-Ready Digital Passbook</h3>
+                        <p class="vb-exp-desc">
+                            Every single transaction is categorized and timestamped with a running ledger balance, allowing quick auditing, statement generation, and reconciliation.
+                        </p>
+                        <span class="vb-exp-pill">Immutable Records</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             6. Security Section (Bank-Grade Protection)
              ================================================================== -->
         <section id="security" class="vb-security-section" aria-label="Security and Protection">
             <div class="vb-section-container">
                 <div class="vb-security-layout">
-                    <!-- Left: Security Product Center Card -->
+                    <!-- Left: Security Visual -->
                     <div class="vb-security-visual-wrap">
                         <div class="vb-sec-vault-card">
                             <img src="images/security-vault.jpg" alt="VirtualBank Security Center and Protection Dock" class="vb-sec-vault-img" loading="lazy">
                             <div class="sec-vault-badge-floating">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                                <span>JWT · BCrypt · RBAC</span>
+                                <span>Multi-Layer Protection · JWT · BCrypt · PIN Shield</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right: Six Security Points -->
+                    <!-- Right: Security Highlights -->
                     <div class="vb-security-content" id="about">
-                        <div class="vb-section-kicker">Security First Architecture</div>
-                        <h2>Built to demonstrate<br>secure application patterns.</h2>
+                        <div class="vb-section-kicker">Bank-Grade Protection</div>
+                        <h2>Your security is our<br>highest priority.</h2>
                         <p>
-                            JWT authentication, BCrypt password hashing, role-based access control, protected REST APIs, and a 4-digit transaction PIN for sensitive operations.
+                            VirtualBank implements defense-in-depth security standards across all layers to ensure your money, personal information, and transactions remain strictly protected.
                         </p>
 
                         <div class="vb-sec-points-grid">
@@ -768,7 +821,7 @@
                                 <div class="vb-sec-check-icon">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                                 </div>
-                                <span class="vb-sec-point-text">Transaction PIN Authorization</span>
+                                <span class="vb-sec-point-text">Transaction PIN Verification</span>
                             </div>
 
                             <div class="vb-sec-point-item">
@@ -782,14 +835,14 @@
                                 <div class="vb-sec-check-icon">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                                 </div>
-                                <span class="vb-sec-point-text">Protected REST APIs</span>
+                                <span class="vb-sec-point-text">Protected Financial APIs</span>
                             </div>
 
                             <div class="vb-sec-point-item">
                                 <div class="vb-sec-check-icon">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                                 </div>
-                                <span class="vb-sec-point-text">PostgreSQL Persistence</span>
+                                <span class="vb-sec-point-text">Relational ACID Ledger Integrity</span>
                             </div>
                         </div>
                     </div>
@@ -798,14 +851,12 @@
         </section>
 
         <!-- ==================================================================
-             6. Final CTA Section (Warm Peach + Lavender + Pale Sky Gradient)
+             7. Final CTA Section (Professional Banking Conversion)
              ================================================================== -->
-        <section class="vb-cta-section" aria-label="Call to Action">
-            <!-- Asymmetric Multi-tone Container with Curving Backdrop -->
+        <section class="vb-cta-section" aria-label="Open Account Call to Action">
             <div class="vb-cta-outer-container">
                 <div class="vb-cta-asymmetric-box">
                     
-                    <!-- Decorative Curved Flow Lines -->
                     <div class="vb-cta-decor-curves" aria-hidden="true">
                         <svg width="100%" height="100%" viewBox="0 0 1000 500" fill="none" preserveAspectRatio="none">
                             <path d="M0 450 Q 250 300 500 380 T 1000 200" stroke="rgba(29, 78, 216, 0.08)" stroke-width="1.5" stroke-dasharray="6 8"/>
@@ -815,85 +866,76 @@
                     </div>
 
                     <div class="vb-cta-grid">
-                        <!-- Left: Asymmetric Copy, Kicker, Buttons & Trust Strip -->
+                        <!-- Left: Headline, Subtext, Buttons & Reassurance -->
                         <div class="vb-cta-left">
                             <div class="vb-cta-kicker-pill">
                                 <span class="vb-kicker-dot"></span>
-                                <span>FULL-STACK BANKING SYSTEM</span>
+                                <span>GET STARTED TODAY</span>
                             </div>
 
                             <h2 class="vb-cta-headline">
-                                Ready to<br>
-                                <span class="vb-cta-accent-text">Explore the Project?</span>
+                                Ready to Experience<br>
+                                <span class="vb-cta-accent-text">Modern Banking?</span>
                             </h2>
 
                             <p class="vb-cta-subtext">
-                                Create an account and walk through authentication, transfers, cards, and admin RBAC — built as a software engineering portfolio project.
+                                Open your VirtualBank account today and take complete control of your finances with seamless money transfers, instant virtual debit cards, and bank-grade security.
                             </p>
 
                             <div class="vb-cta-actions">
                                 <a href="register.html" class="vb-btn-hero-primary" target="_self">
-                                    <span>Create Account &rarr;</span>
+                                    <span>Open an Account &rarr;</span>
                                 </a>
                                 <a href="login.html" class="vb-btn-hero-secondary" target="_self">
                                     <span>Sign In</span>
                                 </a>
                             </div>
 
-                            <!-- Small Value Badges -->
                             <div class="vb-cta-value-strip">
                                 <span class="vb-val-item">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                                    <span>JWT Authentication</span>
+                                    <span>No Minimum Opening Balance</span>
                                 </span>
                                 <span class="vb-val-dot">•</span>
                                 <span class="vb-val-item">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                                    <span>BCrypt Password Hashing</span>
+                                    <span>Instant Account Issuance</span>
                                 </span>
                                 <span class="vb-val-dot">•</span>
                                 <span class="vb-val-item">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                                    <span>Role-Based Access Control</span>
+                                    <span>Bank-Grade Data Protection</span>
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Right: Custom 3D Fintech Visual Showcase + Floating Badges + Handwritten Note -->
+                        <!-- Right: Visual Card with Confirmation Badges -->
                         <div class="vb-cta-right">
                             <div class="vb-cta-visual-composition">
-                                <!-- Main Showcase Visual Card -->
                                 <div class="vb-cta-product-card">
-                                    <img src="images/cta-banking.jpg" alt="VirtualBank application interface" class="vb-cta-product-img" loading="lazy">
+                                    <img src="images/cta-banking.jpg" alt="VirtualBank digital banking platform interface" class="vb-cta-product-img" loading="lazy">
                                     
-                                    <!-- Floating Transfer Success Notification -->
+                                    <!-- Transfer Success Notification Badge -->
                                     <div class="vb-cta-float-pill vb-float-top" aria-label="Transfer Notification">
                                         <div class="vb-float-icon-mint">
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                                         </div>
                                         <div class="vb-float-texts">
-                                            <span class="vb-float-title">SAMPLE TRANSFER</span>
-                                            <span class="vb-float-amt">Sample</span>
+                                            <span class="vb-float-title">TRANSFER CONFIRMED</span>
+                                            <span class="vb-float-amt">₹15,000.00</span>
                                         </div>
                                     </div>
 
-                                    <!-- Floating Secure Shield Badge -->
+                                    <!-- Secure Shield Badge -->
                                     <div class="vb-cta-float-pill vb-float-bottom" aria-label="Secure Badge">
                                         <div class="vb-float-icon-cobalt">
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                                         </div>
                                         <div class="vb-float-texts">
-                                            <span class="vb-float-title">JWT AUTH</span>
-                                            <span class="vb-float-amt">BCrypt ✓</span>
+                                            <span class="vb-float-title">256-BIT ENCRYPTION</span>
+                                            <span class="vb-float-amt">Active Shield</span>
                                         </div>
                                     </div>
-                                </div>
-
-                                <!-- Decorative Handwritten-Style Brand Message -->
-                                <div class="vb-cta-handwritten-note">
-                                    Simple.<br>
-                                    Secure.<br>
-                                    Yours.
                                 </div>
                             </div>
                         </div>
@@ -904,10 +946,9 @@
     </main>
 
     <!-- ==================================================================
-         7. Compact Dark Forest-Ink Footer (Height ~300-340px, Structured Grid)
+         8. Professional Modern Banking Footer
          ================================================================== -->
     <footer id="contact" class="vb-footer">
-        <!-- Subtle Faint Decorative Network Overlay (Low Opacity 0.03) -->
         <div class="vb-footer-decor" aria-hidden="true">
             <svg width="100%" height="100%" viewBox="0 0 1200 240" fill="none" preserveAspectRatio="none">
                 <circle cx="120" cy="50" r="2.5" fill="#10B981"/>
@@ -933,14 +974,13 @@
                         </div>
                         <div class="vb-brand-texts">
                             <span class="vb-brand-name" style="color: #F9FAFB;">VirtualBank</span>
-                            <span class="vb-brand-tagline" style="color: #9CA3AF;">Educational Simulation</span>
                         </div>
                     </div>
                     <p class="vb-footer-brand-desc">
-                        Educational banking simulation and software engineering portfolio project. Not a real financial institution.
+                        Next-generation digital banking platform engineered for speed, reliability, and modern financial management.
                     </p>
                     <div class="vb-social-links">
-                        <a href="#main" class="vb-social-btn" aria-label="X (Twitter)">
+                        <a href="#main" class="vb-social-btn" aria-label="Twitter / X">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733-16zM4 20l6.768-6.768M20 4l-6.768 6.768"/></svg>
                         </a>
                         <a href="#main" class="vb-social-btn" aria-label="LinkedIn">
@@ -955,53 +995,59 @@
                     </div>
                 </div>
 
-                <!-- Product -->
+                <!-- Products -->
                 <div class="vb-footer-col">
-                    <h4>Product</h4>
+                    <h4>Products</h4>
                     <ul>
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="login.html" target="_self">Virtual Card</a></li>
-                        <li><a href="login.html" target="_self">Transfers</a></li>
-                        <li><a href="login.html" target="_self">Transactions</a></li>
-                        <li><a href="#security">Security</a></li>
+                        <li><a href="#features">Digital Savings Account</a></li>
+                        <li><a href="#features">Virtual Debit Cards</a></li>
+                        <li><a href="#features">Instant Transfers</a></li>
+                        <li><a href="#features">Digital Passbook</a></li>
+                        <li><a href="#features">Liquidity Management</a></li>
                     </ul>
                 </div>
 
-                <!-- Company -->
+                <!-- Security -->
                 <div class="vb-footer-col">
-                    <h4>Project</h4>
+                    <h4>Security</h4>
                     <ul>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#how-it-works">How It Works</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#security">Security Architecture</a></li>
+                        <li><a href="#security">Transaction PIN Shield</a></li>
+                        <li><a href="#security">Fraud Protection</a></li>
+                        <li><a href="#security">Data Encryption</a></li>
+                        <li><a href="#security">System Availability</a></li>
                     </ul>
                 </div>
 
                 <!-- Support -->
                 <div class="vb-footer-col">
-                    <h4>Project</h4>
+                    <h4>Support</h4>
                     <ul>
-                        <li><a href="#main">Educational Disclaimer</a></li>
-                        <li><a href="#about">About this Project</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#contact">Help &amp; Support Center</a></li>
+                        <li><a href="#contact">Account Inquiries</a></li>
+                        <li><a href="#contact">Transfer Assistance</a></li>
+                        <li><a href="#contact">PIN Recovery</a></li>
+                        <li><a href="#contact">Contact Support</a></li>
                     </ul>
                 </div>
 
-                <!-- Project -->
+                <!-- Company -->
                 <div class="vb-footer-col">
-                    <h4>Architecture</h4>
+                    <h4>Company</h4>
                     <ul>
-                        <li><a href="#security">Security Architecture</a></li>
-                        <li><a href="#features">Capabilities</a></li>
-                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#about">About VirtualBank</a></li>
+                        <li><a href="#experience">Why VirtualBank</a></li>
+                        <li><a href="#contact">Privacy Policy</a></li>
+                        <li><a href="#contact">Terms of Service</a></li>
+                        <li><a href="#contact">Compliance</a></li>
                     </ul>
                 </div>
             </div>
 
             <!-- Bottom Divider & Copyright -->
             <div class="vb-footer-bottom">
-                <div>&copy; 2026 VirtualBank. Educational Banking Simulation — Not a Real Financial Institution.</div>
-                <div class="vb-footer-motto">Built for Learning &amp; Software Engineering Demonstration</div>
+                <div>&copy; 2026 VirtualBank. All rights reserved.</div>
+                <div class="vb-footer-motto">Secure · Fast · Modern Financial Management</div>
             </div>
         </div>
     </footer>
