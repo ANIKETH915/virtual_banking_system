@@ -13,42 +13,44 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap');
 
 :root {
-  --vb-bg-ivory: #FAF8F5;
+  --vb-bg-ivory: #FFFFFF;
   --vb-bg-white: #FFFFFF;
-  --vb-bg-sage: #F2F7F4;
-  --vb-bg-bluegrey: #F3F6F9;
-  --vb-border-light: #E5E7EB;
-  --vb-border-subtle: #EAE8E2;
+  --vb-bg-surface: #F8FAFC;
+  --vb-bg-sage: #F0FDF4;
+  --vb-bg-bluegrey: #F8FAFC;
+  --vb-border-light: #E2E8F0;
+  --vb-border-subtle: #EDF2F7;
   
-  --vb-cobalt: #1D4ED8;
-  --vb-cobalt-hover: #1E40AF;
+  --vb-cobalt: #2563EB;
+  --vb-cobalt-hover: #1D4ED8;
+  --vb-cobalt-dark: #1E3A8A;
   --vb-cobalt-light: #EFF6FF;
 
-  --vb-mint: #059669;
+  --vb-mint: #10B981;
   --vb-mint-light: #ECFDF5;
 
-  --vb-violet: #6D28D9;
-  --vb-violet-light: #F5F3FF;
+  --vb-violet: #6366F1;
+  --vb-violet-light: #EEF2FF;
 
-  --vb-coral: #E11D48;
-  --vb-amber: #D97706;
-  --vb-cyan: #0891B2;
+  --vb-coral: #F43F5E;
+  --vb-amber: #F59E0B;
+  --vb-cyan: #0284C7;
 
-  --vb-text-heading: #111827;
-  --vb-text-body: #374151;
-  --vb-text-muted: #6B7280;
-  --vb-text-subtle: #9CA3AF;
+  --vb-text-heading: #0F172A;
+  --vb-text-body: #334155;
+  --vb-text-muted: #64748B;
+  --vb-text-subtle: #94A3B8;
 
-  --vb-footer-bg: #101B1A;
+  --vb-footer-bg: #0F172A;
 
   --font-ui: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-hand: 'Caveat', cursive;
 
-  --vb-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-  --vb-shadow-md: 0 4px 14px rgba(17, 24, 39, 0.06);
-  --vb-shadow-lg: 0 12px 30px rgba(17, 24, 39, 0.08);
-  --vb-shadow-phone: 0 25px 50px -12px rgba(17, 24, 39, 0.18);
+  --vb-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --vb-shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --vb-shadow-lg: 0 16px 36px -8px rgba(37, 99, 235, 0.1), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --vb-shadow-phone: 0 25px 50px -12px rgba(15, 23, 42, 0.14);
 }
 
 [hidden] {
@@ -56,7 +58,7 @@
 }
 
 body.page-landing-light {
-  background-color: var(--vb-bg-ivory);
+  background-color: #FFFFFF;
   color: var(--vb-text-body);
   font-family: var(--font-ui);
   margin: 0;
@@ -66,7 +68,7 @@ body.page-landing-light {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle Ambient Shapes (Neutral Mint & Pale Sky Tints) */
+/* Subtle Ambient Shapes (Soft Blue & Cool Sky Tints) */
 .ambient-glow-wrapper {
   position: absolute;
   top: 0;
@@ -82,31 +84,31 @@ body.page-landing-light {
   position: absolute;
   border-radius: 50%;
   filter: blur(100px);
-  opacity: 0.45;
+  opacity: 0.55;
 }
 
 .ambient-orb-1 {
   top: -80px;
   right: -50px;
-  width: 580px;
-  height: 580px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(219, 234, 254, 0.2) 60%, transparent 80%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.09) 0%, rgba(219, 234, 254, 0.35) 55%, transparent 75%);
 }
 
 .ambient-orb-2 {
-  top: 350px;
+  top: 320px;
   left: -100px;
   width: 520px;
   height: 520px;
-  background: radial-gradient(circle, rgba(224, 231, 255, 0.35) 0%, rgba(243, 232, 255, 0.15) 60%, transparent 80%);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.07) 0%, rgba(224, 231, 255, 0.25) 60%, transparent 80%);
 }
 
 .ambient-grid {
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(to right, rgba(209, 213, 219, 0.3) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(209, 213, 219, 0.3) 1px, transparent 1px);
+    linear-gradient(to right, rgba(203, 213, 225, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 213, 225, 0.35) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at 50% 30%, rgba(0, 0, 0, 0.6) 0%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 30%, rgba(0, 0, 0, 0.6) 0%, transparent 75%);
@@ -127,10 +129,10 @@ body.page-landing-light {
   top: 0;
   z-index: 1000;
   height: 70px;
-  background: rgba(250, 248, 245, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--vb-border-subtle);
+  border-bottom: 1px solid var(--vb-border-light);
   width: 100%;
 }
 
@@ -503,20 +505,20 @@ body.page-landing-light {
 }
 
 /* ==========================================================================
-   1. Hero Section (Warm Ivory #FAF8F5)
+   1. Hero Section (Clean White & Soft Blue Light Fintech)
    ========================================================================== */
 .vb-hero {
   position: relative;
   z-index: 1;
-  background: var(--vb-bg-ivory);
-  padding: 4.5rem 2rem 6.5rem;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  padding: 4.5rem 2rem 6rem;
   width: 100%;
   box-sizing: border-box;
 }
 
 @media (min-width: 1024px) {
   .vb-hero {
-    padding: 5.5rem 2rem 7rem;
+    padding: 5.5rem 2rem 6.5rem;
   }
 }
 
@@ -525,7 +527,7 @@ body.page-landing-light {
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 4rem;
+  gap: 3.5rem;
   align-items: center;
 }
 
@@ -544,22 +546,24 @@ body.page-landing-light {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  background: #FFFFFF;
-  border: 1px solid var(--vb-border-subtle);
-  color: var(--vb-text-heading);
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
   padding: 0.4rem 0.95rem;
   border-radius: 9999px;
   font-size: 0.82rem;
   font-weight: 700;
   margin-bottom: 1.4rem;
-  box-shadow: var(--vb-shadow-sm);
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
 }
 
 .vb-badge-dot {
   width: 8px;
   height: 8px;
-  background: var(--vb-mint);
+  background: #2563EB;
   border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  animation: vbPulse 1.8s infinite ease-in-out;
 }
 
 .vb-hero-headline {
@@ -567,21 +571,22 @@ body.page-landing-light {
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.04em;
-  color: var(--vb-text-heading);
+  color: #0F172A;
   margin: 0 0 1.25rem;
 }
 
-.vb-text-accent {
-  background: linear-gradient(135deg, #1D4ED8 0%, #5B21B6 100%);
+.vb-hero-gradient {
+  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 55%, #0284C7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
+  font-weight: 800;
 }
 
 .vb-hero-subtext {
   font-size: 1.12rem;
   line-height: 1.68;
-  color: var(--vb-text-body);
+  color: #475569;
   margin: 0 0 2.2rem;
   max-width: 530px;
 }
@@ -591,30 +596,30 @@ body.page-landing-light {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .vb-btn-hero-primary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--vb-cobalt);
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
   color: #FFFFFF;
-  padding: 0.9rem 2rem;
+  padding: 0.95rem 2.2rem;
   border-radius: 9999px;
   font-size: 0.98rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.35);
   transition: all 0.2s ease;
   border: none;
   cursor: pointer;
 }
 
 .vb-btn-hero-primary:hover {
-  background: var(--vb-cobalt-hover);
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.32);
+  box-shadow: 0 12px 28px -4px rgba(37, 99, 235, 0.45);
 }
 
 .vb-btn-hero-secondary {
@@ -622,66 +627,71 @@ body.page-landing-light {
   align-items: center;
   gap: 0.5rem;
   background: #FFFFFF;
-  color: var(--vb-text-heading);
-  border: 1px solid var(--vb-border-subtle);
-  padding: 0.9rem 1.8rem;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  padding: 0.95rem 2rem;
   border-radius: 9999px;
   font-size: 0.98rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: var(--vb-shadow-sm);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
   transition: all 0.2s ease;
 }
 
 .vb-btn-hero-secondary:hover {
-  border-color: #CBD5E1;
-  background: #FAF8F5;
+  border-color: #94A3B8;
+  background: #F8FAFC;
   transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
 }
 
-.vb-trust-strip {
+/* 3 Small Feature Highlights */
+.vb-hero-highlights {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.85rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #E2E8F0;
+  margin-top: 0.5rem;
 }
 
-.vb-avatar-stack {
-  display: flex;
+.vb-highlight-item {
+  display: inline-flex;
   align-items: center;
+  gap: 0.6rem;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 0.55rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #1E293B;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: all 0.2s ease;
 }
 
-.vb-avatar-circle {
-  width: 34px;
-  height: 34px;
+.vb-highlight-item:hover {
+  border-color: #BFDBFE;
+  background: #F8FAFC;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.vb-highlight-icon {
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 2px solid #FFFFFF;
+  background: #EFF6FF;
+  color: #2563EB;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #FFFFFF;
-  margin-left: -9px;
-}
-
-.vb-avatar-circle:first-child { margin-left: 0; }
-.vb-av-1 { background: #1D4ED8; }
-.vb-av-2 { background: #059669; }
-.vb-av-3 { background: #6D28D9; }
-.vb-av-4 { background: #D97706; }
-
-.vb-trust-text {
-  font-size: 0.9rem;
-  color: var(--vb-text-body);
-}
-
-.vb-trust-text strong {
-  color: var(--vb-text-heading);
-  font-weight: 700;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
-   Hero Visual Column — Modern Banking Dashboard Panel
+   Hero Visual Column — Large Fictional Banking Dashboard Preview
    ========================================================================== */
 .vb-hero-visual-col {
   display: flex;
@@ -695,16 +705,21 @@ body.page-landing-light {
   background: #FFFFFF;
   border: 1px solid rgba(226, 232, 240, 0.95);
   border-radius: 24px;
-  box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.03);
-  padding: 1.5rem;
+  box-shadow: 0 25px 60px -15px rgba(37, 99, 235, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.03);
+  padding: 1.6rem;
   width: 100%;
-  max-width: 500px;
+  max-width: 520px;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
   position: relative;
   z-index: 2;
   box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vb-hero-banking-panel:hover {
+  box-shadow: 0 30px 70px -15px rgba(37, 99, 235, 0.18), 0 0 0 1px rgba(37, 99, 235, 0.12);
 }
 
 .vb-panel-topbar {
@@ -722,83 +737,88 @@ body.page-landing-light {
 }
 
 .vb-panel-logo-icon {
-  width: 32px;
-  height: 32px;
-  background: #1D4ED8;
-  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
   flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
 }
 
 .vb-panel-title {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  color: var(--vb-text-heading);
+  color: #0F172A;
   display: block;
   line-height: 1.2;
 }
 
-.vb-panel-acc-num {
+.vb-panel-subtitle {
   font-size: 0.72rem;
-  color: var(--vb-text-muted);
-  font-family: var(--font-mono);
+  color: #64748B;
+  font-weight: 600;
 }
 
-.vb-panel-status {
+.vb-panel-badge-demo {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  background: #ECFDF5;
-  color: #059669;
-  border: 1px solid #A7F3D0;
-  padding: 0.3rem 0.65rem;
+  gap: 0.4rem;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+  padding: 0.32rem 0.75rem;
   border-radius: 9999px;
   font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
-.vb-panel-live-dot {
-  width: 6px;
-  height: 6px;
+.vb-demo-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #059669;
-  animation: vbPulse 2s infinite ease-in-out;
+  background: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+  animation: vbPulse 1.8s infinite ease-in-out;
 }
 
 @keyframes vbPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
+  50% { opacity: 0.45; transform: scale(0.85); }
 }
 
 .vb-panel-balance-card {
   background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
   border-radius: 18px;
-  padding: 1.25rem 1.4rem;
+  padding: 1.35rem 1.45rem;
   color: #FFFFFF;
-  box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.28);
+  box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.3);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
 .vb-pbc-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.85);
   font-weight: 600;
 }
 
 .vb-pbc-currency {
-  background: rgba(255, 255, 255, 0.18);
-  padding: 0.15rem 0.5rem;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 0.15rem 0.55rem;
   border-radius: 9999px;
-  font-size: 0.66rem;
-  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .vb-pbc-amount-wrap {
@@ -810,7 +830,7 @@ body.page-landing-light {
 }
 
 .vb-pbc-amount {
-  font-size: 1.85rem;
+  font-size: 1.95rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   font-family: var(--font-mono);
@@ -822,18 +842,18 @@ body.page-landing-light {
   gap: 0.25rem;
   background: rgba(16, 185, 129, 0.22);
   color: #6EE7B7;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.2rem 0.5rem;
+  padding: 0.22rem 0.55rem;
   border-radius: 9999px;
 }
 
 .vb-pbc-stats {
   display: flex;
   align-items: center;
-  background: rgba(0, 0, 0, 0.22);
-  border-radius: 10px;
-  padding: 0.55rem 0.9rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 0.6rem 0.95rem;
   gap: 1rem;
 }
 
@@ -844,25 +864,26 @@ body.page-landing-light {
 }
 
 .vb-pbc-stat-label {
-  font-size: 0.64rem;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.75);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  margin-bottom: 2px;
 }
 
 .vb-pbc-stat-val {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 700;
   font-family: var(--font-mono);
 }
 
 .vb-pbc-stat-val.inflow { color: #6EE7B7; }
-.vb-pbc-stat-val.outflow { color: #E2E8F0; }
+.vb-pbc-stat-val.outflow { color: #F1F5F9; }
 
 .vb-pbc-stat-divider {
   width: 1px;
-  height: 24px;
-  background: rgba(255, 255, 255, 0.15);
+  height: 26px;
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .vb-pbc-actions {
@@ -876,14 +897,14 @@ body.page-landing-light {
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 10px;
-  padding: 0.45rem 0.3rem;
+  padding: 0.5rem 0.3rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
   color: #FFFFFF;
   text-decoration: none;
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 600;
   transition: all 0.2s ease;
 }
@@ -917,13 +938,13 @@ body.page-landing-light {
   background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 14px;
-  padding: 0.85rem;
+  padding: 0.95rem;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 140px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  min-height: 145px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
   box-sizing: border-box;
 }
 
@@ -934,7 +955,7 @@ body.page-landing-light {
 }
 
 .vb-mc-brand {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
@@ -962,9 +983,9 @@ body.page-landing-light {
 
 .vb-mc-number {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: #F1F5F9;
 }
 
@@ -994,7 +1015,7 @@ body.page-landing-light {
   gap: 0.4rem;
   font-size: 0.65rem;
   font-weight: 600;
-  color: var(--vb-text-muted);
+  color: #475569;
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
   border-radius: 8px;
@@ -1005,7 +1026,7 @@ body.page-landing-light {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #059669;
+  background: #2563EB;
   flex-shrink: 0;
 }
 
@@ -1030,16 +1051,21 @@ body.page-landing-light {
 .vb-tx-box-title {
   font-size: 0.72rem;
   font-weight: 800;
-  color: var(--vb-text-heading);
+  color: #0F172A;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
-.vb-tx-box-link {
-  font-size: 0.65rem;
+.vb-tx-box-tag {
+  font-size: 0.62rem;
   font-weight: 700;
-  color: var(--vb-cobalt);
-  text-decoration: none;
+  color: #2563EB;
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  padding: 0.15rem 0.45rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .vb-panel-tx-list {
@@ -1089,7 +1115,7 @@ body.page-landing-light {
 .vb-ptx-name {
   font-size: 0.68rem;
   font-weight: 700;
-  color: var(--vb-text-heading);
+  color: #0F172A;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1097,7 +1123,7 @@ body.page-landing-light {
 
 .vb-ptx-meta {
   font-size: 0.58rem;
-  color: var(--vb-text-muted);
+  color: #64748B;
 }
 
 .vb-ptx-amt {
@@ -1108,18 +1134,19 @@ body.page-landing-light {
 }
 
 .vb-ptx-amt.credit { color: #059669; }
-.vb-ptx-amt.debit { color: var(--vb-text-heading); }
+.vb-ptx-amt.debit { color: #0F172A; }
 
 .vb-panel-footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid #F1F5F9;
   font-size: 0.68rem;
   font-weight: 600;
-  color: var(--vb-text-muted);
+  color: #64748B;
+  flex-wrap: wrap;
 }
 
 .vb-pf-item {
@@ -1135,53 +1162,18 @@ body.page-landing-light {
   background: #CBD5E1;
 }
 
-/* Trust Bar in Hero Left */
-.vb-hero-trust-bar {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.85rem 1.25rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--vb-border-subtle);
-  margin-top: 0.5rem;
-}
-
-@media (max-width: 540px) {
-  .vb-hero-trust-bar {
-    grid-template-columns: 1fr;
-  }
-}
-
-.vb-htb-item {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--vb-text-body);
-}
-
-.vb-htb-item svg {
-  color: #059669;
-  flex-shrink: 0;
-}
-
-.vb-hero-gradient {
-  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 50%, #059669 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-
 /* ==========================================================================
    2. Feature Section — Compact Bento Showcase Grid (#FAF9F6)
    ========================================================================== */
 .vb-features-section {
-  background: #FAF9F6;
+  background: #F8FAFC;
   padding: 4.25rem 2rem 5rem;
   width: 100%;
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .vb-features-decor {
@@ -1808,9 +1800,9 @@ body.page-landing-light {
    3. Statistics Section (Light Sage / Mint #F2F7F4)
    ========================================================================== */
 .vb-stats-section {
-  background: var(--vb-bg-sage);
-  border-top: 1px solid #E5EBE7;
-  border-bottom: 1px solid #E5EBE7;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
   padding: 4.5rem 2rem;
   position: relative;
   overflow: hidden;
@@ -1877,13 +1869,15 @@ body.page-landing-light {
 }
 
 /* ==========================================================================
-   4. How It Works Section (Warm Ivory #FAF8F5, Custom 3D Art)
+   4. How It Works Section (Clean Light Slate #F8FAFC)
    ========================================================================== */
 .vb-steps-section {
-  background: var(--vb-bg-ivory);
+  background: #F8FAFC;
   padding: 6rem 2rem 6.5rem;
   width: 100%;
   box-sizing: border-box;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .vb-steps-grid {
@@ -1894,19 +1888,19 @@ body.page-landing-light {
 
 .vb-step-card {
   background: #FFFFFF;
-  border: 1px solid var(--vb-border-subtle);
+  border: 1px solid var(--vb-border-light);
   border-radius: 22px;
   padding: 1.6rem 1.5rem 2rem;
   transition: all 0.25s ease;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--vb-shadow-sm);
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
 }
 
 .vb-step-card:hover {
-  border-color: rgba(29, 78, 216, 0.3);
+  border-color: #BFDBFE;
   transform: translateY(-5px);
-  box-shadow: var(--vb-shadow-md);
+  box-shadow: 0 16px 32px -8px rgba(37, 99, 235, 0.12);
 }
 
 .vb-step-card-header {
@@ -1935,7 +1929,7 @@ body.page-landing-light {
   font-weight: 700;
   text-transform: uppercase;
   color: var(--vb-text-muted);
-  background: #F9FAFB;
+  background: #F8FAFC;
   border: 1px solid var(--vb-border-light);
   padding: 0.25rem 0.6rem;
   border-radius: 9999px;
@@ -1946,9 +1940,9 @@ body.page-landing-light {
   aspect-ratio: 1 / 0.88;
   border-radius: 16px;
   overflow: hidden;
-  background: #FAF8F5;
+  background: #F1F5F9;
   margin-bottom: 1.3rem;
-  border: 1px solid var(--vb-border-subtle);
+  border: 1px solid var(--vb-border-light);
 }
 
 .vb-step-img {
@@ -1977,10 +1971,10 @@ body.page-landing-light {
 }
 
 /* ==========================================================================
-   5. Security Section (Pale Blue-Grey #F3F6F9)
+   5. Security Section (Pure White Background)
    ========================================================================== */
 .vb-security-section {
-  background: var(--vb-bg-bluegrey);
+  background: #FFFFFF;
   border-top: 1px solid #E2E8F0;
   border-bottom: 1px solid #E2E8F0;
   padding: 6.5rem 2rem;
@@ -2015,7 +2009,7 @@ body.page-landing-light {
   overflow: hidden;
   background: #FFFFFF;
   border: 1px solid #CBD5E1;
-  box-shadow: var(--vb-shadow-md);
+  box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.08);
 }
 
 .vb-sec-vault-img {
@@ -2030,7 +2024,7 @@ body.page-landing-light {
   bottom: 18px;
   left: 18px;
   right: 18px;
-  background: rgba(17, 24, 39, 0.9);
+  background: rgba(15, 23, 42, 0.92);
   backdrop-filter: blur(8px);
   color: #FFFFFF;
   padding: 0.7rem 1.1rem;
@@ -2072,7 +2066,7 @@ body.page-landing-light {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background: #FFFFFF;
+  background: #F8FAFC;
   border: 1px solid var(--vb-border-light);
   padding: 0.85rem 1rem;
   border-radius: 12px;
@@ -2101,7 +2095,7 @@ body.page-landing-light {
    Modern Banking Experience Showcase Section
    ========================================================================== */
 .vb-experience-section {
-  background: #FFFFFF;
+  background: #F8FAFC;
   border-top: 1px solid #E2E8F0;
   border-bottom: 1px solid #E2E8F0;
   padding: 5.5rem 2rem 6.5rem;
@@ -2118,28 +2112,29 @@ body.page-landing-light {
 }
 
 .vb-exp-card {
-  background: #FAF8F5;
-  border: 1px solid var(--vb-border-subtle);
+  background: #FFFFFF;
+  border: 1px solid var(--vb-border-light);
   border-radius: 20px;
   padding: 1.8rem 1.6rem;
   display: flex;
   flex-direction: column;
   transition: all 0.25s ease;
   position: relative;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
 }
 
 .vb-exp-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(29, 78, 216, 0.3);
-  box-shadow: 0 14px 28px -6px rgba(17, 24, 39, 0.08);
+  border-color: #BFDBFE;
+  box-shadow: 0 16px 32px -8px rgba(37, 99, 235, 0.1);
 }
 
 .vb-exp-icon {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #FFFFFF;
-  border: 1px solid var(--vb-border-light);
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2181,7 +2176,7 @@ body.page-landing-light {
    6. Final Call to Action — Professional Banking Experience
    ========================================================================== */
 .vb-cta-section {
-  background: var(--vb-bg-ivory);
+  background: #FFFFFF;
   padding: 5.5rem 2rem 7rem;
   width: 100%;
   box-sizing: border-box;
@@ -2194,12 +2189,12 @@ body.page-landing-light {
 }
 
 .vb-cta-asymmetric-box {
-  background: linear-gradient(135deg, #FAF7F2 0%, #FFF5ED 35%, #F5F3FF 70%, #EDF7F4 100%);
-  border: 1px solid rgba(229, 231, 235, 0.9);
+  background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 60%, #F8FAFC 100%);
+  border: 1px solid #BFDBFE;
   border-radius: 32px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 24px 64px -16px rgba(17, 24, 39, 0.08);
+  box-shadow: 0 20px 50px -15px rgba(37, 99, 235, 0.12);
 }
 
 .vb-cta-decor-curves {
