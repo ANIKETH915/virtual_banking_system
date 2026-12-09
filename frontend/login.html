@@ -8,6 +8,82 @@
     <link rel="stylesheet" href="css/banking-theme.css?v=vb35">
     <link rel="stylesheet" href="css/landing.css?v=vb35">
     <link rel="stylesheet" href="css/authentication.css?v=vb35">
+    <style>
+        .reset-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: clamp(12px, 4vw, 28px);
+        }
+        .reset-modal-card {
+            background: var(--vb-surface, #fff);
+            border: 1px solid var(--vb-border, #E2E8F0);
+            border-radius: 20px;
+            padding: clamp(20px, 5vw, 32px);
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+        }
+        .reset-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .reset-modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--vb-text-navy, #0F172A);
+            margin: 0;
+        }
+        .reset-modal-close {
+            border: none;
+            background: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            color: var(--vb-text-muted, #64748B);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+        .reset-modal-close:hover {
+            background: var(--vb-border, #E2E8F0);
+        }
+        .reset-modal-desc {
+            font-size: 13px;
+            color: var(--vb-text-muted, #64748B);
+            margin-bottom: 20px;
+            line-height: 1.55;
+        }
+        .reset-modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .reset-modal-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--vb-text-navy, #0F172A);
+            display: block;
+            margin-bottom: 6px;
+        }
+        .reset-modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .reset-modal-actions > * {
+            flex: 1;
+        }
+    </style>
 </head>
 <body class="page-auth page-login">
     <a class="skip-link" href="#login-form">Skip to sign in</a>
@@ -458,30 +534,31 @@
     </script>
 
     <!-- Password Reset Modal -->
-    <div id="reset-password-modal" class="modal-backdrop hidden" aria-hidden="true" style="position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1000; padding:20px;">
-        <div class="modal-card" role="dialog" style="background:var(--vb-surface); border:1px solid var(--vb-border); border-radius:16px; padding:28px; width:100%; max-width:440px; box-shadow:0 20px 40px rgba(0,0,0,0.2);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h3 style="font-size:18px; font-weight:800; color:var(--vb-text-navy); margin:0;">Reset Account Password</h3>
-                <button type="button" onclick="closeResetModal()" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
+    <div id="reset-password-modal" class="reset-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-hidden="true">
+        <div class="reset-modal-card">
+            <div class="reset-modal-header">
+                <h3 class="reset-modal-title" id="reset-modal-title">Reset Account Password</h3>
+                <button type="button" class="reset-modal-close" onclick="closeResetModal()" aria-label="Close reset password dialog">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
             </div>
-            <p style="font-size:13px; color:var(--vb-text-muted); margin-bottom:18px;">Verify your username and 12-digit VirtualBank account number to set a new password.</p>
-            
-            <form id="reset-password-form" onsubmit="handlePasswordReset(event)" style="display:flex; flex-direction:column; gap:14px;">
+            <p class="reset-modal-desc">Verify your username and VirtualBank account number to set a new password.</p>
+            <form id="reset-password-form" onsubmit="handlePasswordReset(event)" class="reset-modal-form">
                 <div>
-                    <label style="font-size:13px; font-weight:600; color:var(--vb-text-navy); display:block; margin-bottom:6px;">Username</label>
-                    <input type="text" id="reset-username" class="auth-input" required placeholder="Enter your username" style="width:100%; padding:10px 14px; border:1px solid var(--vb-border); border-radius:10px; font-size:14px; background:var(--vb-surface-secondary); color:var(--vb-text-navy);" />
+                    <label class="reset-modal-label" for="reset-username">Username</label>
+                    <input type="text" id="reset-username" class="auth-input" required autocomplete="username" placeholder="Enter your username" />
                 </div>
                 <div>
-                    <label style="font-size:13px; font-weight:600; color:var(--vb-text-navy); display:block; margin-bottom:6px;">Account Number</label>
-                    <input type="text" id="reset-account" class="auth-input" required placeholder="e.g. VB1082938491" style="width:100%; padding:10px 14px; border:1px solid var(--vb-border); border-radius:10px; font-size:14px; background:var(--vb-surface-secondary); color:var(--vb-text-navy);" />
+                    <label class="reset-modal-label" for="reset-account">Account Number</label>
+                    <input type="text" id="reset-account" class="auth-input" required placeholder="e.g. VB1082938491" />
                 </div>
                 <div>
-                    <label style="font-size:13px; font-weight:600; color:var(--vb-text-navy); display:block; margin-bottom:6px;">New Password</label>
-                    <input type="password" id="reset-new-password" class="auth-input" required minlength="6" placeholder="Min. 6 characters" style="width:100%; padding:10px 14px; border:1px solid var(--vb-border); border-radius:10px; font-size:14px; background:var(--vb-surface-secondary); color:var(--vb-text-navy);" />
+                    <label class="reset-modal-label" for="reset-new-password">New Password</label>
+                    <input type="password" id="reset-new-password" class="auth-input" required minlength="6" autocomplete="new-password" placeholder="Min. 6 characters" />
                 </div>
-                <div style="display:flex; gap:10px; margin-top:10px;">
-                    <button type="button" class="btn-secondary" style="flex:1; padding:10px; border-radius:10px;" onclick="closeResetModal()">Cancel</button>
-                    <button type="submit" id="reset-submit-btn" class="auth-submit-btn" style="flex:1; padding:10px; margin-top:0;">Reset Password</button>
+                <div class="reset-modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeResetModal()">Cancel</button>
+                    <button type="submit" id="reset-submit-btn" class="auth-submit-btn">Reset Password</button>
                 </div>
             </form>
         </div>
