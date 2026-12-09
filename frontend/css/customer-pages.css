@@ -4596,3 +4596,261 @@ body.theme-dark .profile-theme-icon-system {
     flex-direction: column;
   }
 }
+
+/* ==========================================================================
+   VirtualBank Transfer Page Refinement v1
+   ========================================================================== */
+
+.tf-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tf-source-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tf-source-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 10px;
+  color: var(--vb-primary);
+  background: var(--vb-primary-light);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.tf-source-name {
+  color: var(--vb-text-navy);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.tf-source-acc {
+  color: var(--vb-text-muted);
+  font-size: 12px;
+}
+
+.tf-source-side {
+  text-align: right;
+}
+
+.tf-source-pill {
+  font-size: 11px;
+}
+
+.tf-source-balance {
+  margin-top: 4px;
+  color: var(--vb-text-muted);
+  font-size: 12px;
+}
+
+.tf-source-balance strong {
+  color: var(--vb-text-navy);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-note-input {
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tf-submit-row {
+  margin-top: 8px;
+}
+
+.tf-summary-free {
+  color: var(--vb-success);
+}
+
+.tf-summary-total-label {
+  color: var(--vb-text-navy);
+  font-weight: 700;
+}
+
+.tf-summary-amount {
+  color: var(--vb-primary);
+  font-size: 20px;
+}
+
+.tf-summary-after {
+  font-weight: 700;
+}
+
+.tf-notice-card-spaced {
+  margin-top: 24px;
+}
+
+.tf-notice-title {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--vb-text-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tf-notice-text {
+  margin: 0;
+  color: var(--vb-text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tf-review-head {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.tf-review-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  color: var(--vb-primary);
+  background: var(--vb-primary-light);
+}
+
+.tf-review-title {
+  margin: 0 0 6px;
+  color: var(--vb-text-navy);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.tf-review-sub {
+  margin: 0;
+  color: var(--vb-text-muted);
+  font-size: 14px;
+}
+
+.tf-review-amount {
+  color: var(--vb-primary);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-review-back {
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.tf-review-confirm {
+  padding: 12px 28px;
+}
+
+.tf-receipt-center {
+  text-align: center;
+}
+
+.tf-receipt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  color: var(--vb-success);
+  background: var(--vb-success-light);
+}
+
+.tf-receipt-badge {
+  margin-bottom: 12px;
+}
+
+.tf-receipt-amount {
+  margin: 8px 0 12px;
+  color: var(--vb-text-navy);
+  font-size: 36px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tf-receipt-route {
+  margin: 0 0 24px;
+  color: var(--vb-text-muted);
+  font-size: 15px;
+}
+
+.tf-receipt-from {
+  color: var(--vb-text-navy);
+  font-weight: 700;
+}
+
+.tf-receipt-to {
+  color: var(--vb-primary);
+  font-weight: 700;
+}
+
+.tf-receipt-box {
+  margin-bottom: 28px;
+  padding: 18px;
+  border: 1px solid var(--vb-border);
+  border-radius: var(--vb-radius-md);
+  background: var(--vb-surface-secondary);
+  text-align: left;
+}
+
+.tf-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.tf-receipt-btn {
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tf-receipt-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  text-decoration: none;
+}
+
+@media (max-width: 560px) {
+  .tf-source-side {
+    text-align: left;
+  }
+
+  .tf-receipt-amount {
+    font-size: 30px;
+  }
+
+  .tf-receipt-actions {
+    flex-direction: column;
+  }
+
+  .tf-receipt-actions > * {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .tf-review-back,
+  .tf-review-confirm {
+    width: 100%;
+  }
+}

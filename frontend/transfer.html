@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transfer — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb950">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb950">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb950">
 </head>
 <body class="page-bank">
     <!-- Master Dashboard Shell -->
@@ -29,41 +29,43 @@
                 <div class="page-header-row">
                     <div class="page-header-text">
                         <h1 class="page-title">Send Money</h1>
-                        <p class="page-subtitle">Transfer funds instantly and securely to any VirtualBank account or beneficiary.</p>
+                        <p class="page-subtitle">Transfer funds to any VirtualBank account using a username or account number.</p>
                     </div>
                     <div class="page-header-actions">
-                        <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <a href="dashboard.html" target="_self" class="btn-secondary account-back-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                             <span>Back to Dashboard</span>
                         </a>
                     </div>
                 </div>
 
                 <!-- Account Status Alert Banner (Shows when Closed) -->
-                <div id="closed-alert-banner" class="hidden" style="margin-bottom: 20px; padding: 16px 20px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: var(--vb-radius-md); display: flex; align-items: center; gap: 14px;">
-                    <div style="font-size: 24px;">⛔</div>
-                    <div>
-                        <strong id="closed-banner-title" style="color: #991B1B; font-size: 15px; display: block; margin-bottom: 2px;">Account Closed</strong>
-                        <span id="closed-banner-msg" style="color: #B91C1C; font-size: 13px;">This account has been closed. Outgoing transfers are not permitted.</span>
+                <div id="closed-alert-banner" class="dashboard-status-alert dashboard-status-alert-danger hidden" role="alert">
+                    <div class="dashboard-status-alert-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 8.5L15.5 15.5"></path><path d="M15.5 8.5L8.5 15.5"></path></svg>
+                    </div>
+                    <div class="dashboard-status-alert-content">
+                        <strong id="closed-banner-title">Account Closed</strong>
+                        <span id="closed-banner-msg">This account has been closed. Outgoing transfers are not permitted.</span>
                     </div>
                 </div>
 
                 <!-- Transfer Flow Stepper -->
-                <div id="flow-progress" class="tf-stepper">
-                    <span data-step="you" class="is-now">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <div id="flow-progress" class="tf-stepper" aria-label="Transfer progress">
+                    <span data-step="you" class="is-now" aria-current="step">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                         1. Your Account
                     </span>
                     <span data-step="recipient">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                         2. Recipient
                     </span>
                     <span data-step="amount">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                         3. Amount
                     </span>
                     <span data-step="review">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         4. Review
                     </span>
                 </div>
@@ -73,46 +75,44 @@
                     <!-- Left Form Stack -->
                     <div class="form-input-card">
                         <h2 class="form-heading">Transfer Details</h2>
-                        <p class="form-subheading">Enter beneficiary username or account number to initiate instant transfer.</p>
+                        <p class="form-subheading">Enter the beneficiary username or account number to start a transfer.</p>
 
-                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="tf-form-stack">
                             <!-- Sender Source Box -->
                             <div>
-                                <label class="spec-label" style="display: block; margin-bottom: 6px;">Debit From Account</label>
+                                <span class="spec-label form-label-block">Debit From Account</span>
                                 <div class="tf-source-card">
-                                    <div style="display: flex; align-items: center; gap: 12px;">
-                                        <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--vb-primary-light); color: var(--vb-primary); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;">
-                                            ₹
-                                        </div>
+                                    <div class="tf-source-main">
+                                        <div class="tf-source-icon" aria-hidden="true">₹</div>
                                         <div>
-                                            <div id="sender-display" style="font-weight: 800; font-size: 15px; color: var(--vb-text-navy);">—</div>
-                                            <div id="sender-acc-display" class="font-id" style="font-size: 12px; color: var(--vb-text-muted);">VB··········</div>
+                                            <div id="sender-display" class="tf-source-name">—</div>
+                                            <div id="sender-acc-display" class="font-id tf-source-acc">VB··········</div>
                                         </div>
                                     </div>
-                                    <div style="text-align: right;">
-                                        <span class="active-badge-pill" style="font-size: 11px;">Primary</span>
-                                        <div style="font-size: 12px; color: var(--vb-text-muted); margin-top: 4px;">Available: <strong id="current-balance" style="color: var(--vb-text-navy); font-weight: 700;">₹0.00</strong></div>
+                                    <div class="tf-source-side">
+                                        <span class="active-badge-pill tf-source-pill">Primary</span>
+                                        <div class="tf-source-balance">Available: <strong id="current-balance">₹0.00</strong></div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Recipient Input -->
                             <div class="tf-field-group">
-                                <label class="spec-label" for="recipient" style="display: block; margin-bottom: 6px;">Payee Account or Username</label>
+                                <label class="spec-label form-label-block" for="recipient">Payee Account or Username</label>
                                 <div class="tf-input-wrap">
-                                    <span class="tf-input-icon">
+                                    <span class="tf-input-icon" aria-hidden="true">
                                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                     </span>
-                                    <input class="tf-recipient-input" type="text" id="recipient" required placeholder="Enter username or 12-digit account" oninput="onTransferInput()">
+                                    <input class="tf-recipient-input" type="text" id="recipient" required autocomplete="off" placeholder="Enter username or account number" oninput="onTransferInput()">
                                 </div>
                             </div>
 
                             <!-- Amount Input -->
                             <div class="tf-field-group">
-                                <label class="spec-label" for="amount" style="display: block; margin-bottom: 6px;">Transfer Amount (INR)</label>
+                                <label class="spec-label form-label-block" for="amount">Transfer Amount (INR)</label>
                                 <div class="currency-input-container">
-                                    <span class="currency-symbol-badge">₹</span>
-                                    <input class="currency-text-input" type="number" id="amount" required min="1" step="0.01" placeholder="0.00" oninput="onTransferInput()">
+                                    <span class="currency-symbol-badge" aria-hidden="true">₹</span>
+                                    <input class="currency-text-input" type="number" id="amount" required min="1" step="0.01" inputmode="decimal" placeholder="0.00" oninput="onTransferInput()">
                                 </div>
                                 <div class="quick-chip-group">
                                     <button type="button" class="chip-btn" onclick="document.getElementById('amount').value=500; onTransferInput();">+ ₹500</button>
@@ -124,18 +124,18 @@
 
                             <!-- Optional Note -->
                             <div class="tf-field-group">
-                                <label class="spec-label" for="description" style="display: block; margin-bottom: 6px;">Optional Note or Reference</label>
-                                <input class="currency-text-input" style="font-size: 14px; font-family: inherit; font-weight: 500; padding: 12px 16px;" type="text" id="description" placeholder="E.g., Rent payment, Dinner split, Invoice #1024" oninput="onTransferInput()">
+                                <label class="spec-label form-label-block" for="description">Optional Note or Reference</label>
+                                <input class="currency-text-input tf-note-input" type="text" id="description" autocomplete="off" placeholder="E.g., Rent payment, Dinner split, Invoice #1024" oninput="onTransferInput()">
                             </div>
 
                             <!-- Warning / Error Container -->
-                            <p id="tf-note" class="field-error-message hidden"></p>
+                            <p id="tf-note" class="field-error-message hidden" role="alert"></p>
 
                             <!-- Submit CTA Button -->
-                            <div style="margin-top: 8px;">
+                            <div class="tf-submit-row">
                                 <button type="button" id="btn-review-transfer" class="action-submit-btn tf-submit-btn" onclick="promptTransferConfirmation()" disabled>
                                     <span>Review Transfer</span>
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 19 12"></polyline></svg>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                                 </button>
                             </div>
                         </div>
@@ -144,7 +144,7 @@
                     <!-- Right Summary Panel -->
                     <aside class="form-summary-card" aria-label="Transfer Summary">
                         <h3 class="summary-card-title">Transfer Summary</h3>
-                        <p class="summary-card-sub">Real-time calculations for this transaction.</p>
+                        <p class="summary-card-sub">Live figures for this transfer.</p>
 
                         <div class="summary-breakdown-list">
                             <div class="summary-row">
@@ -157,32 +157,28 @@
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">Transfer Fee</span>
-                                <span class="summary-value" style="color: var(--vb-success);">₹0.00 (Free)</span>
+                                <span class="summary-value tf-summary-free">₹0.00 (Free)</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">Speed</span>
-                                <span class="summary-value">Instant (IMPS)</span>
+                                <span class="summary-value">Instant</span>
                             </div>
                             <div class="summary-divider"></div>
                             <div class="summary-row">
-                                <span class="summary-label" style="font-weight: 700; color: var(--vb-text-navy);">Amount to Send</span>
-                                <span class="summary-value font-amount" id="sum-amount" style="font-size: 20px; color: var(--vb-primary);">₹0.00</span>
+                                <span class="summary-label tf-summary-total-label">Amount to Send</span>
+                                <span class="summary-value font-amount tf-summary-amount" id="sum-amount">₹0.00</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">Available After Transfer</span>
-                                <span class="summary-value" id="sum-after" style="font-weight: 700;">₹0.00</span>
+                                <span class="summary-value tf-summary-after" id="sum-after">₹0.00</span>
                             </div>
                         </div>
 
                         <!-- Settlement Info Notice -->
-                        <div class="tf-notice-card" style="margin-top: 24px;">
+                        <div class="tf-notice-card tf-notice-card-spaced">
                             <div>
-                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-                                    <span style="font-size: 13px; font-weight: 700; color: var(--vb-text-navy);">Instant Settlement</span>
-                                </div>
-                                <p style="font-size: 12px; color: var(--vb-text-muted); margin: 0; line-height: 1.45;">
-                                    Funds are credited immediately to recipient accounts. Transfer records appear in your passbook in real time.
-                                </p>
+                                <strong class="tf-notice-title">Instant settlement</strong>
+                                <p class="tf-notice-text">Funds are credited to the recipient immediately. The transfer appears in your passbook right away.</p>
                             </div>
                         </div>
                     </aside>
@@ -191,49 +187,49 @@
                 <!-- Review Panel -->
                 <div id="review-panel" class="hidden">
                     <article class="tf-review-card">
-                        <div style="text-align: center; margin-bottom: 24px;">
-                            <div style="width: 52px; height: 52px; border-radius: 14px; background: var(--vb-primary-light); color: var(--vb-primary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                        <div class="tf-review-head">
+                            <div class="tf-review-icon" aria-hidden="true">
                                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                             </div>
-                            <h2 style="font-size: 22px; font-weight: 800; color: var(--vb-text-navy); margin: 0 0 6px 0;">Verify Transfer Details</h2>
-                            <p style="font-size: 14px; color: var(--vb-text-muted); margin: 0;">Please ensure all recipient and amount details are accurate before confirming.</p>
+                            <h2 class="tf-review-title">Verify Transfer Details</h2>
+                            <p class="tf-review-sub">Check the recipient and amount carefully before confirming.</p>
                         </div>
 
                         <div class="tf-review-details-box">
                             <div class="tf-review-row"><span>From</span><strong id="rev-from">—</strong></div>
                             <div class="tf-review-row"><span>Beneficiary</span><strong id="rev-to">—</strong></div>
-                            <div class="tf-review-row"><span>Transfer Amount</span><strong id="rev-amount" class="font-amount" style="font-size: 20px; color: var(--vb-primary);">₹0.00</strong></div>
-                            <div class="tf-review-row"><span>Transfer Mode</span><strong>Instant IMPS (24x7)</strong></div>
+                            <div class="tf-review-row"><span>Transfer Amount</span><strong id="rev-amount" class="font-amount tf-review-amount">₹0.00</strong></div>
+                            <div class="tf-review-row"><span>Transfer Mode</span><strong>Instant, available 24x7</strong></div>
                             <div class="tf-review-row"><span>Note</span><strong id="rev-desc">—</strong></div>
                         </div>
 
                         <div class="tf-actions-row">
-                            <button type="button" class="btn-secondary" style="padding: 12px 24px; border-radius: 12px; font-weight: 700;" onclick="backToForm()">Back to Edit</button>
-                            <button type="button" id="modal-confirm-btn" class="action-submit-btn" style="padding: 12px 28px;" onclick="executeTransfer()">Confirm &amp; Send Money</button>
+                            <button type="button" class="btn-secondary tf-review-back" onclick="backToForm()">Back to Edit</button>
+                            <button type="button" id="modal-confirm-btn" class="action-submit-btn tf-review-confirm" onclick="executeTransfer()">Confirm &amp; Send Money</button>
                         </div>
                     </article>
                 </div>
 
                 <!-- Transfer Success Card -->
                 <div id="transfer-success-card" class="hidden">
-                    <article class="tf-receipt-card" style="text-align: center;">
-                        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--vb-success-light); color: var(--vb-success); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                    <article class="tf-receipt-card tf-receipt-center">
+                        <div class="tf-receipt-icon" aria-hidden="true">
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         </div>
-                        <span class="active-badge-pill" style="margin-bottom: 12px;">Transfer Successful</span>
-                        <div id="succ-amount" class="font-amount" style="font-size: 36px; font-weight: 800; color: var(--vb-text-navy); margin: 8px 0 12px 0;">₹0.00</div>
-                        <p style="font-size: 15px; color: var(--vb-text-muted); margin: 0 0 24px 0;"><span id="succ-sender" style="font-weight: 700; color: var(--vb-text-navy);">—</span> &rarr; <span id="succ-recipient" style="font-weight: 700; color: var(--vb-primary);">—</span></p>
+                        <span class="active-badge-pill tf-receipt-badge">Transfer Successful</span>
+                        <div id="succ-amount" class="font-amount tf-receipt-amount">₹0.00</div>
+                        <p class="tf-receipt-route"><span id="succ-sender" class="tf-receipt-from">—</span> &rarr; <span id="succ-recipient" class="tf-receipt-to">—</span></p>
 
-                        <div style="background: var(--vb-surface-secondary); border: 1px solid var(--vb-border); border-radius: var(--vb-radius-md); padding: 18px; text-align: left; margin-bottom: 28px;">
+                        <div class="tf-receipt-box">
                             <div class="tf-rcpt-row"><span>Transaction Reference</span><strong id="succ-ref" class="font-id">—</strong></div>
                             <div class="tf-rcpt-row"><span>Date &amp; Time</span><strong id="succ-date">—</strong></div>
-                            <div class="tf-rcpt-row"><span>Payment Channel</span><strong>VirtualBank Instant IMPS</strong></div>
+                            <div class="tf-rcpt-row"><span>Payment Channel</span><strong>VirtualBank Instant Transfer</strong></div>
                             <div class="tf-rcpt-row"><span>Transfer Status</span><span class="status-badge-complete">Completed</span></div>
                         </div>
 
-                        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-                            <a class="btn-secondary" style="padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none;" href="dashboard.html" target="_self">Back to Dashboard</a>
-                            <a class="action-submit-btn" style="padding: 12px 28px; text-decoration: none;" href="passbook.html" target="_self">View Transaction in Passbook</a>
+                        <div class="tf-receipt-actions">
+                            <a class="btn-secondary tf-receipt-btn" href="dashboard.html" target="_self">Back to Dashboard</a>
+                            <a class="action-submit-btn tf-receipt-btn-primary" href="passbook.html" target="_self">View Transaction in Passbook</a>
                         </div>
                     </article>
                 </div>
@@ -242,7 +238,7 @@
     </div>
 
     <script src="js/env.js"></script>
-    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script src="js/banking-api-client.js?v=vb950"></script>
     <script>
         requireCustomer();
         injectAppShell('transfer');
@@ -265,8 +261,10 @@
                 const stepName = el.dataset.step;
                 const idx = STEPS_ORDER.indexOf(stepName);
                 el.classList.remove('is-now', 'is-done');
+                el.removeAttribute('aria-current');
                 if (idx === currentIdx) {
                     el.classList.add('is-now');
+                    el.setAttribute('aria-current', 'step');
                 } else if (idx < currentIdx) {
                     el.classList.add('is-done');
                 }
