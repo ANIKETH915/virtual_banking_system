@@ -7,7 +7,7 @@
     <title>Dashboard — VirtualBank</title>
     <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
     <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb910">
 </head>
 <body class="page-bank">
     <!-- Master Dashboard Shell -->
@@ -80,7 +80,7 @@
                     </div>
 
                     <div class="account-card-balance-section">
-                        <div style="display:flex; justify-content:space-between; align-items:center; max-width: 500px;">
+                        <div class="dashboard-balance-toolbar">
                             <div class="account-balance-label">AVAILABLE BALANCE</div>
                             <button type="button" class="balance-visibility-btn" onclick="toggleBalanceMask()" aria-controls="balance-display balance-masked" aria-pressed="false" id="balance-visibility-btn">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -97,7 +97,7 @@
                     <div class="account-card-bottom">
                         <div class="account-info-block">
                             <span class="account-info-lbl">Account Number</span>
-                            <div style="display:flex; align-items:center; gap:10px;">
+                            <div class="dashboard-account-number-row">
                                 <span class="account-info-val" id="hero-acc-display">•••• •••• •••• ••••</span>
                                 <button type="button" class="account-copy-btn" onclick="copyCurrentAccount()" title="Copy Account Number" aria-label="Copy Account Number">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -111,11 +111,11 @@
                             <span class="account-info-val">Digital Savings</span>
                         </div>
 
-                        <div style="display:flex; gap:10px; align-items:center;">
-                            <button type="button" id="hero-deposit-btn" class="btn-primary" disabled data-financial="true" data-financial-href="deposit.html?tab=deposit" style="background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.25); font-size: 13px; padding: 8px 16px;">
+                        <div class="dashboard-hero-actions">
+                            <button type="button" id="hero-deposit-btn" class="btn-primary dashboard-hero-btn dashboard-hero-btn-muted" disabled data-financial="true" data-financial-href="deposit.html?tab=deposit">
                                 <span>+ Deposit</span>
                             </button>
-                            <button type="button" id="hero-send-btn" class="btn-primary" disabled data-financial="true" data-financial-href="transfer.html" style="font-size: 13px; padding: 8px 16px;">
+                            <button type="button" id="hero-send-btn" class="btn-primary dashboard-hero-btn" disabled data-financial="true" data-financial-href="transfer.html">
                                 <span>Send Money →</span>
                             </button>
                         </div>
@@ -127,7 +127,7 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Available Balance</span>
-                            <div class="quick-action-icon-box icon-box-blue" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-blue dashboard-stat-icon">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"></path></svg>
                             </div>
                         </div>
@@ -137,17 +137,17 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Money Received</span>
-                            <div class="quick-action-icon-box icon-box-green" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-green dashboard-stat-icon">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value" id="card-money-received" style="color: var(--vb-success);">₹0.00</div>
+                        <div class="tx-stat-value dashboard-stat-positive" id="card-money-received">₹0.00</div>
                     </div>
 
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Money Sent</span>
-                            <div class="quick-action-icon-box icon-box-indigo" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-indigo dashboard-stat-icon">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 14 12 9 7 14"></polyline><line x1="12" y1="9" x2="12" y2="21"></line></svg>
                             </div>
                         </div>
@@ -157,7 +157,7 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Monthly Spending</span>
-                            <div class="quick-action-icon-box icon-box-amber" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-amber dashboard-stat-icon">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
                             </div>
                         </div>
@@ -295,7 +295,7 @@
                         </div>
 
                         <!-- Fintech Analytics SVG Chart -->
-                        <div style="width: 100%; overflow: hidden; margin-top: 10px;">
+                        <div class="dashboard-chart-canvas">
                             <svg width="100%" height="220" viewBox="0 0 680 220" fill="none" preserveAspectRatio="none" id="analytics-svg">
                                 <defs>
                                     <linearGradient id="chartIncomeGrad" x1="0" y1="0" x2="0" y2="1">
@@ -328,7 +328,7 @@
                                 <circle cx="660" cy="35" r="5" fill="#10B981"/>
                             </svg>
 
-                            <div style="display:flex; justify-content:space-between; margin-top:12px; font-size:12px; color:var(--vb-text-muted);">
+                            <div class="dashboard-chart-axis">
                                 <span>Day 1</span>
                                 <span>Day 8</span>
                                 <span>Day 15</span>
@@ -336,13 +336,13 @@
                                 <span>Current</span>
                             </div>
 
-                            <div style="display:flex; gap:20px; justify-content:center; margin-top: 14px;">
-                                <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--vb-text-navy);">
-                                    <span style="width:12px; height:12px; border-radius:3px; background:#10B981;"></span>
+                            <div class="dashboard-chart-legend">
+                                <div class="dashboard-chart-legend-item">
+                                    <span class="dashboard-chart-legend-swatch dashboard-chart-legend-swatch-income" aria-hidden="true"></span>
                                     <span>Money Received (Inflow)</span>
                                 </div>
-                                <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--vb-text-navy);">
-                                    <span style="width:12px; height:12px; border-radius:3px; background:#2563EB;"></span>
+                                <div class="dashboard-chart-legend-item">
+                                    <span class="dashboard-chart-legend-swatch dashboard-chart-legend-swatch-expense" aria-hidden="true"></span>
                                     <span>Money Spent (Outflow)</span>
                                 </div>
                             </div>
@@ -356,20 +356,20 @@
                                 <h2 class="content-card-title">Recent Activity</h2>
                                 <p class="content-card-subtitle">Your latest account movements</p>
                             </div>
-                            <a href="passbook.html" class="btn-secondary" style="padding:6px 12px; font-size:12px;" target="_self">View All →</a>
+                            <a href="passbook.html" class="btn-secondary dashboard-view-all-btn" target="_self">View All →</a>
                         </div>
 
                         <!-- Real Transaction Activity List -->
-                        <div id="recent-tx-list" style="display:flex; flex-direction:column; gap:10px;">
-                            <div style="text-align:center; padding: 24px;">
-                                <div class="skeleton" style="height: 48px; margin-bottom: 8px;"></div>
-                                <div class="skeleton" style="height: 48px; margin-bottom: 8px;"></div>
-                                <div class="skeleton" style="height: 48px;"></div>
+                        <div id="recent-tx-list" class="dashboard-recent-list">
+                            <div class="dashboard-recent-loading" aria-label="Loading recent transactions">
+                                <div class="skeleton dashboard-recent-skeleton"></div>
+                                <div class="skeleton dashboard-recent-skeleton"></div>
+                                <div class="skeleton dashboard-recent-skeleton"></div>
                             </div>
                         </div>
 
                         <!-- Empty State Container (If 0 transactions) -->
-                        <div id="recent-empty-state" class="empty-state-card hidden" style="padding:32px 16px;">
+                        <div id="recent-empty-state" class="empty-state-card hidden dashboard-recent-empty">
                             <div class="empty-state-icon dashboard-empty-icon" aria-hidden="true">
                                 <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                                     <path d="M4 19V9"></path>
@@ -379,9 +379,9 @@
                                     <path d="M2 19h20"></path>
                                 </svg>
                             </div>
-                            <h4 class="empty-state-title" style="font-size:15px;">No transactions recorded yet</h4>
-                            <p class="empty-state-desc" style="font-size:13px; margin-bottom:14px;">Your deposits, transfers and payments will be displayed here in real time.</p>
-                            <button type="button" id="qa-deposit-empty-btn" class="btn-primary" disabled data-financial="true" data-financial-href="deposit.html?tab=deposit" style="font-size:13px; padding:8px 16px;">Make a Deposit</button>
+                            <h4 class="empty-state-title dashboard-recent-empty-title">No transactions recorded yet</h4>
+                            <p class="empty-state-desc dashboard-recent-empty-desc">Your deposits, transfers and payments will be displayed here in real time.</p>
+                            <button type="button" id="qa-deposit-empty-btn" class="btn-primary dashboard-empty-action" disabled data-financial="true" data-financial-href="deposit.html?tab=deposit">Make a Deposit</button>
                         </div>
                     </section>
 
@@ -513,19 +513,19 @@
                         const safeType = escapeDashboardText(typeLabel(t.type));
 
                         return `
-                            <div style="display:flex; justify-content:space-between; align-items:center; padding: 12px 14px; background:var(--vb-surface-secondary); border: 1px solid var(--vb-border-light); border-radius: var(--vb-radius-md); transition: background-color 0.15s;">
-                                <div style="display:flex; align-items:center; gap:12px;">
-                                    <div class="quick-action-icon-box ${iconBg}" style="width:36px; height:36px; font-size:16px;">${iconSym}</div>
-                                    <div>
-                                        <strong style="display:block; font-size:14px; color:var(--vb-text-navy);">${safeDescription}</strong>
-                                        <span style="font-size:12px; color:var(--vb-text-muted);">${dateStr} · ${safeType}</span>
+                            <article class="dashboard-tx-item">
+                                <div class="dashboard-tx-main">
+                                    <div class="quick-action-icon-box ${iconBg} dashboard-tx-icon" aria-hidden="true">${iconSym}</div>
+                                    <div class="dashboard-tx-copy">
+                                        <strong class="dashboard-tx-title">${safeDescription}</strong>
+                                        <span class="dashboard-tx-meta">${dateStr} · ${safeType}</span>
                                     </div>
                                 </div>
-                                <div style="text-align:right;">
-                                    <div class="${amtClass}" style="font-size:15px;">${sign}${formatINR(Math.abs(t.amount))}</div>
-                                    <span class="tx-badge badge-completed" style="font-size:11px; padding:2px 8px;">Completed</span>
+                                <div class="dashboard-tx-summary">
+                                    <div class="${amtClass} dashboard-tx-amount">${sign}${formatINR(Math.abs(t.amount))}</div>
+                                    <span class="tx-badge badge-completed dashboard-tx-status">Completed</span>
                                 </div>
-                            </div>
+                            </article>
                         `;
                     }).join('');
 
@@ -542,7 +542,7 @@
                     renderAnalyticsChart([], currentChartRange);
                 }
             } catch (err) {
-                document.getElementById('recent-tx-list').innerHTML = `<p style="color:#DC2626; text-align:center;">Unable to load recent activity.</p>`;
+                document.getElementById('recent-tx-list').innerHTML = `<p class="dashboard-recent-error" role="alert">Unable to load recent activity.</p>`;
             }
         }
 

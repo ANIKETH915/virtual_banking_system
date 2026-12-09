@@ -3144,3 +3144,344 @@ body.theme-dark .dashboard-status-alert-content span {
     flex: 0 0 auto;
   }
 }
+
+/* ==========================================================================
+   VirtualBank Dashboard Refinement v2
+   Removes inline presentation and improves responsive transaction analytics.
+   ========================================================================== */
+
+.dashboard-balance-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 500px;
+}
+
+.dashboard-account-number-row,
+.dashboard-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-hero-btn {
+  min-height: 38px;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.dashboard-hero-btn-muted {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.dashboard-hero-btn-muted:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.dashboard-stat-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.dashboard-stat-positive {
+  color: var(--vb-success);
+}
+
+.dashboard-chart-canvas {
+  width: 100%;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.dashboard-chart-canvas svg {
+  display: block;
+  width: 100%;
+  min-height: 190px;
+}
+
+.dashboard-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--vb-text-muted);
+  font-size: 12px;
+}
+
+.dashboard-chart-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 14px;
+}
+
+.dashboard-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--vb-text-navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard-chart-legend-swatch {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  border-radius: 3px;
+}
+
+.dashboard-chart-legend-swatch-income {
+  background: var(--vb-success);
+}
+
+.dashboard-chart-legend-swatch-expense {
+  background: var(--vb-primary);
+}
+
+.dashboard-view-all-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dashboard-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dashboard-recent-loading {
+  padding: 24px;
+  text-align: center;
+}
+
+.dashboard-recent-skeleton {
+  height: 48px;
+  margin-bottom: 8px;
+}
+
+.dashboard-recent-skeleton:last-child {
+  margin-bottom: 0;
+}
+
+.dashboard-recent-empty {
+  padding: 32px 16px;
+}
+
+.dashboard-recent-empty-title {
+  font-size: 15px;
+}
+
+.dashboard-recent-empty-desc {
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.dashboard-empty-action {
+  min-height: 38px;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.dashboard-tx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--vb-border-light);
+  border-radius: var(--vb-radius-md);
+  background: var(--vb-surface-secondary);
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.dashboard-tx-item:hover {
+  border-color: var(--vb-border);
+  background: var(--vb-surface);
+  transform: translateY(-1px);
+}
+
+.dashboard-tx-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dashboard-tx-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  font-size: 16px;
+}
+
+.dashboard-tx-copy {
+  min-width: 0;
+}
+
+.dashboard-tx-title {
+  display: block;
+  overflow: hidden;
+  color: var(--vb-text-navy);
+  font-size: 14px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-tx-meta {
+  display: block;
+  margin-top: 2px;
+  color: var(--vb-text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.dashboard-tx-summary {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.dashboard-tx-amount {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-tx-status {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.dashboard-recent-error {
+  margin: 0;
+  padding: 24px 16px;
+  color: var(--vb-danger);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+html.theme-dark .dashboard-tx-item,
+body.theme-dark .dashboard-tx-item {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: var(--vb-surface-secondary);
+}
+
+html.theme-dark .dashboard-tx-item:hover,
+body.theme-dark .dashboard-tx-item:hover {
+  border-color: rgba(96, 165, 250, 0.26);
+  background: var(--vb-surface);
+}
+
+@media (max-width: 640px) {
+  .dashboard-balance-toolbar {
+    align-items: flex-start;
+  }
+
+  .dashboard-account-number-row {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-hero-actions {
+    width: 100%;
+  }
+
+  .dashboard-hero-actions > * {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .dashboard-chart-canvas svg {
+    height: 180px;
+    min-height: 180px;
+  }
+
+  .dashboard-chart-axis {
+    font-size: 11px;
+  }
+
+  .dashboard-chart-axis span:nth-child(2),
+  .dashboard-chart-axis span:nth-child(4) {
+    display: none;
+  }
+
+  .dashboard-chart-legend {
+    justify-content: flex-start;
+  }
+
+  .dashboard-tx-item {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .dashboard-tx-title {
+    max-width: 44vw;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-balance-toolbar {
+    flex-direction: column;
+  }
+
+  .balance-visibility-btn {
+    align-self: flex-start;
+  }
+
+  .dashboard-hero-actions {
+    flex-direction: column;
+  }
+
+  .dashboard-hero-actions > * {
+    width: 100%;
+  }
+
+  .dashboard-chart-canvas {
+    margin-inline: -8px;
+    width: calc(100% + 16px);
+  }
+
+  .dashboard-chart-legend-item {
+    width: 100%;
+  }
+
+  .dashboard-tx-item {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-tx-main {
+    width: 100%;
+  }
+
+  .dashboard-tx-title {
+    max-width: calc(100vw - 120px);
+  }
+
+  .dashboard-tx-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 48px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-tx-item {
+    transition: none;
+  }
+
+  .dashboard-tx-item:hover {
+    transform: none;
+  }
+}
