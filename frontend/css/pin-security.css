@@ -1090,3 +1090,24 @@ html.theme-dark .pin-notice-card, body.theme-dark .pin-notice-card {
   flex: 0 0 auto;
 }
 
+/* ==========================================================================
+   VirtualBank PIN Authorize Refinement v1
+   Keypad SVG icons, locked keypad state and blocked-message state.
+   ========================================================================== */
+
+.pin-key svg {
+  display: block;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.pin-pad-locked .pin-key:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pin-terminal .pin-msg.pin-msg-blocked {
+  color: var(--vb-danger, #EF4444);
+  font-weight: 600;
+}
+

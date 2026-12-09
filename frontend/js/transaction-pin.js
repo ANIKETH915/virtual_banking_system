@@ -1,6 +1,6 @@
 /**
- * VirtualBank 4-digit PIN keypad terminal controller.
- * The PIN lives only in this closure while the user is typing.
+ • VirtualBank 4-digit PIN keypad terminal controller.
+ • The PIN lives only in this closure while the user is typing.
  */
 function mountPinPad(root, options) {
     const opts = options || {};
@@ -127,14 +127,17 @@ function pinDotsHtml() {
         </div>`;
 }
 
+const PIN_ICON_BACKSPACE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>';
+const PIN_ICON_CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
 function pinPadHtml(withCheck) {
     const bottomRow = withCheck
-        ? `<button type="button" class="pin-key is-fn" data-pin-key="back" aria-label="Backspace">⌫</button>
+        ? `<button type="button" class="pin-key is-fn" data-pin-key="back" aria-label="Backspace">${PIN_ICON_BACKSPACE}</button>
            <button type="button" class="pin-key" data-pin-key="0">0</button>
-           <button type="button" class="pin-key is-go" data-pin-key="go" aria-label="Confirm">✓</button>`
+           <button type="button" class="pin-key is-go" data-pin-key="go" aria-label="Confirm">${PIN_ICON_CHECK}</button>`
         : `<button type="button" class="pin-key is-fn is-clear" data-pin-key="clear" aria-label="Clear">C</button>
            <button type="button" class="pin-key" data-pin-key="0">0</button>
-           <button type="button" class="pin-key is-fn" data-pin-key="back" aria-label="Backspace">⌫</button>`;
+           <button type="button" class="pin-key is-fn" data-pin-key="back" aria-label="Backspace">${PIN_ICON_BACKSPACE}</button>`;
     return `
         <div class="pin-pad" role="group" aria-label="PIN numeric keypad">
             <button type="button" class="pin-key" data-pin-key="1">1</button>
