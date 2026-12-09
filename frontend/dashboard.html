@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb900">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb900">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb900">
 </head>
 <body class="page-bank">
     <!-- Master Dashboard Shell -->
@@ -35,17 +35,23 @@
                 <!-- Welcome Greeting Header -->
                 <div class="page-header-row">
                     <div class="page-header-text">
-                        <h1 class="page-title" id="welcome-greeting">Welcome back 👋</h1>
+                        <h1 class="page-title" id="welcome-greeting">Welcome back</h1>
                         <p class="page-subtitle">Here's your financial overview and real-time account ledger for today.</p>
                     </div>
                 </div>
 
                 <!-- Account Status Banner (Shows when Closed) -->
-                <div id="closed-alert-banner" class="hidden" style="margin-bottom: 20px; padding: 16px 20px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: var(--vb-radius-md); display: flex; align-items: center; gap: 14px;">
-                    <div style="font-size: 24px;">⛔</div>
-                    <div>
-                        <strong id="closed-banner-title" style="color: #991B1B; font-size: 15px; display: block; margin-bottom: 2px;">Account Closed</strong>
-                        <span id="closed-banner-msg" style="color: #B91C1C; font-size: 13px;">This account has been closed. Financial transactions are not permitted.</span>
+                <div id="closed-alert-banner" class="dashboard-status-alert dashboard-status-alert-danger hidden" role="alert">
+                    <div class="dashboard-status-alert-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M8.5 8.5L15.5 15.5"></path>
+                            <path d="M15.5 8.5L8.5 15.5"></path>
+                        </svg>
+                    </div>
+                    <div class="dashboard-status-alert-content">
+                        <strong id="closed-banner-title">Account Closed</strong>
+                        <span id="closed-banner-msg">This account has been closed. Financial transactions are not permitted.</span>
                     </div>
                 </div>
 
@@ -76,8 +82,11 @@
                     <div class="account-card-balance-section">
                         <div style="display:flex; justify-content:space-between; align-items:center; max-width: 500px;">
                             <div class="account-balance-label">AVAILABLE BALANCE</div>
-                            <button type="button" onclick="toggleBalanceMask()" style="background:none; border:none; color:rgba(255,255,255,0.7); cursor:pointer; font-size:12px; display:inline-flex; align-items:center; gap:6px;">
-                                <span id="mask-btn-icon">👁</span>
+                            <button type="button" class="balance-visibility-btn" onclick="toggleBalanceMask()" aria-controls="balance-display balance-masked" aria-pressed="false" id="balance-visibility-btn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
+                                    <circle cx="12" cy="12" r="2.5"></circle>
+                                </svg>
                                 <span id="mask-btn-text">Hide Balance</span>
                             </button>
                         </div>
@@ -278,10 +287,10 @@
                             </div>
 
                             <div class="tx-filter-pills" role="tablist">
-                                <button type="button" class="filter-pill-btn" onclick="updateChartRange(this, '7D')">7 Days</button>
-                                <button type="button" class="filter-pill-btn is-active" onclick="updateChartRange(this, '30D')">30 Days</button>
-                                <button type="button" class="filter-pill-btn" onclick="updateChartRange(this, '3M')">3 Months</button>
-                                <button type="button" class="filter-pill-btn" onclick="updateChartRange(this, '1Y')">1 Year</button>
+                                <button type="button" class="filter-pill-btn" role="tab" aria-selected="false" onclick="updateChartRange(this, '7D')">7 Days</button>
+                                <button type="button" class="filter-pill-btn is-active" role="tab" aria-selected="true" onclick="updateChartRange(this, '30D')">30 Days</button>
+                                <button type="button" class="filter-pill-btn" role="tab" aria-selected="false" onclick="updateChartRange(this, '3M')">3 Months</button>
+                                <button type="button" class="filter-pill-btn" role="tab" aria-selected="false" onclick="updateChartRange(this, '1Y')">1 Year</button>
                             </div>
                         </div>
 
@@ -361,8 +370,14 @@
 
                         <!-- Empty State Container (If 0 transactions) -->
                         <div id="recent-empty-state" class="empty-state-card hidden" style="padding:32px 16px;">
-                            <div class="empty-state-icon" style="width:48px; height:48px; margin-bottom:12px;">
-                                📊
+                            <div class="empty-state-icon dashboard-empty-icon" aria-hidden="true">
+                                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                                    <path d="M4 19V9"></path>
+                                    <path d="M10 19V5"></path>
+                                    <path d="M16 19v-7"></path>
+                                    <path d="M22 19V3"></path>
+                                    <path d="M2 19h20"></path>
+                                </svg>
                             </div>
                             <h4 class="empty-state-title" style="font-size:15px;">No transactions recorded yet</h4>
                             <p class="empty-state-desc" style="font-size:13px; margin-bottom:14px;">Your deposits, transfers and payments will be displayed here in real time.</p>
@@ -397,26 +412,21 @@
 
         function toggleBalanceMask() {
             isBalanceMasked = !isBalanceMasked;
+
             document.getElementById('balance-display').classList.toggle('hidden', isBalanceMasked);
             document.getElementById('balance-masked').classList.toggle('hidden', !isBalanceMasked);
-            document.getElementById('mask-btn-icon').textContent = isBalanceMasked ? '👁‍🗨' : '👁';
-            document.getElementById('mask-btn-text').textContent = isBalanceMasked ? 'Reveal Balance' : 'Hide Balance';
+
+            const button = document.getElementById('balance-visibility-btn');
+            const buttonText = document.getElementById('mask-btn-text');
+
+            button.setAttribute('aria-pressed', String(isBalanceMasked));
+            buttonText.textContent = isBalanceMasked ? 'Reveal Balance' : 'Hide Balance';
         }
 
-        function updateChartRange(btn, range) {
-            document.querySelectorAll('.tx-filter-pills .filter-pill-btn').forEach(b => b.classList.remove('is-active'));
-            btn.classList.add('is-active');
-            
-            // Subtle curve modulation based on selected time range
-            const incomePaths = {
-                '7D': 'M 20 160 Q 140 145, 240 100 T 440 85 T 660 40',
-                '30D': 'M 20 150 Q 140 130, 240 80 T 440 65 T 660 35',
-                '3M': 'M 20 170 Q 140 110, 240 90 T 440 50 T 660 25',
-                '1Y': 'M 20 180 Q 140 140, 240 100 T 440 70 T 660 20'
-            };
-            const p = incomePaths[range] || incomePaths['30D'];
-            document.getElementById('chart-line-income').setAttribute('d', p);
-            document.getElementById('chart-path-income').setAttribute('d', p + ' L 660 200 L 20 200 Z');
+        function escapeDashboardText(value) {
+            const element = document.createElement('div');
+            element.textContent = String(value ?? '');
+            return element.innerHTML;
         }
 
         async function loadDashboardData() {
@@ -425,7 +435,7 @@
             const hour = new Date().getHours();
             const timeGreeting = hour < 12 ? 'Good morning' : (hour < 17 ? 'Good afternoon' : 'Good evening');
             const firstName = (user.fullName || getFullName() || user.username || getUsername() || 'Member').split(' ')[0];
-            document.getElementById('welcome-greeting').textContent = `${timeGreeting}, ${firstName} 👋`;
+            document.getElementById('welcome-greeting').textContent = `${timeGreeting}, ${firstName}`;
 
             // 2. Fetch Account Ledger
             try {
@@ -462,15 +472,31 @@
                     // Compute metrics
                     let received = 0;
                     let sent = 0;
+                    let monthlySpent = 0;
+
+                    const monthStart = new Date();
+                    monthStart.setDate(1);
+                    monthStart.setHours(0, 0, 0, 0);
+
                     txs.forEach(t => {
-                        const amt = Number(t.amount) || 0;
-                        if (amt > 0) received += amt;
-                        else sent += Math.abs(amt);
+                        const amount = Number(t.amount) || 0;
+                        const transactionTime = new Date(t.createdAt).getTime();
+
+                        if (amount > 0) {
+                            received += amount;
+                        } else {
+                            sent += Math.abs(amount);
+
+                            if (Number.isFinite(transactionTime)
+                                    && transactionTime >= monthStart.getTime()) {
+                                monthlySpent += Math.abs(amount);
+                            }
+                        }
                     });
 
                     document.getElementById('card-money-received').textContent = '+' + formatINR(received);
                     document.getElementById('card-money-sent').textContent = '-' + formatINR(sent);
-                    document.getElementById('card-monthly-spending').textContent = formatINR(sent);
+                    document.getElementById('card-monthly-spending').textContent = formatINR(monthlySpent);
 
                     // Render top 5 recent items
                     const top5 = txs.slice(0, 5);
@@ -481,14 +507,18 @@
                         const iconBg = isCredit ? 'icon-box-green' : 'icon-box-blue';
                         const iconSym = isCredit ? '↙' : '↗';
                         const dateStr = new Date(t.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+                        const safeDescription = escapeDashboardText(
+                            t.description || typeLabel(t.type)
+                        );
+                        const safeType = escapeDashboardText(typeLabel(t.type));
 
                         return `
                             <div style="display:flex; justify-content:space-between; align-items:center; padding: 12px 14px; background:var(--vb-surface-secondary); border: 1px solid var(--vb-border-light); border-radius: var(--vb-radius-md); transition: background-color 0.15s;">
                                 <div style="display:flex; align-items:center; gap:12px;">
                                     <div class="quick-action-icon-box ${iconBg}" style="width:36px; height:36px; font-size:16px;">${iconSym}</div>
                                     <div>
-                                        <strong style="display:block; font-size:14px; color:var(--vb-text-navy);">${t.description || typeLabel(t.type)}</strong>
-                                        <span style="font-size:12px; color:var(--vb-text-muted);">${dateStr} · ${typeLabel(t.type)}</span>
+                                        <strong style="display:block; font-size:14px; color:var(--vb-text-navy);">${safeDescription}</strong>
+                                        <span style="font-size:12px; color:var(--vb-text-muted);">${dateStr} · ${safeType}</span>
                                     </div>
                                 </div>
                                 <div style="text-align:right;">
@@ -520,8 +550,12 @@
         let currentChartRange = '30D';
 
         function updateChartRange(btn, range) {
-            document.querySelectorAll('.filter-pill-btn').forEach(b => b.classList.remove('is-active'));
-            if (btn) btn.classList.add('is-active');
+            document.querySelectorAll('.tx-filter-pills .filter-pill-btn').forEach(button => {
+                const selected = button === btn;
+                button.classList.toggle('is-active', selected);
+                button.setAttribute('aria-selected', String(selected));
+            });
+
             currentChartRange = range;
             renderAnalyticsChart(allTransactions, range);
         }
