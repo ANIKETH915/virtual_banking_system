@@ -1156,6 +1156,10 @@ function getAccountStatus(account) {
     if (src && src.status) {
         return String(src.status).trim().toUpperCase();
     }
+    const stored = sessionStorage.getItem('vbs_account_status');
+    if (stored) {
+        return String(stored).trim().toUpperCase();
+    }
     return '';
 }
 
@@ -1169,6 +1173,18 @@ function isAccountClosed(account) {
 
 function isAccountTransactable(account) {
     return getAccountStatus(account) === 'ACTIVE';
+}
+
+function getAccountFreezeSource(account) {
+    const src = resolveAccountObject(account) || currentAccountCache;
+    if (src && src.freezeSource) {
+        return String(src.freezeSource).trim().toUpperCase();
+    }
+    return '';
+}
+
+function isAccountAdminFrozen(account) {
+    return isAccountFrozen(account) && getAccountFreezeSource(account) === 'ADMIN';
 }
 
 function getCardStatus(card) {
@@ -1185,8 +1201,10 @@ function isFinancialTransactionBlocked(card) {
 }
 
 function isFinancialTxAllowed(account, card) {
-    if (isCardFrozen(card)) return false;
-    return isAccountTransactable(account);
+    const c = card || currentCardCache;
+    if (isCardFrozen(c)) return false;
+    const a = account || currentAccountCache;
+    return isAccountTransactable(a);
 }
 
 function isCardFrozen(card) {
@@ -1355,11 +1373,14 @@ function applyAccountTransactionRestrictions(account, card) {
     const status = getAccountStatus(resolved);
     const frozen = status === 'FROZEN';
     const closed = status === 'CLOSED';
+    const adminFrozen = frozen && getAccountFreezeSource(resolved) === 'ADMIN';
     const accountRestricted = status !== 'ACTIVE';
     const cardBlocked = isCardFrozen(currentCardCache);
     const restricted = accountRestricted || cardBlocked;
     const toastMessage = frozen
-        ? 'Account is frozen. Transactions are not permitted.'
+        ? (adminFrozen
+            ? 'Account frozen by administrator. Contact support to unfreeze.'
+            : 'Account is frozen. Transactions are not permitted.')
         : (closed
             ? 'This account has been closed. Financial transactions are not permitted.'
             : (cardBlocked
@@ -1367,12 +1388,14 @@ function applyAccountTransactionRestrictions(account, card) {
                 : 'Account is frozen. Transactions are not permitted.'));
 
     const bannerMsg = frozen
-        ? 'Account is frozen. Transactions are not permitted.'
+        ? (adminFrozen
+            ? 'Your account has been frozen by an administrator. Please contact support to unfreeze.'
+            : 'Account is frozen. Transactions are not permitted.')
         : (closed
             ? 'This account has been closed. Financial transactions are not permitted.'
             : 'Card is frozen. Transactions are not permitted.');
-    const bannerTitle = frozen ? 'Account Frozen' : (closed ? 'Account Closed' : 'Card Frozen');
-    const statusLabelText = frozen ? 'FROZEN ACCOUNT' : (closed ? 'CLOSED ACCOUNT' : (status === 'ACTIVE' ? 'ACTIVE ACCOUNT' : 'ACCOUNT'));
+    const bannerTitle = frozen ? (adminFrozen ? 'Account Frozen by Administrator' : 'Account Frozen') : (closed ? 'Account Closed' : 'Card Frozen');
+    const statusLabelText = frozen ? (adminFrozen ? 'FROZEN (ADMIN)' : 'FROZEN ACCOUNT') : (closed ? 'CLOSED ACCOUNT' : (status === 'ACTIVE' ? 'ACTIVE ACCOUNT' : 'ACCOUNT'));
 
     const statusLabel = document.getElementById('account-status-text');
     if (statusLabel && status) {
@@ -1432,19 +1455,9 @@ function applyAccountTransactionRestrictions(account, card) {
         if (!el) return;
         if (restricted) {
             setControlDisabled(el, true);
-            el.onclick = (e) => {
-                if (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-                showToast(toastMessage, 'error');
-                return false;
-            };
         } else if (!pageOwnedEnable.includes(id)) {
             setControlDisabled(el, false);
-            el.onclick = null;
         } else {
-            el.onclick = null;
             el.removeAttribute('aria-disabled');
             delete el.dataset.frozenAction;
         }
@@ -1539,7 +1552,7 @@ function isNavLink(el) {
 }
 
 document.addEventListener('click', function(e) {
-    const financialEl = e.target.closest('[data-financial="true"], [data-financial-href], #hero-deposit-btn, #hero-send-btn, #qa-deposit-btn, #qa-withdraw-btn, #qa-transfer-btn, #btn-deposit-submit, #btn-withdraw-submit, #btn-review-transfer, #modal-confirm-btn, #btn-card-pay');
+    const financialEl = e.target.closest('[data-financial="true"], [data-financial-href], #hero-deposit-btn, #hero-send-btn, #qa-deposit-btn, #qa-withdraw-btn, #qa-transfer-btn, #btn-deposit-submit, #btn-withdraw-submit, #btn-review-transfer, #modal-confirm-btn, #btn-card-pay, #btn-modal-submit');
     if (financialEl && !isNavLink(financialEl)) {
         if (financialEl.disabled || financialEl.getAttribute('aria-disabled') === 'true' || financialEl.dataset.frozenAction === 'true' || !isFinancialTxAllowed()) {
             e.preventDefault();
@@ -1638,6 +1651,8 @@ window.isAccountFrozen = isAccountFrozen;
 window.isAccountClosed = isAccountClosed;
 window.isFinancialTxAllowed = isFinancialTxAllowed;
 window.isAccountTransactable = isAccountTransactable;
+window.getAccountFreezeSource = getAccountFreezeSource;
+window.isAccountAdminFrozen = isAccountAdminFrozen;
 window.getCardStatus = getCardStatus;
 window.isFinancialTransactionBlocked = isFinancialTransactionBlocked;
 window.isCardFrozen = isCardFrozen;

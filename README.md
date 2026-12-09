@@ -85,15 +85,20 @@ javamainprokject/
 
 ## ⚙️ Environment Variables & Setup
 
-Configuration is 100% environment-variable driven with standard defaults for local development:
+Configuration is environment-variable driven. Override all insecure development placeholders locally (via `.env` or shell exports) and in production:
 
-| Variable | Description | Local Default |
+| Variable | Description | Local Dev Default / Requirement |
 | :--- | :--- | :--- |
+| `SPRING_PROFILES_ACTIVE` | Active Spring profile | `postgresql` |
+| `PORT` | Server port | `8080` |
 | `DB_URL` | PostgreSQL JDBC Connection URL | `jdbc:postgresql://localhost:5432/virtualbank` |
 | `DB_USERNAME` | Database username | `postgres` |
-| `DB_PASSWORD` | Database password | `postgres` |
-| `JWT_SECRET` | Secret key for JWT signing | `(Set a 64+ char random hex key in production)` |
-| `PORT` | Server port | `8080` |
+| `DB_PASSWORD` | Database password | `change-me` (**must be set locally and in production**) |
+| `DDL_AUTO` | Hibernate schema DDL mode | `update` |
+| `JWT_SECRET` | Secret key for HS256 JWT signing | Insecure dev placeholder (**must be overridden with a long, unique 64+ char random secret**) |
+| `JWT_EXPIRATION_MS` | JWT validity duration in ms | `86400000` (24 hours) |
+| `APP_ADMIN_PASSWORD` | Bootstrap password for seeded `admin` user (`app.admin.password`) | `change-me-admin-password` (**must be overridden locally and in production**) |
+| `APP_CORS_ALLOWED_ORIGINS` | Comma-separated allowed CORS origins (`app.cors.allowed-origins`) | `http://localhost:8080,http://127.0.0.1:8080,http://localhost:3000,http://localhost:5173` |
 
 ---
 
@@ -114,11 +119,13 @@ mvn clean package
 mvn spring-boot:run
 ```
 
-Alternatively, set environment variables explicitly:
+Alternatively, set environment variables explicitly (see `.env.example`):
 ```bash
 export DB_URL=jdbc:postgresql://localhost:5432/virtualbank
 export DB_USERNAME=postgres
-export DB_PASSWORD=your_password
+export DB_PASSWORD=your_database_password
+export JWT_SECRET=your_long_unique_64_plus_char_random_jwt_secret
+export APP_ADMIN_PASSWORD=your_strong_admin_password
 mvn spring-boot:run
 ```
 
@@ -144,7 +151,7 @@ Visit `http://localhost:8080` in your web browser.
 
 ## 🔒 Default Admin Credentials
 * **Username**: `admin`
-* **Password**: Configured via `ADMIN_PASSWORD` environment variable (default: `vinay` in dev mode)
+* **Password**: Configured via `APP_ADMIN_PASSWORD` environment variable (`app.admin.password`; uses an insecure development placeholder `change-me-admin-password` if unset — override it locally and in production)
 *(Auto-seeded on startup if not present)*
 
 ---
@@ -154,4 +161,4 @@ Visit `http://localhost:8080` in your web browser.
 The application is built with a **Deployment-First Architecture**:
 1. Build executable jar: `mvn clean package -DskipTests`
 2. Deploy to Docker / AWS / Render / Railway / Heroku.
-3. Configure cloud PostgreSQL URL (`DB_URL`), `DB_USERNAME`, `DB_PASSWORD`, and `JWT_SECRET`.
+3. Configure cloud PostgreSQL URL (`DB_URL`), `DB_USERNAME`, `DB_PASSWORD`, a long unique `JWT_SECRET`, `APP_ADMIN_PASSWORD`, and `APP_CORS_ALLOWED_ORIGINS`.

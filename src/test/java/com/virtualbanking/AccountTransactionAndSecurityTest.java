@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -492,5 +493,346 @@ public class AccountTransactionAndSecurityTest {
         assertNotNull(frozen);
         assertEquals(Boolean.TRUE, frozen.getIsFrozen());
         assertEquals("FROZEN", frozen.getStatus());
+    }
+
+    @Test
+    @DisplayName("TEST 20: Send money to FROZEN recipient account is rejected")
+    void testTransferToFrozenRecipientAccount_Rejected() {
+        recipientAccount.setStatus("FROZEN");
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(userRepository.findByUsername("Aniketh")).thenReturn(Optional.of(recipientUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(accountRepository.findByIdForUpdate(20L)).thenReturn(Optional.of(recipientAccount));
+
+        TransferRequest req = new TransferRequest("Aniketh", new BigDecimal("100.00"), "Transfer to frozen recipient");
+        req.setPin("1234");
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> transferService.transfer("karan", req));
+        assertEquals("Recipient account is frozen. Transactions are not permitted.", ex.getMessage());
+        assertEquals(new BigDecimal("5000.00"), activeAccount.getBalance());
+        assertEquals(new BigDecimal("2000.00"), recipientAccount.getBalance());
+        verify(accountRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("TEST 21: Send money to recipient with FROZEN card is rejected")
+    void testTransferToRecipientWithFrozenCard_Rejected() {
+        Card recipientCard = new Card();
+        recipientCard.setId(200L);
+        recipientCard.setAccount(recipientAccount);
+        recipientCard.setIsFrozen(true);
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(userRepository.findByUsername("Aniketh")).thenReturn(Optional.of(recipientUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(accountRepository.findByIdForUpdate(20L)).thenReturn(Optional.of(recipientAccount));
+        when(cardRepository.findByAccount(activeAccount)).thenReturn(Optional.of(activeCard));
+        when(cardRepository.readIsFrozenById(100L)).thenReturn(false);
+        when(cardRepository.findByAccount(recipientAccount)).thenReturn(Optional.of(recipientCard));
+        when(cardRepository.readIsFrozenById(200L)).thenReturn(true);
+
+        TransferRequest req = new TransferRequest("Aniketh", new BigDecimal("100.00"), "Transfer to recipient with frozen card");
+        req.setPin("1234");
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> transferService.transfer("karan", req));
+        assertEquals("Recipient account is frozen. Transactions are not permitted.", ex.getMessage());
+        assertEquals(new BigDecimal("5000.00"), activeAccount.getBalance());
+        assertEquals(new BigDecimal("2000.00"), recipientAccount.getBalance());
+        verify(accountRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("TEST 22: Rapid duplicate deposit within debounce window is rejected")
+    void testRapidDuplicateDeposit_Rejected() {
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(cardRepository.findByAccount(activeAccount)).thenReturn(Optional.of(activeCard));
+        when(cardRepository.readIsFrozenById(100L)).thenReturn(false);
+        when(accountRepository.save(any(Account.class))).thenReturn(activeAccount);
+        when(transactionRepository.save(any(Transaction.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        DepositRequest req = new DepositRequest(new BigDecimal("500.00"));
+        req.setPin("1234");
+
+        // First deposit succeeds
+        TransactionResponse firstRes = accountService.deposit("karan", req);
+        assertNotNull(firstRes);
+
+        // Immediate identical second deposit fails debounce
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> accountService.deposit("karan", req));
+        assertTrue(ex.getMessage().contains("Duplicate transaction request detected"));
+    }
+
+    @Test
+    @DisplayName("TEST 23: Rapid duplicate withdrawal within debounce window is rejected")
+    void testRapidDuplicateWithdraw_Rejected() {
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(cardRepository.findByAccount(activeAccount)).thenReturn(Optional.of(activeCard));
+        when(cardRepository.readIsFrozenById(100L)).thenReturn(false);
+        when(accountRepository.save(any(Account.class))).thenReturn(activeAccount);
+        when(transactionRepository.save(any(Transaction.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        WithdrawRequest req = new WithdrawRequest(new BigDecimal("200.00"));
+        req.setPin("1234");
+
+        // First withdraw succeeds
+        TransactionResponse firstRes = accountService.withdraw("karan", req);
+        assertNotNull(firstRes);
+
+        // Immediate identical second withdraw fails debounce
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> accountService.withdraw("karan", req));
+        assertTrue(ex.getMessage().contains("Duplicate transaction request detected"));
+    }
+
+    @Test
+    @DisplayName("TEST 24: Customer freezes own active account -> status=FROZEN, freezeSource=CUSTOMER")
+    void testCustomerFreeze_ActiveAccount_SetsCustomerFreezeSource() {
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(accountRepository.save(any(Account.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        AccountResponse res = accountService.freezeAccount("karan");
+
+        assertNotNull(res);
+        assertEquals("FROZEN", res.getStatus());
+        assertEquals("CUSTOMER", res.getFreezeSource());
+        assertEquals("FROZEN", activeAccount.getStatus());
+        assertEquals("CUSTOMER", activeAccount.getFreezeSource());
+        verify(notificationService).createNotification(eq("karan"), eq("Account Frozen"), anyString(), eq("SECURITY"));
+    }
+
+    @Test
+    @DisplayName("TEST 25: Customer unfreezes customer-frozen account -> status=ACTIVE, freezeSource=null")
+    void testCustomerUnfreeze_CustomerFrozenAccount_RestoresActive() {
+        activeAccount.setStatus("FROZEN");
+        activeAccount.setFreezeSource("CUSTOMER");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(accountRepository.save(any(Account.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        AccountResponse res = accountService.unfreezeAccount("karan");
+
+        assertNotNull(res);
+        assertEquals("ACTIVE", res.getStatus());
+        assertNull(res.getFreezeSource());
+        assertEquals("ACTIVE", activeAccount.getStatus());
+        assertNull(activeAccount.getFreezeSource());
+        verify(notificationService).createNotification(eq("karan"), eq("Account Unfrozen"), anyString(), eq("SECURITY"));
+    }
+
+    @Test
+    @DisplayName("TEST 26: Admin freezes user account -> status=FROZEN, freezeSource=ADMIN")
+    void testAdminFreeze_SetsAdminFreezeSource() {
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.save(any(Account.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        UserProfileResponse res = adminService.updateUserStatus("karan", "FROZEN");
+
+        assertNotNull(res);
+        assertEquals("FROZEN", res.getStatus());
+        assertEquals("ADMIN", res.getFreezeSource());
+        assertEquals("FROZEN", activeAccount.getStatus());
+        assertEquals("ADMIN", activeAccount.getFreezeSource());
+    }
+
+    @Test
+    @DisplayName("TEST 27: Customer attempts to unfreeze admin-frozen account -> AccessDeniedException thrown, stays FROZEN/ADMIN")
+    void testCustomerUnfreeze_AdminFrozenAccount_ThrowsAccessDeniedException() {
+        activeAccount.setStatus("FROZEN");
+        activeAccount.setFreezeSource("ADMIN");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+
+        AccessDeniedException ex = assertThrows(AccessDeniedException.class,
+                () -> accountService.unfreezeAccount("karan"));
+
+        assertTrue(ex.getMessage().contains("frozen by an administrator"));
+        assertEquals("FROZEN", activeAccount.getStatus());
+        assertEquals("ADMIN", activeAccount.getFreezeSource());
+        verify(accountRepository, never()).save(any());
+        verify(notificationService, never()).createNotification(anyString(), eq("Account Unfrozen"), anyString(), anyString());
+    }
+
+    @Test
+    @DisplayName("TEST 28: Admin unfreezes admin-frozen account -> status=ACTIVE, freezeSource=null")
+    void testAdminUnfreeze_AdminFrozenAccount_RestoresActive() {
+        activeAccount.setStatus("FROZEN");
+        activeAccount.setFreezeSource("ADMIN");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.save(any(Account.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        UserProfileResponse res = adminService.updateUserStatus("karan", "ACTIVE");
+
+        assertNotNull(res);
+        assertEquals("ACTIVE", res.getStatus());
+        assertNull(res.getFreezeSource());
+        assertEquals("ACTIVE", activeAccount.getStatus());
+        assertNull(activeAccount.getFreezeSource());
+    }
+
+    @Test
+    @DisplayName("TEST 29: Admin unfreezes customer-frozen account -> status=ACTIVE, freezeSource=null")
+    void testAdminUnfreeze_CustomerFrozenAccount_RestoresActive() {
+        activeAccount.setStatus("FROZEN");
+        activeAccount.setFreezeSource("CUSTOMER");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.save(any(Account.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        UserProfileResponse res = adminService.updateUserStatus("karan", "ACTIVE");
+
+        assertNotNull(res);
+        assertEquals("ACTIVE", res.getStatus());
+        assertNull(res.getFreezeSource());
+        assertEquals("ACTIVE", activeAccount.getStatus());
+        assertNull(activeAccount.getFreezeSource());
+    }
+
+    @Test
+    @DisplayName("TEST 30: Customer cannot freeze CLOSED account")
+    void testCustomerFreeze_ClosedAccount_ThrowsInvalidTransactionException() {
+        activeAccount.setStatus("CLOSED");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> accountService.freezeAccount("karan"));
+
+        assertTrue(ex.getMessage().contains("Closed accounts cannot be frozen"));
+        verify(accountRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("TEST 31: Customer cannot unfreeze CLOSED account")
+    void testCustomerUnfreeze_ClosedAccount_ThrowsInvalidTransactionException() {
+        activeAccount.setStatus("CLOSED");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> accountService.unfreezeAccount("karan"));
+
+        assertTrue(ex.getMessage().contains("Closed accounts cannot be unfrozen"));
+        verify(accountRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("TEST 32: Customer unfreezing already ACTIVE account returns cleanly")
+    void testCustomerUnfreeze_AlreadyActiveAccount_ReturnsCleanly() {
+        activeAccount.setStatus("ACTIVE");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+
+        AccountResponse res = accountService.unfreezeAccount("karan");
+
+        assertNotNull(res);
+        assertEquals("ACTIVE", res.getStatus());
+        verify(accountRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("TEST 33: Repeated customer freeze keeps freezeSource as CUSTOMER")
+    void testCustomerFreeze_AlreadyCustomerFrozen_PreservesCustomerSource() {
+        activeAccount.setStatus("FROZEN");
+        activeAccount.setFreezeSource("CUSTOMER");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+
+        AccountResponse res = accountService.freezeAccount("karan");
+
+        assertNotNull(res);
+        assertEquals("FROZEN", res.getStatus());
+        assertEquals("CUSTOMER", res.getFreezeSource());
+        verify(accountRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("TEST 34: Deposit blocked when account is customer-frozen")
+    void testCustomerFreeze_BlocksFinancialDeposit() {
+        activeAccount.setStatus("FROZEN");
+        activeAccount.setFreezeSource("CUSTOMER");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+
+        DepositRequest req = new DepositRequest(new BigDecimal("100.00"));
+        req.setPin("1234");
+
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> accountService.deposit("karan", req));
+
+        assertEquals("Account is frozen. Transactions are not permitted.", ex.getMessage());
+        verify(accountRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("TEST 35: Withdrawal blocked when account is admin-frozen")
+    void testAdminFreeze_BlocksFinancialWithdrawal() {
+        activeAccount.setStatus("FROZEN");
+        activeAccount.setFreezeSource("ADMIN");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+
+        WithdrawRequest req = new WithdrawRequest(new BigDecimal("100.00"));
+        req.setPin("1234");
+
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> accountService.withdraw("karan", req));
+
+        assertEquals("Account is frozen. Transactions are not permitted.", ex.getMessage());
+        verify(accountRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("TEST 36: Transfer blocked when sender account is admin-frozen")
+    void testAdminFreeze_BlocksFinancialTransfer_Sender() {
+        activeAccount.setStatus("FROZEN");
+        activeAccount.setFreezeSource("ADMIN");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(userRepository.findByUsername("Aniketh")).thenReturn(Optional.of(recipientUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(accountRepository.findByIdForUpdate(20L)).thenReturn(Optional.of(recipientAccount));
+
+        TransferRequest req = new TransferRequest("Aniketh", new BigDecimal("100.00"), "Transfer from frozen");
+        req.setPin("1234");
+
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> transferService.transfer("karan", req));
+
+        assertEquals("Account is frozen. Transactions are not permitted.", ex.getMessage());
+        verify(accountRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("TEST 37: Transfer blocked when recipient account is admin-frozen")
+    void testAdminFreeze_BlocksFinancialTransfer_Recipient() {
+        recipientAccount.setStatus("FROZEN");
+        recipientAccount.setFreezeSource("ADMIN");
+
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(userRepository.findByUsername("Aniketh")).thenReturn(Optional.of(recipientUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(accountRepository.findByIdForUpdate(20L)).thenReturn(Optional.of(recipientAccount));
+
+        TransferRequest req = new TransferRequest("Aniketh", new BigDecimal("100.00"), "Transfer to frozen recipient");
+        req.setPin("1234");
+
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> transferService.transfer("karan", req));
+
+        assertEquals("Recipient account is frozen. Transactions are not permitted.", ex.getMessage());
+        verify(accountRepository, never()).save(any());
     }
 }

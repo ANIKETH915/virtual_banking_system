@@ -15,6 +15,7 @@ public class UserProfileResponse {
     private BigDecimal withdrawalLimit;
     private LocalDateTime createdAt;
     private String status;
+    private String freezeSource;
 
     public UserProfileResponse() {}
 
@@ -47,6 +48,7 @@ public class UserProfileResponse {
         private BigDecimal withdrawalLimit;
         private LocalDateTime createdAt;
         private String status;
+        private String freezeSource;
 
         public UserProfileResponseBuilder id(Long id) { this.id = id; return this; }
         public UserProfileResponseBuilder username(String username) { this.username = username; return this; }
@@ -59,10 +61,12 @@ public class UserProfileResponse {
         public UserProfileResponseBuilder withdrawalLimit(BigDecimal withdrawalLimit) { this.withdrawalLimit = withdrawalLimit; return this; }
         public UserProfileResponseBuilder createdAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
         public UserProfileResponseBuilder status(String status) { this.status = status; return this; }
+        public UserProfileResponseBuilder freezeSource(String freezeSource) { this.freezeSource = freezeSource; return this; }
 
         public UserProfileResponse build() {
             UserProfileResponse response = new UserProfileResponse(id, username, phone, email, gender, role, accountNumber, balance, withdrawalLimit, createdAt);
             response.setStatus(status);
+            response.setFreezeSource(freezeSource);
             return response;
         }
     }
@@ -99,4 +103,7 @@ public class UserProfileResponse {
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    public String getFreezeSource() { return freezeSource; }
+    public void setFreezeSource(String freezeSource) { this.freezeSource = freezeSource; }
 }

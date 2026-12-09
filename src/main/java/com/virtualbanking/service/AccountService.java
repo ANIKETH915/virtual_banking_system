@@ -31,6 +31,7 @@ public class AccountService {
     private final TransactionPinService transactionPinService;
     private final NotificationService notificationService;
     private final CardService cardService;
+    private final java.util.Map<String, Long> recentOperations = new java.util.concurrent.ConcurrentHashMap<>();
 
     @Transactional(readOnly = true)
     public AccountResponse getAccountDetails(String username) {
@@ -42,12 +43,81 @@ public class AccountService {
             throw new ResourceNotFoundException("Account not found for user: " + username);
         }
 
+        return toAccountResponse(account, user.getUsername());
+    }
+
+    @Transactional
+    public AccountResponse freezeAccount(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
+        if (user.getAccount() == null) {
+            throw new ResourceNotFoundException("Account not found for user: " + username);
+        }
+        Account account = accountRepository.findByIdForUpdate(user.getAccount().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Account not found for user: " + username));
+
+        if ("CLOSED".equalsIgnoreCase(account.getStatus())) {
+            throw new InvalidTransactionException("Closed accounts cannot be frozen.");
+        }
+
+        // If not already frozen, mark as CUSTOMER freeze
+        if (!"FROZEN".equalsIgnoreCase(account.getStatus())) {
+            account.setStatus("FROZEN");
+            account.setFreezeSource("CUSTOMER");
+            account = accountRepository.save(account);
+            notificationService.createNotification(username, "Account Frozen",
+                    "You have frozen your account. All outgoing and incoming financial transactions are paused.", "SECURITY");
+        } else if (account.getFreezeSource() == null || account.getFreezeSource().isBlank()) {
+            account.setFreezeSource("CUSTOMER");
+            account = accountRepository.save(account);
+        }
+
+        return toAccountResponse(account, username);
+    }
+
+    @Transactional
+    public AccountResponse unfreezeAccount(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
+        if (user.getAccount() == null) {
+            throw new ResourceNotFoundException("Account not found for user: " + username);
+        }
+        Account account = accountRepository.findByIdForUpdate(user.getAccount().getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Account not found for user: " + username));
+
+        if ("CLOSED".equalsIgnoreCase(account.getStatus())) {
+            throw new InvalidTransactionException("Closed accounts cannot be unfrozen.");
+        }
+
+        if ("ACTIVE".equalsIgnoreCase(account.getStatus())) {
+            return toAccountResponse(account, username);
+        }
+
+        // Check freeze ownership: ADMIN freeze can NOT be unfrozen by customer
+        if ("ADMIN".equalsIgnoreCase(account.getFreezeSource())) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "Account was frozen by an administrator. Only an administrator can unfreeze this account.");
+        }
+
+        // Customer can unfreeze customer-initiated freeze
+        account.setStatus("ACTIVE");
+        account.setFreezeSource(null);
+        account = accountRepository.save(account);
+
+        notificationService.createNotification(username, "Account Unfrozen",
+                "Your account has been reactivated. Financial transactions are now enabled.", "SECURITY");
+
+        return toAccountResponse(account, username);
+    }
+
+    private AccountResponse toAccountResponse(Account account, String username) {
         return AccountResponse.builder()
                 .accountNumber(account.getAccountNumber())
-                .username(user.getUsername())
+                .username(username)
                 .balance(account.getBalance())
                 .withdrawalLimit(account.getWithdrawalLimit())
                 .status(account.getStatus())
+                .freezeSource(account.getFreezeSource())
                 .build();
     }
 
@@ -56,6 +126,14 @@ public class AccountService {
         if (request.getAmount() == null || request.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
             throw new InvalidTransactionException("Deposit amount must be greater than zero");
         }
+
+        String dupKey = username + ":DEPOSIT:" + request.getAmount();
+        Long lastTime = recentOperations.get(dupKey);
+        long now = System.currentTimeMillis();
+        if (lastTime != null && (now - lastTime) < 2500) {
+            throw new InvalidTransactionException("Duplicate transaction request detected. Please wait a few seconds before retrying.");
+        }
+        recentOperations.put(dupKey, now);
 
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
@@ -99,6 +177,14 @@ public class AccountService {
         if (request.getAmount() == null || request.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
             throw new InvalidTransactionException("Withdrawal amount must be greater than zero");
         }
+
+        String dupKey = username + ":WITHDRAWAL:" + request.getAmount();
+        Long lastTime = recentOperations.get(dupKey);
+        long now = System.currentTimeMillis();
+        if (lastTime != null && (now - lastTime) < 2500) {
+            throw new InvalidTransactionException("Duplicate transaction request detected. Please wait a few seconds before retrying.");
+        }
+        recentOperations.put(dupKey, now);
 
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
@@ -158,6 +244,9 @@ public class AccountService {
             throw new InvalidTransactionException(rolePrefix + " is closed. Transactions are not permitted.");
         }
         if ("FROZEN".equalsIgnoreCase(status)) {
+            if ("Recipient account".equalsIgnoreCase(rolePrefix) || "Recipient".equalsIgnoreCase(rolePrefix)) {
+                throw new InvalidTransactionException("Recipient account is frozen. Transactions are not permitted.");
+            }
             throw new InvalidTransactionException("Account is frozen. Transactions are not permitted.");
         }
         if (!"ACTIVE".equalsIgnoreCase(status)) {

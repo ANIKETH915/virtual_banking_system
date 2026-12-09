@@ -113,7 +113,8 @@ public class TransferService {
 
             AccountService.validateAccountCanTransact(senderAccount, "Sender account");
             AccountService.validateAccountCanTransact(recipientAccount, "Recipient account");
-            cardService.assertCardAllowsFinancialOperations(senderAccount);
+            cardService.assertCardAllowsFinancialOperations(senderAccount, "Sender account");
+            cardService.assertCardAllowsFinancialOperations(recipientAccount, "Recipient account");
 
             transactionPinService.verify(senderUsername, request.getPin());
 

@@ -126,7 +126,12 @@ public class CardService {
         transactionPinService.verifyPin(username, pin);
 
         Card card = getOrCreateCard(username);
-        validateCardAndAccount(card);
+        if (card == null || card.getAccount() == null) {
+            throw new ResourceNotFoundException("Card or associated account not found");
+        }
+        if ("CLOSED".equalsIgnoreCase(card.getAccount().getStatus())) {
+            throw new InvalidTransactionException("This account has been closed. Card access is not permitted.");
+        }
         return new CardDetailsResponse(
                 card.getCardNumber(),
                 card.getCardHolderName(),
@@ -227,10 +232,21 @@ public class CardService {
     }
 
     public void assertCardAllowsFinancialOperations(Account account) {
+        assertCardAllowsFinancialOperations(account, "Account");
+    }
+
+    public void assertCardAllowsFinancialOperations(Account account, String rolePrefix) {
         if (account == null) {
             return;
         }
-        cardRepository.findByAccount(account).ifPresent(this::assertCardNotFrozen);
+        cardRepository.findByAccount(account).ifPresent(card -> {
+            if (isCardFrozenInDatabase(card)) {
+                if ("Recipient account".equalsIgnoreCase(rolePrefix) || "Recipient".equalsIgnoreCase(rolePrefix)) {
+                    throw new InvalidTransactionException("Recipient account is frozen. Transactions are not permitted.");
+                }
+                throw new InvalidTransactionException(CARD_FROZEN_MESSAGE);
+            }
+        });
     }
 
     private void assertCardNotFrozen(Card card) {

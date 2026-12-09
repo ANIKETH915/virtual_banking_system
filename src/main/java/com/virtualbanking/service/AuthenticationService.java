@@ -32,8 +32,9 @@ import java.util.Random;
 public class AuthenticationService {
 
     private static final Logger logger = LoggerFactory.getLogger(AuthenticationService.class);
+    private static final String PLACEHOLDER_ADMIN_PASSWORD = "change-me-admin-password";
 
-    @Value("${app.admin.password:vinay}")
+    @Value("${app.admin.password:" + PLACEHOLDER_ADMIN_PASSWORD + "}")
     private String defaultAdminPassword;
 
     private final UserRepository userRepository;
@@ -49,6 +50,10 @@ public class AuthenticationService {
     @PostConstruct
     @Transactional
     public void initDefaultAdmin() {
+        if (defaultAdminPassword == null || defaultAdminPassword.isBlank()
+                || PLACEHOLDER_ADMIN_PASSWORD.equals(defaultAdminPassword)) {
+            logger.warn("[SECURITY-WARN] Default admin bootstrap is using the insecure placeholder password. Set APP_ADMIN_PASSWORD (app.admin.password) before deploying.");
+        }
         if (!userRepository.existsByUsername("admin")) {
             logger.info("[INIT] Creating default admin user in database...");
             User admin = User.builder()

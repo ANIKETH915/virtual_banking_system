@@ -1737,6 +1737,96 @@ button.quick-action-card {
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+.active-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--vb-primary-light);
+  color: var(--vb-primary);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.status-badge-complete {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--vb-success-light);
+  color: var(--vb-success);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* Form Input Enhancements for Send Money */
+.tf-field-group {
+  margin-bottom: 20px;
+}
+
+.tf-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tf-input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--vb-text-muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tf-recipient-input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  border: 1.5px solid var(--vb-border);
+  border-radius: var(--vb-radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vb-text-navy);
+  background: var(--vb-input-bg);
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.tf-recipient-input:focus {
+  border-color: var(--vb-primary);
+  background: var(--vb-surface);
+  box-shadow: 0 0 0 4px var(--vb-primary-glow);
+}
+
+.tf-notice-card {
+  padding: 14px 16px;
+  background: var(--vb-surface-secondary);
+  border: 1px solid var(--vb-border-light);
+  border-radius: var(--vb-radius-md);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tf-submit-btn {
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: var(--vb-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 /* Right-side Financial Transfer Summary Card */
 .form-summary-card {
   background: var(--vb-surface);
@@ -1804,6 +1894,14 @@ button.quick-action-card {
   margin: 0 auto;
 }
 
+.tf-review-details-box {
+  background: var(--vb-surface-secondary);
+  border: 1px solid var(--vb-border);
+  border-radius: var(--vb-radius-md);
+  padding: 18px;
+  margin-bottom: 24px;
+}
+
 .tf-review-row, .tf-rcpt-row {
   display: flex;
   justify-content: space-between;
@@ -1817,26 +1915,50 @@ button.quick-action-card {
   border-bottom: none;
 }
 
+.tf-actions-row {
+  display: flex;
+  gap: 14px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
 /* Dark mode overrides for transfer components */
-html.theme-dark .bk-steps span, body.theme-dark .bk-steps span {
+html.theme-dark .tf-stepper span, body.theme-dark .tf-stepper span {
   background: var(--vb-surface);
   border-color: var(--vb-border);
   color: var(--vb-text-muted);
 }
 
-html.theme-dark .bk-steps span.is-now, body.theme-dark .bk-steps span.is-now {
+html.theme-dark .tf-stepper span.is-now, body.theme-dark .tf-stepper span.is-now {
   background: var(--vb-primary-light);
   color: #60A5FA;
   border-color: rgba(96, 165, 250, 0.4);
 }
 
-html.theme-dark .bk-form-stack, body.theme-dark .bk-form-stack,
-html.theme-dark .bk-panel, body.theme-dark .bk-panel,
-html.theme-dark .bk-review, body.theme-dark .bk-review,
-html.theme-dark .bk-rcpt, body.theme-dark .bk-rcpt {
+html.theme-dark .tf-source-card, body.theme-dark .tf-source-card,
+html.theme-dark .form-summary-card, body.theme-dark .form-summary-card,
+html.theme-dark .tf-review-card, body.theme-dark .tf-review-card,
+html.theme-dark .tf-receipt-card, body.theme-dark .tf-receipt-card,
+html.theme-dark .tf-review-details-box, body.theme-dark .tf-review-details-box,
+html.theme-dark .tf-notice-card, body.theme-dark .tf-notice-card {
   background: var(--vb-surface);
   border-color: var(--vb-border);
   color: var(--vb-text-navy);
+}
+
+html.theme-dark .summary-divider, body.theme-dark .summary-divider {
+  border-color: var(--vb-border);
+}
+
+html.theme-dark .tf-recipient-input, body.theme-dark .tf-recipient-input {
+  background: var(--vb-input-bg);
+  border-color: var(--vb-border);
+  color: var(--vb-text-navy);
+}
+
+html.theme-dark .tf-recipient-input:focus, body.theme-dark .tf-recipient-input:focus {
+  background: var(--vb-surface);
+  border-color: var(--vb-primary);
 }
 
 html.theme-dark .bk-in, body.theme-dark .bk-in {

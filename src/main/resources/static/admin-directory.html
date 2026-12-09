@@ -310,6 +310,7 @@
                     const idx = directoryUsers.findIndex(x => x.username === username);
                     if (idx !== -1) {
                         directoryUsers[idx].status = res.data.status;
+                        directoryUsers[idx].freezeSource = res.data.freezeSource;
                     }
                     showToast('Account status updated to ' + newStatus, 'success');
                     openDetails(username);
