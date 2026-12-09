@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Your Account — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb35">
-    <link rel="stylesheet" href="css/landing.css?v=vb35">
-    <link rel="stylesheet" href="css/authentication.css?v=vb35">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb980">
+    <link rel="stylesheet" href="css/landing.css?v=vb980">
+    <link rel="stylesheet" href="css/authentication.css?v=vb980">
 </head>
 <body class="page-auth page-register">
     <a class="skip-link" href="#register-form">Skip to application</a>
@@ -97,7 +97,7 @@
 
                         <!-- Header & Editorial Intro -->
                         <h1 id="reg-heading" class="auth-title">Create Your VirtualBank Account</h1>
-                        <p class="auth-subtitle">Open your secure digital bank account in minutes. No paperwork. No branch visits.</p>
+                        <p class="auth-subtitle">Create a VirtualBank account in minutes and explore deposits, transfers, cards and transaction controls.</p>
 
                         <!-- Registration Form -->
                         <form id="register-form" novalidate>
@@ -175,9 +175,9 @@
                                         <span id="strength-fill"></span>
                                     </div>
                                     <ul class="auth-strength-rules">
-                                        <li id="rule-len">✓ 8+ characters</li>
-                                        <li id="rule-case">✓ One uppercase</li>
-                                        <li id="rule-num">✓ One number</li>
+                                        <li id="rule-len">8+ characters</li>
+                                        <li id="rule-case">One uppercase</li>
+                                        <li id="rule-num">One number</li>
                                     </ul>
                                 </div>
                                 <p class="auth-error-text" id="password-err"></p>
@@ -208,22 +208,22 @@
                         <div class="auth-trust-strip">
                             <span class="auth-trust-item">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                <span>Bank-grade security</span>
+                                <span>Password-protected sign-in</span>
                             </span>
                             <span class="auth-trust-sep">•</span>
                             <span class="auth-trust-item">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span>256-bit encryption</span>
+                                <span>Transaction PIN authorization</span>
                             </span>
                             <span class="auth-trust-sep">•</span>
                             <span class="auth-trust-item">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span>Secure onboarding</span>
+                                <span>Account-specific access</span>
                             </span>
                             <span class="auth-trust-sep">•</span>
                             <span class="auth-trust-item">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span>Your data stays protected</span>
+                                <span>Session-based authentication</span>
                             </span>
                         </div>
                     </div>
@@ -234,7 +234,7 @@
                             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                         </div>
                         <h2 id="opened-h" tabindex="-1">Account Activated!</h2>
-                        <p>Welcome to VirtualBank. Your digital savings account has been successfully provisioned.</p>
+                        <p>Welcome to VirtualBank. Your VirtualBank account has been successfully created.</p>
 
                         <div class="auth-acc-display">
                             <div class="auth-acc-label">Your New Account Number</div>
@@ -245,11 +245,11 @@
                             </div>
                             <div class="auth-acc-meta-row">
                                 <span>Status</span>
-                                <strong style="color: #059669;">ACTIVE</strong>
+                                <strong class="auth-success-status">ACTIVE</strong>
                             </div>
                         </div>
 
-                        <p style="font-size: 0.84rem; color: #667085; margin-bottom: 1.25rem;">
+                        <p class="auth-success-next-step">
                             Next, configure your personal 4-digit Transaction PIN to protect future money transfers and withdrawals.
                         </p>
 
@@ -303,14 +303,16 @@
                         <!-- 4 Floating Micro UI Notification Chips -->
                         <!-- 1. Identity Verified (Top-Left) -->
                         <div class="auth-float-ui float-top-left">
-                            <span class="auth-chip-icon chip-icon-mint">✓</span>
-                            <span>Identity Verified</span>
+                            <span class="auth-chip-icon chip-icon-mint" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                            <span>Account Setup</span>
                         </div>
 
                         <!-- 2. Secure Session Active (Top-Right) -->
                         <div class="auth-float-ui float-top-right">
                             <span class="auth-pdot pulse-dot"></span>
-                            <span>Secure Session Active</span>
+                            <span>Session Sign-In</span>
                         </div>
 
                         <!-- 3. Money Received (Mid-Right, Over Phone) -->
@@ -322,8 +324,10 @@
 
                         <!-- 4. 256-bit Encryption (Bottom-Left) -->
                         <div class="auth-float-ui float-bot-left">
-                            <span class="auth-chip-icon chip-icon-shield">🔒</span>
-                            <span>256-bit Encryption</span>
+                            <span class="auth-chip-icon chip-icon-shield" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </span>
+                            <span>PIN Authorization</span>
                         </div>
 
                         <!-- Smartphone App Mockup UI (HERO VISUAL) -->
@@ -368,11 +372,15 @@
                                         <span>Deposit</span>
                                     </div>
                                     <div class="auth-paction-btn">
-                                        <span class="auth-paction-icon">💳</span>
+                                        <span class="auth-paction-icon" aria-hidden="true">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                        </span>
                                         <span>Card</span>
                                     </div>
                                     <div class="auth-paction-btn">
-                                        <span class="auth-paction-icon">📊</span>
+                                        <span class="auth-paction-icon" aria-hidden="true">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19V3"/></svg>
+                                        </span>
                                         <span>Insights</span>
                                     </div>
                                 </div>
@@ -418,8 +426,8 @@
 
                                 <!-- Live Protected Status -->
                                 <div class="auth-phone-bottom-status">
-                                    <span>Bank-Grade Encryption</span>
-                                    <span class="auth-phone-prot-chip">Protected ✓</span>
+                                    <span>Transaction PIN</span>
+                                    <span class="auth-phone-prot-chip">PIN required</span>
                                 </div>
                             </div>
                         </div>
@@ -478,7 +486,7 @@
     </main>
 
     <script src="js/env.js"></script>
-    <script src="js/banking-api-client.js?v=vb35"></script>
+    <script src="js/banking-api-client.js?v=vb980"></script>
     <script>
         const isAdminSession = isAuthenticated() && isAdminRole();
         if (isAuthenticated() && !isAdminSession) {
@@ -493,8 +501,24 @@
                 if (container && form) {
                     const banner = document.createElement('div');
                     banner.className = 'auth-admin-mode-banner';
-                    banner.style.cssText = 'background:rgba(37,99,235,0.08); border:1px solid rgba(37,99,235,0.25); border-radius:12px; padding:12px 16px; margin-bottom:20px; font-size:0.85rem; color:var(--primary, #2563EB); display:flex; align-items:center; gap:10px; font-weight:600;';
-                    banner.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Staff Onboarding Mode: Logged in as Administrator. The created customer will be provisioned in PostgreSQL without altering your active administrative session.</span>`;
+
+                    const bannerIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    bannerIcon.setAttribute('width', '18');
+                    bannerIcon.setAttribute('height', '18');
+                    bannerIcon.setAttribute('viewBox', '0 0 24 24');
+                    bannerIcon.setAttribute('fill', 'none');
+                    bannerIcon.setAttribute('stroke', 'currentColor');
+                    bannerIcon.setAttribute('stroke-width', '2.2');
+                    bannerIcon.setAttribute('aria-hidden', 'true');
+
+                    const bannerPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    bannerPath.setAttribute('d', 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z');
+                    bannerIcon.appendChild(bannerPath);
+
+                    const bannerText = document.createElement('span');
+                    bannerText.textContent = 'Staff onboarding mode: the new customer account will be created without replacing your active administrator session.';
+
+                    banner.append(bannerIcon, bannerText);
                     container.insertBefore(banner, form);
                 }
             });
@@ -513,31 +537,47 @@
         }
 
         function updateStrength() {
-            const p = document.getElementById('password').value;
-            const len = p.length >= 8;
-            const mix = /[a-z]/.test(p) && /[A-Z]/.test(p);
-            const num = /\d/.test(p);
-            document.getElementById('rule-len').classList.toggle('ok', len);
-            document.getElementById('rule-case').classList.toggle('ok', mix);
-            document.getElementById('rule-num').classList.toggle('ok', num);
-            
-            const score = (p.length >= 4 ? 1 : 0) + (len ? 1 : 0) + (mix ? 1 : 0) + (num ? 1 : 0);
+            const password = document.getElementById('password').value;
+            const hasLength = password.length >= 8;
+            const hasMixedCase = /[a-z]/.test(password) && /[A-Z]/.test(password);
+            const hasNumber = /\d/.test(password);
+
+            document.getElementById('rule-len').classList.toggle('ok', hasLength);
+            document.getElementById('rule-case').classList.toggle('ok', hasMixedCase);
+            document.getElementById('rule-num').classList.toggle('ok', hasNumber);
+
+            const score = (password.length >= 4 ? 1 : 0)
+                + (hasLength ? 1 : 0)
+                + (hasMixedCase ? 1 : 0)
+                + (hasNumber ? 1 : 0);
+
             const fill = document.getElementById('strength-fill');
-            const lbl = document.getElementById('strength-label');
-            
-            fill.style.width = (score * 25) + '%';
+            const label = document.getElementById('strength-label');
+
+            fill.classList.remove(
+                'auth-strength-score-0',
+                'auth-strength-score-1',
+                'auth-strength-score-2',
+                'auth-strength-score-3',
+                'auth-strength-score-4'
+            );
+            label.classList.remove(
+                'auth-strength-label-weak',
+                'auth-strength-label-moderate',
+                'auth-strength-label-strong'
+            );
+
+            fill.classList.add('auth-strength-score-' + score);
+
             if (score <= 1) {
-                fill.style.backgroundColor = '#EF4444';
-                lbl.textContent = 'Weak';
-                lbl.style.color = '#EF4444';
+                label.textContent = 'Weak';
+                label.classList.add('auth-strength-label-weak');
             } else if (score <= 3) {
-                fill.style.backgroundColor = '#F59E0B';
-                lbl.textContent = 'Moderate';
-                lbl.style.color = '#F59E0B';
+                label.textContent = 'Moderate';
+                label.classList.add('auth-strength-label-moderate');
             } else {
-                fill.style.backgroundColor = '#10B981';
-                lbl.textContent = 'Strong';
-                lbl.style.color = '#10B981';
+                label.textContent = 'Strong';
+                label.classList.add('auth-strength-label-strong');
             }
         }
         document.getElementById('password').addEventListener('input', updateStrength);
@@ -589,7 +629,7 @@
             const gender = document.getElementById('gender').value;
 
             btn.disabled = true;
-            btn.innerHTML = 'Provisioning Account…';
+            btn.innerHTML = '<span>Creating account…</span>';
             let opened = false;
 
             try {
