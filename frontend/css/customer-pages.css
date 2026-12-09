@@ -4228,3 +4228,371 @@ body.theme-dark .profile-theme-icon-system {
   font-size: 12px;
   font-weight: 700;
 }
+
+/* ==========================================================================
+   VirtualBank Deposit & Withdraw Refinement v1
+   ========================================================================== */
+
+.form-field-block {
+  margin-bottom: 20px;
+}
+
+.form-field-block-lg {
+  margin-bottom: 24px;
+}
+
+.form-label-block {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-submit-wide {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  justify-content: center;
+}
+
+.form-security-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 12px 14px;
+  border: 1px solid var(--vb-border-light);
+  border-radius: var(--vb-radius-md);
+  background: var(--vb-surface-secondary);
+  color: var(--vb-text-muted);
+  font-size: 13px;
+}
+
+.form-security-note svg {
+  flex-shrink: 0;
+  color: var(--vb-primary);
+}
+
+.method-icon-primary {
+  color: var(--vb-primary);
+}
+
+.method-icon-success {
+  color: var(--vb-success);
+}
+
+.summary-subhead {
+  margin-bottom: 20px;
+}
+
+.summary-dl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.summary-positive {
+  color: var(--vb-success);
+}
+
+.summary-total {
+  font-size: 1.2rem;
+  color: var(--vb-text-navy);
+}
+
+.summary-total-primary {
+  color: var(--vb-primary);
+}
+
+.summary-total-negative {
+  color: var(--vb-danger) !important;
+}
+
+.summary-note {
+  margin-top: 24px;
+  padding: 14px;
+  border: 1px solid var(--vb-border-light);
+  border-radius: var(--vb-radius-md);
+  background: var(--vb-surface-secondary);
+}
+
+.summary-note-danger {
+  border-color: #FECACA;
+  background: var(--vb-danger-light);
+}
+
+.summary-note-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.summary-note-icon-ok {
+  color: var(--vb-success);
+}
+
+.summary-note-danger .summary-note-head svg {
+  color: var(--vb-danger);
+}
+
+.summary-note-title {
+  color: var(--vb-text-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.summary-note-title-danger {
+  color: #991B1B;
+}
+
+.summary-note-text {
+  margin: 0;
+  color: var(--vb-text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.summary-note-text-danger {
+  color: #7F1D1D;
+}
+
+.wd-destination-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--vb-border);
+  border-radius: var(--vb-radius-md);
+  background: var(--vb-surface-secondary);
+}
+
+.wd-destination-title {
+  display: block;
+  color: var(--vb-text-navy);
+  font-size: 14px;
+}
+
+.wd-destination-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--vb-text-muted);
+  font-size: 12px;
+}
+
+.wd-limit-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  border: 1px solid #BFDBFE;
+  border-radius: var(--vb-radius-md);
+  background: var(--vb-primary-light);
+}
+
+.wd-limit-label {
+  color: #1E40AF;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.wd-limit-value {
+  display: block;
+  margin-top: 2px;
+  color: #1E3A8A;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-screen {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.confirm-card {
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.confirm-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  color: var(--vb-success);
+  background: var(--vb-success-light);
+}
+
+.confirm-title {
+  margin: 0 0 6px;
+  color: var(--vb-text-navy);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.confirm-sub {
+  margin: 0 0 24px;
+  color: var(--vb-text-muted);
+  font-size: 14px;
+}
+
+.confirm-balance-box {
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid var(--vb-border);
+  border-radius: var(--vb-radius-md);
+  background: var(--vb-surface-secondary);
+}
+
+.confirm-balance-value {
+  margin-top: 4px;
+  color: var(--vb-primary);
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pin-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pin-modal-kicker {
+  color: var(--vb-primary);
+}
+
+.pin-modal-title {
+  margin: 4px 0 0;
+  color: var(--vb-text-navy);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.pin-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: none;
+  border-radius: 8px;
+  color: var(--vb-text-muted);
+  background: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pin-modal-close:hover {
+  background: var(--vb-surface-tertiary);
+}
+
+.pin-modal-amount {
+  margin: 0 0 20px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--vb-surface-tertiary);
+  color: var(--vb-text-navy);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pin-modal-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.pin-modal-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #CBD5E1;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.pin-modal-dot.is-on {
+  border-color: var(--vb-primary);
+  background: var(--vb-primary);
+}
+
+.pin-modal-err {
+  min-height: 18px;
+  margin: 0 0 16px;
+  color: var(--vb-danger);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pin-modal-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.pin-modal-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pin-modal-key-clear {
+  color: var(--vb-danger);
+  font-size: 14px;
+}
+
+.pin-modal-submit {
+  width: 100%;
+  padding: 12px;
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  .confirm-card {
+    padding: 32px 20px;
+  }
+
+  .confirm-actions {
+    flex-direction: column;
+  }
+
+  .confirm-actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .wd-destination-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
