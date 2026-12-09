@@ -478,9 +478,13 @@ async function apiFetch(endpoint, options = {}) {
 
 function injectAppShell(activePage) {
     const user = getAuthUser() || {};
-    const username = (user.username || getUsername() || 'Aniketh').replace(/&/g,'&amp;').replace(/</g,'&lt;');
-    const fullName = (user.fullName || getFullName() || username).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-    const avatarInitials = (fullName.split(' ').map(n => n[0]).join('').substring(0, 2) || 'VB').toUpperCase();
+    const rawUsername = user.username || getUsername() || 'Customer';
+    const rawFullName = user.fullName || getFullName() || rawUsername;
+    const username = escapeUiText(rawUsername);
+    const fullName = escapeUiText(rawFullName);
+    const avatarInitials = escapeUiText(
+        (String(rawFullName).split(' ').map(n => n[0]).join('').substring(0, 2) || 'VB').toUpperCase()
+    );
 
     const PAGE_TITLES = {
         'dashboard': 'Dashboard',
@@ -512,13 +516,13 @@ function injectAppShell(activePage) {
             </div>
 
             <div class="topbar-center bk-topbar-center">
-                <div class="search-wrap bk-search-wrap" style="position:relative;">
+                <div class="search-wrap bk-search-wrap customer-search-wrap">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                     <input type="text" id="topbar-search-input" class="search-input bk-search-input" placeholder="Search transactions, accounts, cards…" aria-label="Search" autocomplete="off" oninput="handleGlobalSearchInput(this.value)">
-                    <div id="topbar-search-dropdown" class="user-dropdown-card hidden" style="position:absolute; top:calc(100% + 8px); left:0; width:100%; min-width:340px; max-height:360px; overflow-y:auto; z-index:1100; box-shadow:0 12px 32px rgba(0,0,0,0.18);">
+                    <div id="topbar-search-dropdown" class="user-dropdown-card customer-search-dropdown hidden">
                         <div id="topbar-search-results"></div>
                     </div>
                 </div>
@@ -526,30 +530,30 @@ function injectAppShell(activePage) {
 
             <div class="topbar-right bk-topbar-right">
                 <!-- Notifications Button with Dropdown -->
-                <div class="user-menu-wrapper" style="position:relative;" id="topbar-notif-menu">
-                    <button type="button" id="notif-bell-btn" class="icon-btn bk-icon-btn" aria-label="Notifications" onclick="toggleNotificationsMenu(event)" style="position:relative;">
+                <div class="user-menu-wrapper customer-menu-wrapper" id="topbar-notif-menu">
+                    <button type="button" id="notif-bell-btn" class="icon-btn bk-icon-btn customer-notification-trigger" aria-label="Notifications" onclick="toggleNotificationsMenu(event)">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                         </svg>
-                        <span id="notif-count-badge" class="notif-dot bk-notif-dot hidden" style="font-size:10px; font-weight:800; display:none; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:#EF4444; color:#fff; position:absolute; top:-4px; right:-4px;">0</span>
+                        <span id="notif-count-badge" class="notif-dot bk-notif-dot customer-notification-count hidden">0</span>
                     </button>
-                    <div id="notifications-popover" class="user-dropdown-card hidden" style="position:absolute; right:0; top:calc(100% + 10px); width:350px; max-height:420px; display:flex; flex-direction:column; z-index:1100; box-shadow:0 12px 32px rgba(0,0,0,0.2);">
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--vb-border-light);">
-                            <strong style="font-size:14px; color:var(--vb-text-navy);">Notifications</strong>
-                            <button type="button" onclick="markAllNotificationsRead()" style="background:none; border:none; color:var(--vb-primary); font-size:12px; font-weight:600; cursor:pointer;">Mark all read</button>
+                    <div id="notifications-popover" class="user-dropdown-card customer-notifications-popover hidden">
+                        <div class="customer-notifications-head">
+                            <strong class="customer-notifications-title">Notifications</strong>
+                            <button type="button" class="customer-mark-read-btn" onclick="markAllNotificationsRead()">Mark all read</button>
                         </div>
-                        <div id="notifications-list-container" style="overflow-y:auto; max-height:340px;">
-                            <div style="padding:20px; text-align:center; color:var(--vb-text-muted); font-size:13px;">No notifications yet.</div>
+                        <div id="notifications-list-container" class="customer-notifications-list">
+                            <div class="shell-dropdown-state">No notifications yet.</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Profile Menu with Dropdown -->
                 <div class="profile-menu bk-profile-menu user-menu-wrapper" id="topbar-user-menu">
-                    <button type="button" class="profile-avatar-wrap bk-avatar-wrap" onclick="toggleUserDropdown(event)" aria-expanded="false" aria-haspopup="true" aria-label="User account menu" style="border:none; background:transparent; cursor:pointer;">
+                    <button type="button" class="profile-avatar-wrap bk-avatar-wrap customer-profile-trigger" onclick="toggleUserDropdown(event)" aria-expanded="false" aria-haspopup="true" aria-label="User account menu">
                         <div class="profile-avatar bk-avatar">${avatarInitials}</div>
-                        <div class="profile-info bk-profile-details" style="text-align:left;">
+                        <div class="profile-info bk-profile-details customer-profile-details">
                             <span class="profile-name bk-profile-name">${username}</span>
                             <span class="profile-role bk-profile-role">Savings Account</span>
                         </div>
@@ -560,8 +564,8 @@ function injectAppShell(activePage) {
 
                     <div id="user-dropdown-card" class="user-dropdown-card hidden">
                         <div class="user-dropdown-header">
-                            <div style="font-weight:700; color:var(--vb-text-navy); font-size:14px;">${fullName}</div>
-                            <div style="font-size:12px; color:var(--vb-text-muted);">@${username} · Digital Savings</div>
+                            <div class="customer-dropdown-name">${fullName}</div>
+                            <div class="customer-dropdown-meta">@${username} · Digital Savings</div>
                         </div>
                         <a href="profile.html" target="_self" class="user-dropdown-item">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -579,8 +583,8 @@ function injectAppShell(activePage) {
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="theme-toggle-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                             <span id="theme-toggle-text">Dark Mode</span>
                         </button>
-                        <div style="height:1px; background:var(--vb-border-light); margin:4px 0;"></div>
-                        <button type="button" class="user-dropdown-item" style="color:#DC2626;" onclick="handleLogout()">
+                        <div class="customer-dropdown-divider"></div>
+                        <button type="button" class="user-dropdown-item customer-dropdown-danger" onclick="handleLogout()">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                             <span>Sign Out</span>
                         </button>
@@ -865,13 +869,13 @@ function handleGlobalSearchInput(query) {
     searchDebounceTimer = setTimeout(async () => {
         try {
             if (resultsContainer) {
-                resultsContainer.innerHTML = '<div style="padding:16px; text-align:center; font-size:13px; color:var(--vb-text-muted);">Searching banking records…</div>';
+                resultsContainer.innerHTML = '<div class="shell-dropdown-state">Searching banking records…</div>';
             }
             if (dropdown) dropdown.classList.remove('hidden');
 
             const res = await apiFetch('/search?q=' + encodeURIComponent(query.trim()));
             if (!res.success || !res.data) {
-                if (resultsContainer) resultsContainer.innerHTML = '<div style="padding:16px; text-align:center; font-size:13px; color:var(--vb-text-muted);">No records found.</div>';
+                if (resultsContainer) resultsContainer.innerHTML = '<div class="shell-dropdown-state shell-dropdown-state-empty">No records found.</div>';
                 return;
             }
 
@@ -881,7 +885,7 @@ function handleGlobalSearchInput(query) {
             const hasCards = data.cards && data.cards.length > 0;
 
             if (!hasTx && !hasAcc && !hasCards) {
-                if (resultsContainer) resultsContainer.innerHTML = '<div style="padding:16px; text-align:center; font-size:13px; color:var(--vb-text-muted);">No matching transactions, accounts or cards found.</div>';
+                if (resultsContainer) resultsContainer.innerHTML = '<div class="shell-dropdown-state shell-dropdown-state-empty">No matching transactions, accounts or cards found.</div>';
                 return;
             }
 
