@@ -3692,3 +3692,329 @@ body.theme-dark .account-note-warning .account-note-body {
     text-align: left;
   }
 }
+
+/* ==========================================================================
+   VirtualBank Profile & Settings Refinement v1
+   ========================================================================== */
+
+.profile-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.profile-section-card {
+  margin-bottom: 24px;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.profile-hero-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-name {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+  color: var(--vb-text-navy);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.profile-account-meta {
+  color: var(--vb-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.profile-account-number {
+  color: var(--vb-primary);
+  overflow-wrap: anywhere;
+}
+
+.profile-active-status {
+  font-weight: 700;
+}
+
+.profile-status-active {
+  color: var(--vb-success);
+}
+
+.profile-status-active::before,
+.profile-status-frozen::before,
+.profile-status-closed::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.profile-status-active::before {
+  background: var(--vb-success);
+}
+
+.profile-status-frozen {
+  color: var(--vb-warning);
+}
+
+.profile-status-frozen::before {
+  background: var(--vb-warning);
+}
+
+.profile-status-closed {
+  color: var(--vb-danger);
+}
+
+.profile-status-closed::before {
+  background: var(--vb-danger);
+}
+
+.profile-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-action-btn {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.profile-detail-list,
+.profile-edit-form,
+.profile-preference-list,
+.profile-localization-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-detail-list {
+  gap: 12px;
+}
+
+.profile-edit-form {
+  gap: 16px;
+}
+
+.profile-form-group {
+  min-width: 0;
+}
+
+.profile-label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.profile-input {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-field-help {
+  display: block;
+  margin-top: 4px;
+  color: var(--vb-text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.profile-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-theme-card {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  font: inherit;
+  text-align: left;
+}
+
+.profile-theme-card:focus-visible {
+  outline: none;
+  border-color: var(--vb-primary);
+  box-shadow: 0 0 0 4px var(--vb-primary-glow);
+}
+
+.profile-theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+
+.profile-theme-icon-light {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.profile-theme-icon-dark {
+  color: #60a5fa;
+  background: #111f33;
+}
+
+.profile-theme-icon-system {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.profile-theme-title {
+  color: var(--vb-text-navy);
+  font-size: 15px;
+}
+
+.profile-theme-desc {
+  margin-top: 2px;
+  color: var(--vb-text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.profile-password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 480px;
+}
+
+.profile-password-submit {
+  align-self: flex-start;
+  width: fit-content;
+  padding: 10px 24px;
+}
+
+.profile-preference-list {
+  gap: 18px;
+}
+
+.profile-preference-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.profile-preference-row:not(:last-child) {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--vb-border-light);
+}
+
+.profile-preference-copy {
+  min-width: 0;
+}
+
+.profile-preference-title {
+  display: block;
+  color: var(--vb-text-navy);
+  font-size: 15px;
+}
+
+.profile-preference-desc {
+  display: block;
+  margin-top: 2px;
+  color: var(--vb-text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.profile-localization-form {
+  gap: 20px;
+  max-width: 480px;
+}
+
+html.theme-dark .profile-theme-icon-light,
+body.theme-dark .profile-theme-icon-light {
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.18);
+}
+
+html.theme-dark .profile-theme-icon-system,
+body.theme-dark .profile-theme-icon-system {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+@media (max-width: 760px) {
+  .profile-theme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-theme-card {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 12px;
+  }
+
+  .profile-theme-icon {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
+
+  .profile-theme-desc {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .profile-hero {
+    align-items: flex-start;
+  }
+
+  .profile-avatar-large {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+    border-radius: 17px;
+    font-size: 21px;
+  }
+
+  .profile-card-actions {
+    width: 100%;
+  }
+
+  .profile-action-btn {
+    flex: 1;
+  }
+
+  .profile-preference-row {
+    align-items: flex-start;
+  }
+
+  .profile-password-submit {
+    width: 100%;
+    align-self: stretch;
+  }
+}
