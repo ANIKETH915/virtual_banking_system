@@ -1691,3 +1691,21 @@
   display: block;
   margin: auto;
 }
+
+/* ==========================================================================
+   VirtualBank Login Honest-Copy & Presentation Refinement v1
+   ========================================================================== */
+
+.auth-card-meta-lbl {
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.page-login .auth-phone-prot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
