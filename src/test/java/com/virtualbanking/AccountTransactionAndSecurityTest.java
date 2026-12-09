@@ -835,4 +835,76 @@ public class AccountTransactionAndSecurityTest {
         assertEquals("Recipient account is frozen. Transactions are not permitted.", ex.getMessage());
         verify(accountRepository, never()).save(any());
     }
+
+    @Test
+    @DisplayName("TEST 38: Deposit retry after failed PIN attempt is not rejected as duplicate")
+    void testDepositRetryAfterInvalidPin_Succeeds() {
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(cardRepository.findByAccount(activeAccount)).thenReturn(Optional.of(activeCard));
+        when(cardRepository.readIsFrozenById(100L)).thenReturn(false);
+        when(accountRepository.save(any(Account.class))).thenReturn(activeAccount);
+        when(transactionRepository.save(any(Transaction.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        DepositRequest badPinReq = new DepositRequest(new BigDecimal("500.00"));
+        badPinReq.setPin("0000");
+
+        assertThrows(InvalidTransactionException.class, () -> accountService.deposit("karan", badPinReq));
+        assertEquals(new BigDecimal("5000.00"), activeAccount.getBalance());
+
+        DepositRequest validPinReq = new DepositRequest(new BigDecimal("500.00"));
+        validPinReq.setPin("1234");
+
+        TransactionResponse retryRes = accountService.deposit("karan", validPinReq);
+        assertNotNull(retryRes);
+        assertEquals(new BigDecimal("5500.00"), activeAccount.getBalance());
+    }
+
+    @Test
+    @DisplayName("TEST 39: Withdraw retry after failed PIN attempt is not rejected as duplicate")
+    void testWithdrawRetryAfterInvalidPin_Succeeds() {
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(cardRepository.findByAccount(activeAccount)).thenReturn(Optional.of(activeCard));
+        when(cardRepository.readIsFrozenById(100L)).thenReturn(false);
+        when(accountRepository.save(any(Account.class))).thenReturn(activeAccount);
+        when(transactionRepository.save(any(Transaction.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        WithdrawRequest badPinReq = new WithdrawRequest(new BigDecimal("200.00"));
+        badPinReq.setPin("0000");
+
+        assertThrows(InvalidTransactionException.class, () -> accountService.withdraw("karan", badPinReq));
+        assertEquals(new BigDecimal("5000.00"), activeAccount.getBalance());
+
+        WithdrawRequest validPinReq = new WithdrawRequest(new BigDecimal("200.00"));
+        validPinReq.setPin("1234");
+
+        TransactionResponse retryRes = accountService.withdraw("karan", validPinReq);
+        assertNotNull(retryRes);
+        assertEquals(new BigDecimal("4800.00"), activeAccount.getBalance());
+    }
+
+    @Test
+    @DisplayName("TEST 40: Immediate duplicate deposit with logically equal amount is rejected")
+    void testSuccessfulDeposit_ImmediateLogicallyEqualRepeat_Rejected() {
+        when(userRepository.findByUsername("karan")).thenReturn(Optional.of(activeUser));
+        when(accountRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(activeAccount));
+        when(cardRepository.findByAccount(activeAccount)).thenReturn(Optional.of(activeCard));
+        when(cardRepository.readIsFrozenById(100L)).thenReturn(false);
+        when(accountRepository.save(any(Account.class))).thenReturn(activeAccount);
+        when(transactionRepository.save(any(Transaction.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        DepositRequest firstReq = new DepositRequest(new BigDecimal("500.00"));
+        firstReq.setPin("1234");
+
+        TransactionResponse firstRes = accountService.deposit("karan", firstReq);
+        assertNotNull(firstRes);
+
+        DepositRequest repeatReq = new DepositRequest(new BigDecimal("500.0"));
+        repeatReq.setPin("1234");
+
+        InvalidTransactionException ex = assertThrows(InvalidTransactionException.class,
+                () -> accountService.deposit("karan", repeatReq));
+        assertTrue(ex.getMessage().contains("Duplicate transaction request detected"));
+    }
 }

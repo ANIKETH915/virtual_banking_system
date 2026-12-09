@@ -2607,3 +2607,411 @@ html.theme-dark svg line[stroke*="#F1F5F9"], body.theme-dark svg line[stroke*="#
 }
 
 
+/* ==========================================================================
+   VirtualBank Customer Experience Enhancement Layer v1
+   Responsive corrections, accessible interaction states and visual refinement.
+   ========================================================================== */
+
+/* Multiline controls must not inherit the fixed 50px input height. */
+textarea {
+  height: auto;
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Consistent keyboard navigation across customer controls. */
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.action-submit-btn:focus-visible,
+.quick-action-card:focus-visible,
+.account-copy-btn:focus-visible,
+.op-tab-btn:focus-visible,
+.chip-btn:focus-visible,
+.payment-method-card:focus-visible,
+.filter-pill-btn:focus-visible,
+.settings-nav-btn:focus-visible,
+.user-dropdown-item:focus-visible,
+.vb-switch input:focus-visible + .vb-switch-slider {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--vb-primary-glow);
+}
+
+.quick-action-card:focus-visible,
+.payment-method-card:focus-visible {
+  border-color: var(--vb-primary);
+}
+
+/* Keep disabled controls readable without allowing interaction. */
+.op-tab-btn:disabled,
+.chip-btn:disabled,
+.filter-pill-btn:disabled,
+.settings-nav-btn:disabled,
+.payment-method-card[aria-disabled="true"] {
+  opacity: 0.52;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+/* Refined page hierarchy and card surfaces. */
+.page-header-row {
+  padding-top: 2px;
+}
+
+.page-header-text .page-title,
+.content-card-title,
+.form-heading,
+.summary-card-title {
+  text-wrap: balance;
+}
+
+.content-card,
+.security-status-card,
+.form-input-card,
+.form-summary-card,
+.tx-table-container,
+.tx-stat-card,
+.balance-metric-card,
+.settings-nav,
+.tf-review-card,
+.tf-receipt-card {
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 12px 32px rgba(15, 23, 42, 0.045);
+}
+
+.content-card:hover,
+.security-status-card:hover,
+.form-input-card:hover,
+.form-summary-card:hover {
+  border-color: var(--vb-border-strong, #CBD5E1);
+}
+
+/* Make action cards feel interactive without moving surrounding layout. */
+.quick-action-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.045),
+    transparent 52%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.quick-action-card:hover::after,
+.quick-action-card:focus-visible::after {
+  opacity: 1;
+}
+
+/* Improve large currency and identifier rendering. */
+.account-balance-val,
+.balance-metric-value,
+.tx-stat-value,
+.currency-text-input,
+.card-pan-row,
+.account-info-val,
+.amt-received,
+.amt-spent {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.account-balance-val,
+.balance-metric-value,
+.tx-stat-value {
+  overflow-wrap: anywhere;
+}
+
+/* Prevent long account and card identifiers from breaking layouts. */
+.account-info-val,
+.card-pan-row,
+.summary-value,
+.spec-value {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* Better form grouping and validation feedback. */
+.tf-field-group label,
+.form-input-card label {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--vb-text-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"],
+.currency-text-input[aria-invalid="true"],
+.tf-recipient-input[aria-invalid="true"] {
+  border-color: var(--vb-danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+}
+
+.field-error-message {
+  line-height: 1.45;
+}
+
+/* Improve selected states for keyboard and touch users. */
+.op-tab-btn,
+.chip-btn,
+.filter-pill-btn,
+.settings-nav-btn,
+.payment-method-card {
+  min-height: 44px;
+}
+
+.payment-method-card.is-active {
+  position: relative;
+}
+
+.payment-method-card.is-active::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--vb-primary);
+  box-shadow: 0 0 0 4px var(--vb-primary-glow);
+}
+
+/* Transaction table readability and overflow protection. */
+.tx-table-container {
+  max-width: 100%;
+}
+
+.tx-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.tx-table th {
+  white-space: nowrap;
+}
+
+.tx-table td {
+  line-height: 1.45;
+}
+
+.tx-table td,
+.tx-table th {
+  min-width: 0;
+}
+
+.tx-row:focus-within {
+  background: var(--vb-primary-light);
+}
+
+/* Switch keyboard and disabled states. */
+.vb-switch input:focus-visible + .vb-switch-slider {
+  outline: 2px solid var(--vb-primary);
+  outline-offset: 3px;
+}
+
+.vb-switch input:disabled + .vb-switch-slider {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Correct the 641px–768px account-card grid bug.
+   The existing mobile rule uses flex properties on a grid container. */
+@media (max-width: 768px) {
+  .account-card-bottom {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 16px;
+  }
+
+  .account-card-top {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .account-status-pill {
+    flex-shrink: 0;
+  }
+
+  .page-header-actions {
+    width: 100%;
+  }
+
+  .page-header-actions > * {
+    flex: 1 1 auto;
+  }
+
+  .tx-toolbar-container {
+    align-items: stretch;
+  }
+
+  .tx-search-wrapper {
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tx-filter-pills {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .filter-pill-btn {
+    flex: 0 0 auto;
+  }
+
+  .settings-nav {
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-header-text {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .page-header-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .account-card-top {
+    flex-direction: column;
+  }
+
+  .account-card-hero {
+    border-radius: 20px;
+  }
+
+  .account-balance-val {
+    font-size: clamp(1.75rem, 9vw, 2.25rem);
+  }
+
+  .content-card,
+  .security-status-card,
+  .form-input-card,
+  .form-summary-card,
+  .tf-review-card,
+  .tf-receipt-card {
+    padding: 20px 16px;
+  }
+
+  .content-card-header {
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .operation-tabs-container {
+    justify-content: stretch;
+  }
+
+  .operation-tab-switcher {
+    width: 100%;
+  }
+
+  .op-tab-btn {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  .tf-source-card {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .tf-review-row,
+  .tf-rcpt-row,
+  .summary-row {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .summary-value,
+  .tf-review-row > :last-child,
+  .tf-rcpt-row > :last-child {
+    max-width: 58%;
+  }
+
+  .tf-actions-row {
+    flex-direction: column-reverse;
+  }
+
+  .tf-actions-row > * {
+    width: 100%;
+  }
+
+  .debit-card-3d {
+    padding: 20px;
+  }
+
+  .card-pan-row {
+    font-size: clamp(0.9rem, 4.4vw, 1.15rem);
+    letter-spacing: 0.08em;
+  }
+
+  .user-dropdown-card {
+    position: fixed;
+    top: 72px;
+    left: 14px;
+    right: 14px;
+    width: auto;
+  }
+}
+
+/* Preserve dark-mode contrast for the newly refined states. */
+html.theme-dark .quick-action-card::after,
+body.theme-dark .quick-action-card::after {
+  background: linear-gradient(
+    135deg,
+    rgba(96, 165, 250, 0.08),
+    transparent 52%
+  );
+}
+
+html.theme-dark .tx-row:focus-within,
+body.theme-dark .tx-row:focus-within {
+  background: rgba(37, 99, 235, 0.14);
+}
+
+html.theme-dark input[aria-invalid="true"],
+body.theme-dark input[aria-invalid="true"],
+html.theme-dark select[aria-invalid="true"],
+body.theme-dark select[aria-invalid="true"],
+html.theme-dark textarea[aria-invalid="true"],
+body.theme-dark textarea[aria-invalid="true"] {
+  border-color: #F87171 !important;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18) !important;
+}
+
+/* Respect operating-system motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot-green {
+    animation: none;
+  }
+
+  .account-card-hero,
+  .quick-action-card,
+  .quick-action-icon-box,
+  .quick-action-arrow,
+  .balance-metric-card,
+  .tx-stat-card,
+  .debit-card-3d,
+  .user-dropdown-card {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
+    transform: none !important;
+  }
+}

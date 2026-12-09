@@ -32,6 +32,8 @@ public class AccountService {
     private final NotificationService notificationService;
     private final CardService cardService;
     private final java.util.Map<String, Long> recentOperations = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final long DUPLICATE_WINDOW_MS = 2500L;
+    private static final int RECENT_OPERATION_CLEANUP_THRESHOLD = 500;
 
     @Transactional(readOnly = true)
     public AccountResponse getAccountDetails(String username) {
@@ -127,13 +129,8 @@ public class AccountService {
             throw new InvalidTransactionException("Deposit amount must be greater than zero");
         }
 
-        String dupKey = username + ":DEPOSIT:" + request.getAmount();
-        Long lastTime = recentOperations.get(dupKey);
-        long now = System.currentTimeMillis();
-        if (lastTime != null && (now - lastTime) < 2500) {
-            throw new InvalidTransactionException("Duplicate transaction request detected. Please wait a few seconds before retrying.");
-        }
-        recentOperations.put(dupKey, now);
+        String dupKey = buildOperationKey(username, "DEPOSIT", request.getAmount());
+        rejectRecentDuplicate(dupKey);
 
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
@@ -159,6 +156,7 @@ public class AccountService {
 
         Transaction savedTx = transactionRepository.save(transaction);
         notificationService.createNotification(username, "Deposit Successful", "Credited ₹" + request.getAmount() + " into your account", "TRANSACTION");
+        recordSuccessfulOperation(dupKey);
 
         return TransactionResponse.builder()
                 .id(savedTx.getId())
@@ -178,13 +176,8 @@ public class AccountService {
             throw new InvalidTransactionException("Withdrawal amount must be greater than zero");
         }
 
-        String dupKey = username + ":WITHDRAWAL:" + request.getAmount();
-        Long lastTime = recentOperations.get(dupKey);
-        long now = System.currentTimeMillis();
-        if (lastTime != null && (now - lastTime) < 2500) {
-            throw new InvalidTransactionException("Duplicate transaction request detected. Please wait a few seconds before retrying.");
-        }
-        recentOperations.put(dupKey, now);
+        String dupKey = buildOperationKey(username, "WITHDRAWAL", request.getAmount());
+        rejectRecentDuplicate(dupKey);
 
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
@@ -218,6 +211,7 @@ public class AccountService {
 
         Transaction savedTx = transactionRepository.save(transaction);
         notificationService.createNotification(username, "Withdrawal Successful", "Debited ₹" + request.getAmount() + " from your account", "TRANSACTION");
+        recordSuccessfulOperation(dupKey);
 
         return TransactionResponse.builder()
                 .id(savedTx.getId())
@@ -252,6 +246,42 @@ public class AccountService {
         if (!"ACTIVE".equalsIgnoreCase(status)) {
             throw new InvalidTransactionException(rolePrefix + " is not active (Status: " + status + "). Transactions are not permitted.");
         }
+    }
+
+    private String buildOperationKey(String username, String operation, BigDecimal amount) {
+        return username.trim().toLowerCase()
+                + ":"
+                + operation
+                + ":"
+                + amount.stripTrailingZeros().toPlainString();
+    }
+
+    private void rejectRecentDuplicate(String operationKey) {
+        long now = System.currentTimeMillis();
+        Long lastSuccessfulTime = recentOperations.get(operationKey);
+
+        if (lastSuccessfulTime != null
+                && now - lastSuccessfulTime < DUPLICATE_WINDOW_MS) {
+            throw new InvalidTransactionException(
+                    "Duplicate transaction request detected. Please wait a few seconds before retrying."
+            );
+        }
+
+        cleanupExpiredOperations(now);
+    }
+
+    private void recordSuccessfulOperation(String operationKey) {
+        recentOperations.put(operationKey, System.currentTimeMillis());
+    }
+
+    private void cleanupExpiredOperations(long now) {
+        if (recentOperations.size() < RECENT_OPERATION_CLEANUP_THRESHOLD) {
+            return;
+        }
+
+        recentOperations.entrySet().removeIf(
+                entry -> now - entry.getValue() >= DUPLICATE_WINDOW_MS
+        );
     }
 
     private Account lockAccount(User user, String username) {

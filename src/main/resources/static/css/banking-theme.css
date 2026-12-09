@@ -410,3 +410,178 @@ textarea.vb-input {
   background: var(--slate-400);
 }
 
+
+/* ==========================================================================
+   VirtualBank UI Enhancement Layer v1
+   Purpose: Safer design-system polish, accessibility, mobile comfort.
+   Appended intentionally to preserve existing page-specific classes.
+   ========================================================================== */
+
+:root {
+  --vb-bg-app: #f6f8fc;
+  --vb-bg-soft: #f8fafc;
+  --vb-surface: #ffffff;
+  --vb-surface-raised: rgba(255, 255, 255, 0.92);
+  --vb-border: #e2e8f0;
+  --vb-border-strong: #cbd5e1;
+  --vb-text: #0f172a;
+  --vb-muted: #64748b;
+  --vb-primary: #2563eb;
+  --vb-primary-dark: #1d4ed8;
+  --vb-primary-soft: #eff6ff;
+  --vb-success: #10b981;
+  --vb-success-soft: #ecfdf5;
+  --vb-danger: #ef4444;
+  --vb-danger-soft: #fef2f2;
+  --vb-warning: #f59e0b;
+  --vb-warning-soft: #fffbeb;
+
+  --vb-ring: 0 0 0 4px rgba(37, 99, 235, 0.16);
+  --vb-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --vb-shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --vb-shadow-md: 0 18px 45px rgba(15, 23, 42, 0.09);
+  --vb-shadow-lg: 0 28px 80px rgba(15, 23, 42, 0.14);
+
+  --vb-radius-sm: 10px;
+  --vb-radius-md: 14px;
+  --vb-radius-lg: 20px;
+  --vb-radius-xl: 26px;
+}
+
+html {
+  text-rendering: geometricPrecision;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 32rem),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.07), transparent 28rem),
+    var(--vb-bg-app);
+  color: var(--vb-text);
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+  color: var(--vb-text);
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"],
+a {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.vb-btn:focus-visible,
+.bk-btn:focus-visible,
+.bk-btn-ghost:focus-visible,
+.icon-btn:focus-visible,
+.bk-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--vb-ring);
+}
+
+.vb-btn,
+.bk-btn,
+.bk-btn-ghost {
+  min-height: 44px;
+}
+
+.vb-btn,
+.bk-btn {
+  letter-spacing: -0.01em;
+}
+
+.vb-btn-primary,
+.bk-btn-white,
+.bk-btn-translucent,
+.vb-btn-green,
+.vb-btn-red,
+.vb-btn-ink {
+  will-change: transform, box-shadow;
+}
+
+.vb-input,
+.bk-in,
+.search-input,
+.bk-search-input {
+  caret-color: var(--vb-primary);
+}
+
+.vb-input::placeholder,
+.bk-in::placeholder,
+.search-input::placeholder,
+.bk-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.font-amount,
+.font-id,
+.card-pan {
+  font-variant-numeric: tabular-nums;
+}
+
+.amt-credit {
+  color: var(--vb-success) !important;
+}
+
+.amt-debit {
+  color: var(--vb-danger) !important;
+}
+
+.amt-transfer {
+  color: var(--vb-primary) !important;
+}
+
+.vb-toast {
+  border-radius: 16px;
+  box-shadow: var(--vb-shadow-md);
+}
+
+#toast-container {
+  bottom: 1rem;
+  right: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(circle at top, rgba(37, 99, 235, 0.08), transparent 22rem),
+      var(--vb-bg-app);
+  }
+
+  #toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: none;
+    width: auto;
+  }
+
+  .vb-toast {
+    width: 100%;
+  }
+}

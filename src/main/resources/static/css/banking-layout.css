@@ -1704,3 +1704,300 @@ input:checked + .toggle-slider:before {
     color: var(--muted);
   }
 }
+
+
+/* ==========================================================================
+   VirtualBank App Shell Enhancement Layer v1
+   Purpose: Premium banking UI polish without touching HTML/JS.
+   ========================================================================== */
+
+body.page-bank,
+.dashboard-shell,
+.dashboard-body,
+.bk-app-layout {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(248, 250, 252, 0.88)),
+    radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.08), transparent 32rem),
+    radial-gradient(circle at 92% 8%, rgba(16, 185, 129, 0.07), transparent 28rem),
+    var(--background);
+}
+
+.topbar,
+.bk-topbar {
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+
+.hamburger-btn,
+.bk-hamburger-btn,
+.icon-btn,
+.bk-icon-btn {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.hamburger-btn:hover,
+.bk-hamburger-btn:hover,
+.icon-btn:hover,
+.bk-icon-btn:hover {
+  transform: translateY(-1px);
+}
+
+.search-wrap,
+.bk-search-wrap {
+  background: rgba(248, 250, 252, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.search-wrap:focus-within,
+.bk-search-wrap:focus-within {
+  background: #ffffff;
+  border-color: #bfdbfe;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.sidebar,
+.bk-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border-right: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.nav-item,
+.bk-nav-item,
+.logout-btn {
+  min-height: 44px;
+}
+
+.nav-item.is-active,
+.bk-nav-item.is-active {
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.08);
+}
+
+.dashboard-page,
+.main-content,
+.bk-main,
+.bk-main-viewport {
+  animation: vbPageIn 0.28s ease both;
+}
+
+@keyframes vbPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card,
+.bk-panel,
+.bk-chart-card,
+.bk-recent-card,
+.summary-card,
+.bk-metric-card,
+.action-card,
+.bk-qact-card,
+.bk-form-stack,
+.bk-block,
+.bk-id-hero,
+.bk-stmt {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(226, 232, 240, 0.92);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 12px 32px rgba(15, 23, 42, 0.045);
+}
+
+.card:hover,
+.bk-panel:hover,
+.bk-chart-card:hover,
+.bk-recent-card:hover,
+.summary-card:hover,
+.bk-metric-card:hover,
+.action-card:hover,
+.bk-qact-card:hover {
+  border-color: rgba(147, 197, 253, 0.9);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+}
+
+.page-title,
+.topbar-page-title,
+.bk-page-title,
+.card-title,
+.bk-chart-title,
+.bk-recent-title,
+.summary-value,
+.bk-metric-value {
+  letter-spacing: -0.035em;
+}
+
+.page-desc,
+.card-subtitle,
+.bk-chart-sub,
+.bk-recent-sub,
+.summary-sub,
+.bk-metric-sub,
+.action-desc,
+.bk-qact-desc {
+  line-height: 1.55;
+}
+
+.bk-hero-amount,
+.font-amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-btn,
+.vb-btn,
+.bk-btn-ghost,
+.filter-chip,
+.bk-chart-tab {
+  user-select: none;
+}
+
+.bk-btn:hover,
+.vb-btn:hover,
+.bk-btn-ghost:hover,
+.filter-chip:hover,
+.bk-chart-tab:hover {
+  transform: translateY(-1px);
+}
+
+.bk-in,
+.vb-input {
+  min-height: 44px;
+  background: #ffffff;
+}
+
+.bk-in:hover,
+.vb-input:hover {
+  border-color: #cbd5e1;
+}
+
+.tx-table,
+.bk-stmt,
+.data-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.tx-table th,
+.bk-stmt th {
+  white-space: nowrap;
+}
+
+.tx-table td,
+.bk-stmt td {
+  line-height: 1.45;
+}
+
+.modal-backdrop {
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.modal-card,
+.bk-side {
+  box-shadow: 0 28px 90px rgba(15, 23, 42, 0.22);
+}
+
+.bk-side {
+  border-left: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+@media (max-width: 1024px) {
+  .secure-badge,
+  .bk-secure-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .bk-topbar {
+    gap: 0.75rem;
+  }
+
+  .profile-info,
+  .bk-profile-details {
+    display: none;
+  }
+
+  .topbar-right,
+  .bk-topbar-right {
+    gap: 0.55rem;
+  }
+
+  .card,
+  .bk-panel,
+  .bk-chart-card,
+  .bk-recent-card,
+  .bk-form-stack,
+  .bk-block,
+  .bk-id-hero {
+    border-radius: 18px;
+  }
+
+  .bk-split,
+  .bk-id-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.1rem;
+  }
+
+  .bk-actions {
+    flex-direction: column;
+  }
+
+  .bk-actions > *,
+  .bk-actions .bk-btn,
+  .bk-actions .bk-btn-ghost {
+    width: 100%;
+  }
+
+  .bk-side {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hamburger-btn,
+  .bk-hamburger-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .bk-hero-amount {
+    font-size: 2rem;
+    line-height: 1.05;
+  }
+
+  .card-pan {
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .bk-stmt {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page,
+  .main-content,
+  .bk-main,
+  .bk-main-viewport {
+    animation: none;
+  }
+
+  .bk-btn:hover,
+  .vb-btn:hover,
+  .bk-btn-ghost:hover,
+  .filter-chip:hover,
+  .bk-chart-tab:hover,
+  .summary-card:hover,
+  .bk-metric-card:hover,
+  .action-card:hover,
+  .bk-qact-card:hover {
+    transform: none;
+  }
+}
