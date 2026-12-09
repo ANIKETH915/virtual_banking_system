@@ -2552,3 +2552,51 @@ body.page-landing-light {
   font-weight: 700;
   color: #10B981;
 }
+
+/* ==========================================================================
+   VirtualBank Landing Honest-Copy & Icon Refinement v1
+   ========================================================================== */
+
+.vb-search-item.is-hidden {
+  display: none !important;
+}
+
+.app-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+
+.vb-brand-wrap-footer {
+  text-decoration: none;
+}
+
+.vb-brand-name-footer {
+  color: #F9FAFB;
+}
+
+.vb-brand-tagline-footer {
+  color: #9CA3AF;
+}
+
+.vb-modal-close svg,
+.vb-pin-status-pill svg,
+.vb-pin-numpad .ok svg {
+  display: block;
+}
+
+.vb-pin-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vb-pin-numpad .ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
