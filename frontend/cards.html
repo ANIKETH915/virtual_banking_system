@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cards — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb970">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb970">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb970">
 </head>
 <body class="page-bank">
     <div class="dashboard-shell">
@@ -17,46 +17,48 @@
             <div id="shell-header"></div>
 
             <main id="main-content" class="dashboard-page">
-                
-                <!-- Page Header Component -->
+
+                <!-- Page Header -->
                 <div class="page-header-row">
                     <div class="page-header-text">
                         <h1 class="page-title">Cards</h1>
-                        <p class="page-subtitle">Manage your virtual debit card, instant freeze controls, and transaction permissions.</p>
+                        <p class="page-subtitle">Manage your virtual debit card, instant freeze controls and transaction permissions.</p>
                     </div>
                     <div class="page-header-actions">
-                        <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <a href="dashboard.html" target="_self" class="btn-secondary account-back-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                             <span>Back to Dashboard</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Account Status Banner (Shows when Frozen or Closed) -->
-                <div id="closed-alert-banner" class="hidden" style="margin-bottom: 20px; padding: 16px 20px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: var(--vb-radius-md); display: flex; align-items: center; gap: 14px;">
-                    <div style="font-size: 24px;">⛔</div>
-                    <div>
-                        <strong id="closed-banner-title" style="color: #991B1B; font-size: 15px; display: block; margin-bottom: 2px;">Account Closed</strong>
-                        <span id="closed-banner-msg" style="color: #B91C1C; font-size: 13px;">This account has been closed. Financial transactions are not permitted.</span>
+                <!-- Account / Card Status Alert -->
+                <div id="closed-alert-banner" class="dashboard-status-alert dashboard-status-alert-danger hidden" role="alert">
+                    <div class="dashboard-status-alert-icon" aria-hidden="true">
+                        <svg id="cards-alert-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 8.5L15.5 15.5"></path><path d="M15.5 8.5L8.5 15.5"></path></svg>
+                    </div>
+                    <div class="dashboard-status-alert-content">
+                        <strong id="closed-banner-title">Account Closed</strong>
+                        <span id="closed-banner-msg">This account has been closed. Financial transactions are not permitted.</span>
                     </div>
                 </div>
 
                 <!-- 4 Overview Metric Cards -->
-                <section class="tx-stats-grid" aria-label="Card Limits & Parameters">
+                <section class="tx-stats-grid" aria-label="Card Limits and Parameters">
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Card Status</span>
-                            <div class="quick-action-icon-box icon-box-green" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-green dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value" id="card-status-val" style="color: var(--vb-success); font-size: 20px;">ACTIVE</div>
+                        <div class="tx-stat-value cards-stat-status cards-stat-status-active" id="card-status-val">ACTIVE</div>
                     </div>
 
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Daily Online Limit</span>
-                            <div class="quick-action-icon-box icon-box-blue" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-blue dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                             </div>
                         </div>
@@ -66,7 +68,7 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Monthly Limit</span>
-                            <div class="quick-action-icon-box icon-box-indigo" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-indigo dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                             </div>
                         </div>
@@ -76,24 +78,23 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Card Tier</span>
-                            <div class="quick-action-icon-box icon-box-amber" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-amber dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value" style="font-size: 20px;">Virtual Platinum</div>
+                        <div class="tx-stat-value cards-stat-tier">Virtual Platinum</div>
                     </div>
                 </section>
 
-                <!-- Two-Column Layout: Visual 3D Card on Left, Security & Controls on Right -->
+                <!-- Visual card + controls -->
                 <div class="two-col-layout">
-                    
-                    <!-- Left: Realistic 3D VirtualBank Debit Card -->
+
                     <div>
                         <div class="debit-card-3d-wrap">
                             <div class="debit-card-3d" id="virtual-card-element">
                                 <div class="card-top-bar">
-                                    <div style="display:flex; align-items:center; gap:8px;">
-                                        <div style="width:28px; height:28px; border-radius:8px; background:rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center;">
+                                    <div class="cards-brand-group">
+                                        <div class="cards-brand-mark" aria-hidden="true">
                                             <svg width="16" height="16" viewBox="0 0 36 36" fill="none">
                                                 <path d="M7 9L14 27L21 9" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
                                                 <path d="M14 27C17 27 26 27 26 21.5C26 17 20 17 14.5 17" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
@@ -101,15 +102,15 @@
                                         </div>
                                         <div>
                                             <span class="card-brand-title">VirtualBank</span>
-                                            <span style="display:block; font-size:10px; color:rgba(255,255,255,0.7); font-weight:600;">VIRTUAL DEBIT</span>
+                                            <span class="cards-brand-tagline">VIRTUAL DEBIT</span>
                                         </div>
                                     </div>
-                                    <span class="badge-active" id="visual-card-badge" style="font-size:11px; padding:3px 10px;">ACTIVE</span>
+                                    <span class="badge-active cards-visual-badge" id="visual-card-badge">ACTIVE</span>
                                 </div>
 
                                 <div class="card-chip-row">
                                     <div class="metallic-emv-chip" title="EMV Contactless Chip"></div>
-                                    <svg class="contactless-waves" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                    <svg class="contactless-waves" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                                         <path d="M8.5 16.5a5 5 0 0 1 0-9"/>
                                         <path d="M12 19a8.5 8.5 0 0 0 0-14"/>
                                         <path d="M15.5 21.5a12 12 0 0 0 0-19"/>
@@ -125,12 +126,10 @@
                                         <span class="card-meta-lbl">CARDHOLDER</span>
                                         <span class="card-meta-val" id="cardholder-name-text">CARDHOLDER</span>
                                     </div>
-
                                     <div class="card-meta-block">
                                         <span class="card-meta-lbl">VALID THRU</span>
-                                        <span class="card-meta-val">12/29</span>
+                                        <span class="card-meta-val" id="card-expiry-text">12/29</span>
                                     </div>
-
                                     <div class="card-meta-block">
                                         <span class="card-meta-lbl">CVV</span>
                                         <span class="card-meta-val" id="card-cvv-text">•••</span>
@@ -139,20 +138,18 @@
                             </div>
                         </div>
 
-                        <!-- Card Action Buttons -->
-                        <div style="display: flex; gap: 12px; margin-top: 14px;">
-                            <button type="button" id="freeze-card-btn" class="btn-secondary" style="flex: 1; color: var(--vb-danger); border-color: #FECACA;" onclick="toggleFreezeCard()">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <div class="cards-action-row">
+                            <button type="button" id="freeze-card-btn" class="btn-secondary cards-action-btn cards-freeze-btn" onclick="toggleFreezeCard()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                                 <span id="freeze-btn-label">Freeze Card</span>
                             </button>
-                            <button type="button" class="btn-secondary" style="flex: 1;" onclick="openPinModal()">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            <button type="button" class="btn-secondary cards-action-btn" onclick="openPinModal()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
                                 <span>View Details</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Right: Card Controls & Toggle Permissions -->
                     <section class="content-card" aria-label="Card Permissions">
                         <div class="content-card-header">
                             <div class="content-card-title-group">
@@ -161,13 +158,12 @@
                             </div>
                         </div>
 
-                        <div style="display: flex; flex-direction: column; gap: 18px;">
-                            
-                            <!-- Control 1: Online Payments -->
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--vb-border-light);">
-                                <div>
-                                    <strong style="display: block; font-size: 15px; color: var(--vb-text-navy);">Online Payments</strong>
-                                    <span style="font-size: 13px; color: var(--vb-text-muted);">E-commerce and internet checkout transactions.</span>
+                        <div class="cards-controls-list">
+
+                            <div class="cards-control-row">
+                                <div class="cards-control-copy">
+                                    <strong class="cards-control-title">Online Payments</strong>
+                                    <span class="cards-control-desc">E-commerce and internet checkout transactions.</span>
                                 </div>
                                 <label class="vb-switch">
                                     <input type="checkbox" id="switch-online" onchange="toggleControl('Online Payments', 'onlinePayments', this)">
@@ -175,11 +171,10 @@
                                 </label>
                             </div>
 
-                            <!-- Control 2: Contactless Tap -->
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--vb-border-light);">
-                                <div>
-                                    <strong style="display: block; font-size: 15px; color: var(--vb-text-navy);">Contactless Payments</strong>
-                                    <span style="font-size: 13px; color: var(--vb-text-muted);">NFC tap-to-pay POS terminal transactions.</span>
+                            <div class="cards-control-row">
+                                <div class="cards-control-copy">
+                                    <strong class="cards-control-title">Contactless Payments</strong>
+                                    <span class="cards-control-desc">NFC tap-to-pay POS terminal transactions.</span>
                                 </div>
                                 <label class="vb-switch">
                                     <input type="checkbox" id="switch-contactless" onchange="toggleControl('Contactless Payments', 'contactless', this)">
@@ -187,11 +182,10 @@
                                 </label>
                             </div>
 
-                            <!-- Control 3: International Transactions -->
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--vb-border-light);">
-                                <div>
-                                    <strong style="display: block; font-size: 15px; color: var(--vb-text-navy);">International Transactions</strong>
-                                    <span style="font-size: 13px; color: var(--vb-text-muted);">Foreign currency transactions outside domestic network.</span>
+                            <div class="cards-control-row">
+                                <div class="cards-control-copy">
+                                    <strong class="cards-control-title">International Transactions</strong>
+                                    <span class="cards-control-desc">Foreign currency transactions outside domestic network.</span>
                                 </div>
                                 <label class="vb-switch">
                                     <input type="checkbox" id="switch-intl" onchange="toggleControl('International Transactions', 'international', this)">
@@ -199,11 +193,10 @@
                                 </label>
                             </div>
 
-                            <!-- Control 4: ATM Cash Withdrawals -->
-                            <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <div>
-                                    <strong style="display: block; font-size: 15px; color: var(--vb-text-navy);">ATM Cash Withdrawals</strong>
-                                    <span style="font-size: 13px; color: var(--vb-text-muted);">Physical ATM cash dispensary authorization.</span>
+                            <div class="cards-control-row cards-control-row-last">
+                                <div class="cards-control-copy">
+                                    <strong class="cards-control-title">ATM Cash Withdrawals</strong>
+                                    <span class="cards-control-desc">Physical ATM cash dispensary authorization.</span>
                                 </div>
                                 <label class="vb-switch">
                                     <input type="checkbox" id="switch-atm" onchange="toggleControl('ATM Withdrawals', 'atmWithdrawals', this)">
@@ -211,27 +204,27 @@
                                 </label>
                             </div>
 
-                            <!-- Card Payment -->
-                            <div style="padding-top: 16px; border-top: 1px solid var(--vb-border-light);">
-                                <strong style="display: block; font-size: 15px; color: var(--vb-text-navy); margin-bottom: 4px;">Card Payment</strong>
-                                <span style="font-size: 13px; color: var(--vb-text-muted); display:block; margin-bottom:12px;">E-commerce and merchant checkout using this debit card.</span>
-                                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-                                    <input type="text" id="card-pay-merchant" class="currency-text-input" style="padding:8px 12px; font-size:14px; flex:1; min-width:140px;" placeholder="Merchant">
-                                    <input type="number" id="card-pay-amount" class="currency-text-input" style="padding:8px 12px; font-size:14px; max-width:140px;" min="1" step="0.01" placeholder="Amount">
-                                    <button type="button" id="btn-card-pay" class="btn-primary" style="padding:8px 16px; font-size:13px; white-space:nowrap;" disabled onclick="submitCardPayment()">Card Payment</button>
+                            <div class="cards-control-block">
+                                <strong class="cards-control-title">Card Payment</strong>
+                                <span class="cards-control-desc cards-control-desc-spaced">E-commerce and merchant checkout using this debit card.</span>
+                                <div class="cards-pay-row">
+                                    <input type="text" id="card-pay-merchant" class="currency-text-input cards-pay-merchant" placeholder="Merchant" autocomplete="off">
+                                    <input type="number" id="card-pay-amount" class="currency-text-input cards-pay-amount" min="1" step="0.01" inputmode="decimal" placeholder="Amount">
+                                    <button type="button" id="btn-card-pay" class="btn-primary cards-pay-submit" disabled onclick="submitCardPayment()">Card Payment</button>
                                 </div>
                             </div>
-                            <div style="padding-top: 16px; border-top: 1px solid var(--vb-border-light);">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+
+                            <div class="cards-control-block">
+                                <div class="cards-limit-head">
                                     <div>
-                                        <strong style="display: block; font-size: 15px; color: var(--vb-text-navy);">Daily Transaction Limit</strong>
-                                        <span style="font-size: 13px; color: var(--vb-text-muted);">Maximum daily POS, e-commerce and ATM combined limit.</span>
+                                        <strong class="cards-control-title">Daily Transaction Limit</strong>
+                                        <span class="cards-control-desc">Maximum daily POS, e-commerce and ATM combined limit.</span>
                                     </div>
-                                    <strong id="card-limit-display" style="font-size:15px; color:var(--vb-primary);">₹50,000.00</strong>
+                                    <strong id="card-limit-display" class="cards-limit-current">₹50,000.00</strong>
                                 </div>
-                                <div style="display:flex; gap:10px; align-items:center;">
-                                    <input type="number" id="input-daily-limit" class="currency-text-input" style="padding:8px 12px; font-size:14px; max-width:160px;" min="1000" max="500000" step="1000" placeholder="50000">
-                                    <button type="button" class="btn-secondary" style="padding:8px 16px; font-size:13px; white-space:nowrap;" onclick="saveCardLimit()">Update Limit</button>
+                                <div class="cards-limit-form">
+                                    <input type="number" id="input-daily-limit" class="currency-text-input cards-limit-input" min="1000" max="500000" step="1000" placeholder="50000">
+                                    <button type="button" id="btn-update-limit" class="btn-secondary cards-limit-submit" onclick="saveCardLimit()">Update Limit</button>
                                 </div>
                             </div>
 
@@ -244,53 +237,99 @@
         </div>
     </div>
 
-    <!-- PIN Verification Modal for Card Reveal -->
-    <div id="card-pin-modal" class="modal-backdrop hidden" aria-hidden="true">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="card-pin-title">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
-                <h3 id="card-pin-title" style="font-size: 18px; font-weight:800; color:var(--vb-text-navy); margin:0;">Authorize Card Access</h3>
-                <button type="button" onclick="closePinModal()" aria-label="Close" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
+    <!-- PIN Verification Modal -->
+    <div id="card-pin-modal" class="modal-backdrop cards-modal hidden" aria-hidden="true">
+        <div class="modal-card cards-modal-card" role="dialog" aria-modal="true" aria-labelledby="card-pin-title">
+            <div class="cards-modal-head">
+                <h3 id="card-pin-title" class="cards-modal-title">Authorize Card Access</h3>
+                <button type="button" class="cards-modal-close" onclick="closePinModal()" aria-label="Close">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
-            <p style="font-size:13px; color:var(--vb-text-muted); margin-bottom:16px;">Enter your 4-digit transaction PIN to reveal unmasked card number and CVV.</p>
+            <p class="cards-modal-desc">Enter your 4-digit transaction PIN to reveal the full card number and CVV.</p>
             <form id="card-reveal-form" onsubmit="event.preventDefault(); submitRevealPin();" autocomplete="off">
-                <input type="password" id="card-reveal-pin" name="cardRevealPin" autocomplete="current-password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" style="width:100%; text-align:center; font-size:28px; letter-spacing:8px; font-weight:700; padding:12px; border:1px solid var(--vb-border); border-radius:12px; margin-bottom:10px; background:var(--vb-surface);" />
-                <div id="card-pin-error" class="hidden" role="alert" style="color:var(--vb-danger); font-size:13px; font-weight:600; margin-bottom:14px; text-align:center;"></div>
-                <div style="display:flex; gap:10px;">
-                    <button type="button" class="btn-secondary" style="flex:1;" onclick="closePinModal()">Cancel</button>
-                    <button type="submit" id="confirm-reveal-btn" class="btn-primary" style="flex:1;">Verify &amp; View</button>
+                <input type="password" id="card-reveal-pin" name="cardRevealPin" class="cards-pin-input" autocomplete="current-password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••">
+                <div id="card-pin-error" class="cards-pin-error hidden" role="alert"></div>
+                <div class="cards-modal-actions">
+                    <button type="button" class="btn-secondary cards-modal-btn" onclick="closePinModal()">Cancel</button>
+                    <button type="submit" id="confirm-reveal-btn" class="btn-primary cards-modal-btn">Verify &amp; View</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- View Card Details Modal -->
-    <div id="card-details-modal" class="modal-backdrop hidden" aria-hidden="true">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px;">
-                <h3 id="modal-card-title" style="font-size: 18px; font-weight:800; color:var(--vb-text-navy); margin:0;">Card Specifications</h3>
-                <button type="button" onclick="closeCardDetailsModal()" aria-label="Close" style="border:none; background:none; font-size:20px; color:var(--vb-text-muted); cursor:pointer;">✕</button>
+    <!-- Card Details Modal -->
+    <div id="card-details-modal" class="modal-backdrop cards-modal hidden" aria-hidden="true">
+        <div class="modal-card cards-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
+            <div class="cards-modal-head">
+                <h3 id="modal-card-title" class="cards-modal-title">Card Specifications</h3>
+                <button type="button" class="cards-modal-close" onclick="closeCardDetailsModal()" aria-label="Close">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:12px; margin-bottom: 24px;">
+            <div class="cards-details-list">
                 <div class="dl-row"><dt>Card Number</dt><dd id="modal-full-pan" class="font-id">•••• •••• •••• ••••</dd></div>
                 <div class="dl-row"><dt>Expiry Date</dt><dd id="modal-expiry">-- / ----</dd></div>
-                <div class="dl-row"><dt>Dynamic CVV</dt><dd id="modal-cvv" class="font-id" style="color:var(--vb-primary);">•••</dd></div>
+                <div class="dl-row"><dt>CVV</dt><dd id="modal-cvv" class="font-id cards-details-cvv">•••</dd></div>
                 <div class="dl-row"><dt>Card Network</dt><dd>VirtualBank Platinum Debit</dd></div>
                 <div class="dl-row"><dt>Billing Address</dt><dd>Registered Indian Hub</dd></div>
             </div>
 
-            <button type="button" id="close-card-details-btn" class="btn-secondary" style="width:100%;" onclick="closeCardDetailsModal()">Close Details</button>
+            <button type="button" id="close-card-details-btn" class="btn-secondary cards-modal-close-wide" onclick="closeCardDetailsModal()">Close Details</button>
         </div>
     </div>
 
     <script src="js/env.js"></script>
-    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script src="js/banking-api-client.js?v=vb970"></script>
     <script>
         requireCustomer();
         injectAppShell('cards');
-        autoApplyFreezeRestrictions(); // Enforce freeze immediately on page load
+        autoApplyFreezeRestrictions();
 
         let currentCard = null;
+        let detailsReturnFocus = null;
+        let pinReturnFocus = null;
+
+        function setStatusValue(el, label, state) {
+            el.textContent = label;
+            el.classList.remove('cards-stat-status-active', 'cards-stat-status-frozen', 'cards-stat-status-closed');
+            el.classList.add('cards-stat-status-' + state);
+        }
+
+        function setVisualBadge(el, label, state) {
+            el.textContent = label;
+            el.classList.remove('cards-visual-badge-active', 'cards-visual-badge-frozen', 'cards-visual-badge-closed');
+            el.classList.add('cards-visual-badge-' + state);
+        }
+
+        function setFreezeButton(btn, mode) {
+            btn.classList.remove('cards-freeze-btn', 'cards-unfreeze-btn');
+            btn.classList.add(mode === 'unfreeze' ? 'cards-unfreeze-btn' : 'cards-freeze-btn');
+        }
+
+        function setBanner(state, title, msg) {
+            const banner = document.getElementById('closed-alert-banner');
+            const icon = document.getElementById('cards-alert-icon');
+            const titleEl = document.getElementById('closed-banner-title');
+            const msgEl = document.getElementById('closed-banner-msg');
+
+            banner.classList.remove('dashboard-status-alert-danger', 'dashboard-status-alert-warning');
+            if (state === 'none') {
+                banner.classList.add('hidden');
+                return;
+            }
+            banner.classList.remove('hidden');
+            if (state === 'frozen') {
+                banner.classList.add('dashboard-status-alert-warning');
+                icon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+            } else {
+                banner.classList.add('dashboard-status-alert-danger');
+                icon.innerHTML = '<circle cx="12" cy="12" r="9"></circle><path d="M8.5 8.5L15.5 15.5"></path><path d="M15.5 8.5L8.5 15.5"></path>';
+            }
+            titleEl.textContent = title;
+            msgEl.textContent = msg;
+        }
 
         function renderCard(card) {
             currentCard = card;
@@ -300,30 +339,25 @@
             const expEl = document.getElementById('card-expiry-text');
             if (expEl) expEl.textContent = card.expiryDate || '--/--';
 
-            const isFrozen = isCardFrozen(card);
+            const cardFrozen = isCardFrozen(card);
+            const accFrozen = isAccountFrozen();
+            const accClosed = typeof isAccountClosed === 'function' ? isAccountClosed() : false;
+
             const btn = document.getElementById('freeze-card-btn');
             const label = document.getElementById('freeze-btn-label');
             const statusVal = document.getElementById('card-status-val');
             const visualBadge = document.getElementById('visual-card-badge');
 
-            if (isFrozen) {
-                btn.style.color = '#059669';
-                btn.style.borderColor = '#A7F3D0';
+            if (cardFrozen) {
+                setFreezeButton(btn, 'unfreeze');
                 label.textContent = 'Unfreeze Card';
-                statusVal.textContent = 'FROZEN';
-                statusVal.style.color = 'var(--vb-danger)';
-                visualBadge.textContent = 'FROZEN';
-                visualBadge.style.background = 'var(--vb-danger-light)';
-                visualBadge.style.color = 'var(--vb-danger)';
+                setStatusValue(statusVal, 'FROZEN', 'frozen');
+                setVisualBadge(visualBadge, 'FROZEN', 'frozen');
             } else {
-                btn.style.color = 'var(--vb-danger)';
-                btn.style.borderColor = '#FECACA';
+                setFreezeButton(btn, 'freeze');
                 label.textContent = 'Freeze Card';
-                statusVal.textContent = 'ACTIVE';
-                statusVal.style.color = 'var(--vb-success)';
-                visualBadge.textContent = 'ACTIVE';
-                visualBadge.style.background = 'var(--vb-success-light)';
-                visualBadge.style.color = 'var(--vb-success)';
+                setStatusValue(statusVal, 'ACTIVE', 'active');
+                setVisualBadge(visualBadge, 'ACTIVE', 'active');
             }
 
             document.getElementById('switch-online').checked = Boolean(card.onlinePayments);
@@ -337,99 +371,40 @@
             const limInp = document.getElementById('input-daily-limit');
             if (limInp) limInp.value = limitVal;
 
-            // Account status takes priority over card status for money movement.
-            const accFrozen = isAccountFrozen();
-            const cardFrozen = isCardFrozen(card);
-            const payBlocked = accFrozen || cardFrozen || !isFinancialTxAllowed();
-            const alertBanner = document.getElementById('closed-alert-banner');
-            if (alertBanner) {
-                if (accFrozen) {
-                    alertBanner.classList.remove('hidden');
-                    alertBanner.style.background = '#FFFBEB';
-                    alertBanner.style.borderColor = '#FCD34D';
-                    const iconEl = alertBanner.querySelector('div:first-child');
-                    if (iconEl) iconEl.textContent = '❄️';
-                    const titleEl = document.getElementById('closed-banner-title');
-                    if (titleEl) {
-                        titleEl.textContent = 'Account Frozen';
-                        titleEl.style.color = '#92400E';
-                    }
-                    const msgEl = document.getElementById('closed-banner-msg');
-                    if (msgEl) {
-                        msgEl.textContent = 'Account is frozen. Card payments and financial transactions are not permitted.';
-                        msgEl.style.color = '#B45309';
-                    }
-                } else if (cardFrozen) {
-                    alertBanner.classList.remove('hidden');
-                    alertBanner.style.background = '#FEF2F2';
-                    alertBanner.style.borderColor = '#FCA5A5';
-                    const iconEl = alertBanner.querySelector('div:first-child');
-                    if (iconEl) iconEl.textContent = '❄️';
-                    const titleEl = document.getElementById('closed-banner-title');
-                    if (titleEl) {
-                        titleEl.textContent = 'Card Frozen';
-                        titleEl.style.color = '#991B1B';
-                    }
-                    const msgEl = document.getElementById('closed-banner-msg');
-                    if (msgEl) {
-                        msgEl.textContent = 'Card is frozen. Transactions are not permitted.';
-                        msgEl.style.color = '#B91C1C';
-                    }
-                } else {
-                    alertBanner.classList.add('hidden');
-                }
+            if (accClosed) {
+                setBanner('closed', 'Account Closed', 'This account has been closed. Financial transactions are not permitted.');
+            } else if (accFrozen) {
+                setBanner('frozen', 'Account Frozen', 'Account is frozen. Card payments and financial transactions are not permitted.');
+            } else if (cardFrozen) {
+                setBanner('frozen', 'Card Frozen', 'Card is frozen. Transactions are not permitted.');
+            } else {
+                setBanner('none');
             }
 
-            const moneyBlocked = accFrozen || cardFrozen || !isFinancialTxAllowed();
+            const moneyBlocked = accFrozen || accClosed || cardFrozen || !isFinancialTxAllowed();
+
             ['switch-online', 'switch-contactless', 'switch-intl', 'switch-atm'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) {
-                    el.disabled = moneyBlocked;
-                    if (moneyBlocked) el.setAttribute('disabled', 'true');
-                    else el.removeAttribute('disabled');
-                    const sw = el.closest('.vb-switch');
-                    if (sw) {
-                        sw.style.opacity = moneyBlocked ? '0.5' : '';
-                        sw.style.cursor = moneyBlocked ? 'not-allowed' : '';
-                    }
-                }
+                if (!el) return;
+                el.disabled = moneyBlocked;
+                const sw = el.closest('.vb-switch');
+                if (sw) sw.classList.toggle('is-disabled', moneyBlocked);
             });
-            if (limInp) {
-                limInp.disabled = moneyBlocked;
-                limInp.style.cursor = moneyBlocked ? 'not-allowed' : '';
-            }
-            const updateLimitBtn = document.querySelector('button[onclick="saveCardLimit()"]');
-            if (updateLimitBtn) {
-                updateLimitBtn.disabled = moneyBlocked;
-                updateLimitBtn.style.opacity = moneyBlocked ? '0.5' : '';
-                updateLimitBtn.style.cursor = moneyBlocked ? 'not-allowed' : '';
-            }
+
+            if (limInp) limInp.disabled = moneyBlocked;
+            const updateLimitBtn = document.getElementById('btn-update-limit');
+            if (updateLimitBtn) updateLimitBtn.disabled = moneyBlocked;
+
             const payBtn = document.getElementById('btn-card-pay');
             const payAmt = document.getElementById('card-pay-amount');
             const payMerch = document.getElementById('card-pay-merchant');
-            if (payBtn) {
-                payBtn.disabled = payBlocked;
-                if (payBlocked) payBtn.setAttribute('disabled', 'true');
-                else payBtn.removeAttribute('disabled');
-            }
-            if (payAmt) {
-                payAmt.disabled = payBlocked;
-                payAmt.readOnly = payBlocked;
-            }
-            if (payMerch) {
-                payMerch.disabled = payBlocked;
-                payMerch.readOnly = payBlocked;
-            }
+            if (payBtn) payBtn.disabled = moneyBlocked;
+            if (payAmt) { payAmt.disabled = moneyBlocked; payAmt.readOnly = moneyBlocked; }
+            if (payMerch) { payMerch.disabled = moneyBlocked; payMerch.readOnly = moneyBlocked; }
+
             const freezeBtn = document.getElementById('freeze-card-btn');
-            if (freezeBtn) {
-                if (accFrozen || !isFinancialTxAllowed()) {
-                    freezeBtn.disabled = true;
-                    freezeBtn.setAttribute('disabled', 'true');
-                } else {
-                    freezeBtn.disabled = false;
-                    freezeBtn.removeAttribute('disabled');
-                }
-            }
+            if (freezeBtn) freezeBtn.disabled = (accFrozen || accClosed || !isFinancialTxAllowed());
+
             applyCardPaymentRestrictions(card);
         }
 
@@ -446,17 +421,11 @@
                 return;
             }
             const btn = document.getElementById('btn-card-pay');
-            if (btn) {
-                btn.disabled = true;
-                btn.textContent = 'Processing…';
-            }
+            if (btn) { btn.disabled = true; btn.textContent = 'Processing…'; }
             try {
                 const res = await apiFetch('/cards/pay', {
                     method: 'POST',
-                    body: JSON.stringify({
-                        amount: amount,
-                        merchant: merchant || 'Merchant'
-                    })
+                    body: JSON.stringify({ amount: amount, merchant: merchant || 'Merchant' })
                 });
                 if (res.success) {
                     showToast('Card payment processed.', 'success');
@@ -510,7 +479,7 @@
 
         async function toggleFreezeCard() {
             if (!isAccountTransactable()) {
-                if (isAccountClosed()) {
+                if (typeof isAccountClosed === 'function' && isAccountClosed()) {
                     showToast('This account has been closed. Financial transactions are not permitted.', 'error');
                 } else {
                     showFrozenAccountToast();
@@ -555,76 +524,66 @@
             const modal = document.getElementById('card-pin-modal');
             const input = document.getElementById('card-reveal-pin');
             const err = document.getElementById('card-pin-error');
-            if (err) {
-                err.textContent = '';
-                err.classList.add('hidden');
-            }
+            if (err) { err.textContent = ''; err.classList.add('hidden'); }
             input.value = '';
-            input.style.borderColor = 'var(--vb-border)';
+            input.classList.remove('cards-pin-input-error');
+            pinReturnFocus = document.activeElement;
             modal.classList.remove('hidden');
             modal.setAttribute('aria-hidden', 'false');
-            input.focus();
+            document.body.classList.add('vb-no-scroll');
+            setTimeout(() => input.focus(), 30);
         }
 
         function closePinModal() {
-            const input = document.getElementById('card-reveal-pin');
-            if (input) {
-                input.blur();
-            }
             const modal = document.getElementById('card-pin-modal');
             modal.classList.add('hidden');
             modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('vb-no-scroll');
             const err = document.getElementById('card-pin-error');
-            if (err) {
-                err.textContent = '';
-                err.classList.add('hidden');
-            }
+            if (err) { err.textContent = ''; err.classList.add('hidden'); }
+            if (pinReturnFocus && typeof pinReturnFocus.focus === 'function') pinReturnFocus.focus();
+            pinReturnFocus = null;
         }
 
         function openCardDetailsModal() {
             const modal = document.getElementById('card-details-modal');
+            detailsReturnFocus = document.activeElement;
             modal.classList.remove('hidden');
             modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('vb-no-scroll');
             const closeBtn = document.getElementById('close-card-details-btn');
             if (closeBtn) closeBtn.focus();
         }
 
         function closeCardDetailsModal() {
-            const closeBtn = document.getElementById('close-card-details-btn');
-            if (closeBtn) closeBtn.blur();
             const modal = document.getElementById('card-details-modal');
             modal.classList.add('hidden');
             modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('vb-no-scroll');
+            if (detailsReturnFocus && typeof detailsReturnFocus.focus === 'function') detailsReturnFocus.focus();
+            detailsReturnFocus = null;
         }
 
-        function toggleCardDetailsModal() {
-            const modal = document.getElementById('card-details-modal');
-            if (modal.classList.contains('hidden')) {
-                openCardDetailsModal();
-            } else {
-                closeCardDetailsModal();
-            }
-        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const pinModal = document.getElementById('card-pin-modal');
+            const detailsModal = document.getElementById('card-details-modal');
+            if (pinModal && !pinModal.classList.contains('hidden')) { closePinModal(); return; }
+            if (detailsModal && !detailsModal.classList.contains('hidden')) closeCardDetailsModal();
+        });
 
         async function submitRevealPin() {
             const input = document.getElementById('card-reveal-pin');
             const errEl = document.getElementById('card-pin-error');
             const pin = input.value.trim();
 
-            if (errEl) {
-                errEl.textContent = '';
-                errEl.classList.add('hidden');
-            }
-            input.style.borderColor = 'var(--vb-border)';
+            if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
+            input.classList.remove('cards-pin-input-error');
 
             if (pin.length !== 4 || !/^\d{4}$/.test(pin)) {
-                if (errEl) {
-                    errEl.textContent = 'Please enter your 4-digit PIN.';
-                    errEl.classList.remove('hidden');
-                }
-                input.style.borderColor = 'var(--vb-danger)';
+                if (errEl) { errEl.textContent = 'Please enter your 4-digit PIN.'; errEl.classList.remove('hidden'); }
+                input.classList.add('cards-pin-input-error');
                 input.focus();
-                showToast('Please enter your 4-digit PIN.', 'error');
                 return;
             }
 
@@ -637,7 +596,6 @@
                     method: 'POST',
                     body: JSON.stringify({ pin })
                 });
-
                 if (res.success && res.data) {
                     closePinModal();
                     document.getElementById('modal-full-pan').textContent = res.data.cardNumber;
@@ -648,11 +606,8 @@
                 }
             } catch (err) {
                 const message = err.message || 'PIN verification failed.';
-                if (errEl) {
-                    errEl.textContent = message;
-                    errEl.classList.remove('hidden');
-                }
-                input.style.borderColor = 'var(--vb-danger)';
+                if (errEl) { errEl.textContent = message; errEl.classList.remove('hidden'); }
+                input.classList.add('cards-pin-input-error');
                 input.value = '';
                 input.focus();
                 showToast(message, 'error');

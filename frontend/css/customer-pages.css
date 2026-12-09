@@ -4958,3 +4958,334 @@ body.theme-dark .profile-theme-icon-system {
   overflow-wrap: anywhere;
   text-align: right;
 }
+
+/* ==========================================================================
+   VirtualBank Cards Page Refinement v1
+   ========================================================================== */
+
+.dashboard-status-alert-warning {
+  color: #92400E;
+  background: var(--vb-warning-light);
+  border-color: rgba(245, 158, 11, 0.34);
+}
+
+.dashboard-status-alert-warning .dashboard-status-alert-icon {
+  color: #B45309;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.dashboard-status-alert-warning .dashboard-status-alert-content span {
+  color: #B45309;
+}
+
+.cards-stat-status {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.cards-stat-status-active {
+  color: var(--vb-success);
+}
+
+.cards-stat-status-frozen {
+  color: var(--vb-warning);
+}
+
+.cards-stat-status-closed {
+  color: var(--vb-danger);
+}
+
+.cards-stat-tier {
+  font-size: 20px;
+}
+
+.cards-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cards-brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cards-brand-tagline {
+  display: block;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.cards-visual-badge {
+  padding: 3px 10px;
+  font-size: 11px;
+}
+
+.cards-visual-badge-frozen {
+  color: var(--vb-warning);
+  background: var(--vb-warning-light);
+}
+
+.cards-visual-badge-closed {
+  color: var(--vb-danger);
+  background: var(--vb-danger-light);
+}
+
+.cards-action-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.cards-action-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.cards-freeze-btn {
+  color: var(--vb-danger);
+  border-color: #FECACA;
+}
+
+.cards-unfreeze-btn {
+  color: var(--vb-success);
+  border-color: #A7F3D0;
+}
+
+.cards-controls-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cards-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--vb-border-light);
+}
+
+.cards-control-row-last {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cards-control-copy {
+  min-width: 0;
+}
+
+.cards-control-title {
+  display: block;
+  color: var(--vb-text-navy);
+  font-size: 15px;
+}
+
+.cards-control-desc {
+  display: block;
+  margin-top: 2px;
+  color: var(--vb-text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cards-control-desc-spaced {
+  margin-bottom: 12px;
+}
+
+.cards-control-block {
+  padding-top: 16px;
+  border-top: 1px solid var(--vb-border-light);
+}
+
+.cards-pay-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cards-pay-merchant {
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.cards-pay-amount {
+  max-width: 140px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.cards-pay-submit {
+  padding: 8px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cards-limit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.cards-limit-current {
+  color: var(--vb-primary);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards-limit-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cards-limit-input {
+  max-width: 160px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.cards-limit-submit {
+  padding: 8px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.vb-switch.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cards-modal.hidden {
+  display: none !important;
+}
+
+.cards-modal-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.cards-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cards-modal-title {
+  margin: 0;
+  color: var(--vb-text-navy);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.cards-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  color: var(--vb-text-muted);
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cards-modal-close:hover {
+  background: var(--vb-surface-tertiary);
+}
+
+.cards-modal-desc {
+  margin: 0 0 16px;
+  color: var(--vb-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cards-pin-input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid var(--vb-border);
+  border-radius: 12px;
+  background: var(--vb-surface);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-align: center;
+}
+
+.cards-pin-input-error {
+  border-color: var(--vb-danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.cards-pin-error {
+  margin-bottom: 14px;
+  color: var(--vb-danger);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cards-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cards-modal-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.cards-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cards-details-cvv {
+  color: var(--vb-primary);
+}
+
+.cards-modal-close-wide {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  .cards-action-row {
+    flex-direction: column;
+  }
+
+  .cards-pay-amount,
+  .cards-limit-input {
+    max-width: none;
+    flex: 1;
+  }
+
+  .cards-limit-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cards-limit-form > * {
+    flex: 1;
+  }
+}
