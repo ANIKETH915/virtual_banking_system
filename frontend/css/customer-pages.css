@@ -3485,3 +3485,210 @@ body.theme-dark .dashboard-tx-item:hover {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   VirtualBank Account Page Refinement v1
+   ========================================================================== */
+
+.account-back-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.account-number-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-info-block-right {
+  text-align: right;
+}
+
+.account-status-badge {
+  margin-top: 2px;
+}
+
+.account-spec-frozen {
+  color: #D97706;
+}
+
+.account-spec-closed {
+  color: #B91C1C;
+}
+
+.account-spec-active {
+  color: var(--vb-success);
+}
+
+.account-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.account-status-dot-frozen {
+  background: #F59E0B;
+}
+
+.account-status-dot-closed {
+  background: #EF4444;
+}
+
+.account-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--vb-border-light);
+  border-radius: var(--vb-radius-md);
+  background: var(--vb-surface-secondary);
+}
+
+.account-note-spaced {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.account-note-info {
+  background: var(--vb-surface-secondary);
+  border-color: var(--vb-border-light);
+}
+
+.account-note-warning {
+  background: var(--vb-warning-light);
+  border-color: #FCD34D;
+}
+
+.account-note-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--vb-primary);
+}
+
+.account-note-warning .account-note-icon {
+  color: #B45309;
+}
+
+.account-note-body {
+  min-width: 0;
+  color: var(--vb-text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.account-note-title {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--vb-text-navy);
+  font-weight: 700;
+}
+
+.account-note-title-warning {
+  margin-bottom: 4px;
+  color: #92400E;
+}
+
+.account-note-text {
+  display: block;
+  color: #B45309;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.account-ifsc-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.account-ifsc-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}
+
+.account-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--vb-border-light);
+}
+
+.account-footer-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.account-freeze-section {
+  margin-top: 24px;
+}
+
+.account-freeze-controls {
+  padding: 0 4px;
+}
+
+.account-freeze-btn,
+.account-unfreeze-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+.account-freeze-btn {
+  color: #D97706;
+  border-color: #FCD34D;
+}
+
+.account-unfreeze-btn {
+  background: #10B981;
+  border-color: #059669;
+}
+
+html.theme-dark .account-note-warning,
+body.theme-dark .account-note-warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+html.theme-dark .account-note-title-warning,
+body.theme-dark .account-note-title-warning {
+  color: #FCD34D;
+}
+
+html.theme-dark .account-note-text,
+body.theme-dark .account-note-warning .account-note-icon,
+body.theme-dark .account-note-warning .account-note-body {
+  color: #FBBF24;
+}
+
+@media (max-width: 640px) {
+  .account-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .account-footer-btn {
+    justify-content: center;
+  }
+
+  .account-number-row {
+    flex-wrap: wrap;
+  }
+
+  .account-info-block-right {
+    text-align: left;
+  }
+}
