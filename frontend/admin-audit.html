@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>System Ledger — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
-    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1030">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1030">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb1030">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb1030">
 </head>
 <body class="page-bank">
     <!-- Master Admin Shell -->
@@ -39,23 +39,23 @@
                         <div>
                             <p class="house">VirtualBank Official Audit Ledger</p>
                             <h1>Comprehensive Statement</h1>
-                            <p id="led-period" style="margin:0.5rem 0 0; font-size:0.85rem; color:var(--muted);">Statement period — Loading…</p>
+                            <p id="led-period" class="audit-letter-period">Statement period — Loading…</p>
                         </div>
                         <div class="meta">
-                            <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); display:block;">Total Records</span>
+                            <span class="audit-letter-meta-label">Total Records</span>
                             <strong id="led-count">—</strong>
-                            <p id="led-date" style="margin-top:0.35rem; font-size:0.82rem; color:var(--muted);"></p>
+                            <p id="led-date" class="audit-letter-meta-date"></p>
                         </div>
                     </header>
 
                     <!-- Filter & Search Toolbar -->
-                    <div class="admin-toolbar" style="margin-top:20px;">
+                    <div class="admin-toolbar audit-toolbar-spaced">
                         <div class="admin-search-box">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--muted);">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="admin-search-icon" aria-hidden="true">
                                 <circle cx="11" cy="11" r="8"></circle>
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                             </svg>
-                            <input type="search" id="led-search" placeholder="Search ledger by reference, customer or description…">
+                            <input type="search" id="led-search" aria-label="Search ledger" placeholder="Search ledger by reference, customer or description…">
                         </div>
                         <div class="admin-chips" id="led-chips" role="group" aria-label="Transaction type">
                             <button type="button" class="admin-chip-btn is-on" data-type="">All Entries</button>
@@ -65,15 +65,15 @@
                         </div>
                     </div>
 
-                    <div id="audit-body" style="margin-top:16px;"></div>
+                    <div id="audit-body" class="audit-body-spaced"></div>
                 </article>
             </main>
         </div>
     </div>
 
     <script src="js/env.js"></script>
-    <script src="js/banking-api-client.js?v=vb6"></script>
-    <script src="js/admin-operations.js?v=vb6"></script>
+    <script src="js/banking-api-client.js?v=vb1030"></script>
+    <script src="js/admin-operations.js?v=vb1030"></script>
     <script>
         requireAdmin();
         injectOpsShell('audit');

@@ -1557,3 +1557,53 @@ body.theme-dark .ops-tx-card-mobile {
     width: min(280px, calc(100vw - 24px));
   }
 }
+
+/* ==========================================================================
+   VirtualBank Admin Audit & System Status Refinement v1
+   ========================================================================== */
+
+.audit-letter-period {
+  margin: 0.5rem 0 0;
+  color: var(--muted, #64748B);
+  font-size: 0.85rem;
+}
+
+.audit-letter-meta-label {
+  display: block;
+  color: var(--muted, #64748B);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.audit-letter-meta-date {
+  margin-top: 0.35rem;
+  color: var(--muted, #64748B);
+  font-size: 0.82rem;
+}
+
+.audit-toolbar-spaced {
+  margin-top: 20px;
+}
+
+.audit-body-spaced {
+  margin-top: 16px;
+}
+
+.sys-stats-grid {
+  margin-bottom: 24px;
+}
+
+.sys-stat-muted {
+  color: var(--muted, #64748B);
+}
+
+.sys-section {
+  margin-bottom: 24px;
+}
+
+.sys-section-head {
+  margin-bottom: 0;
+  padding: 20px 24px 12px;
+}
