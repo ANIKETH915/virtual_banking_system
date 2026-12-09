@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Route not found — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb5">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb5">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1050">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1050">
 </head>
 <body class="page-bank">
     <header class="bk-top">
@@ -15,15 +15,15 @@
             <span><strong>VirtualBank</strong></span>
         </a>
     </header>
-    <main class="bk-main" style="text-align: center; padding: 5rem 1.5rem;">
-        <div style="max-width: 480px; margin: 0 auto; background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 3rem 2rem; box-shadow: var(--shadow-md);">
-            <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(37, 99, 235, 0.1); color: var(--blue); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+    <main class="bk-main not-found-main">
+        <div class="not-found-card">
+            <div class="not-found-icon">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             </div>
-            <p class="bk-kicker" style="color: var(--blue);">Error 404</p>
-            <h1 style="font-size: 1.85rem; font-weight: 800; margin: 0.25rem 0 0.5rem;">Route Not Found</h1>
-            <p class="bk-lede" style="margin: 0 auto 2rem; font-size: 0.95rem;">The banking resource or page you requested does not exist or has been moved.</p>
-            <div class="bk-actions" style="justify-content: center;">
+            <p class="bk-kicker not-found-kicker">Error 404</p>
+            <h1 class="not-found-title">Route Not Found</h1>
+            <p class="bk-lede not-found-lede">The banking resource or page you requested does not exist or has been moved.</p>
+            <div class="bk-actions not-found-actions">
                 <a class="bk-btn" href="dashboard.html" target="_self">Account Dashboard</a>
                 <a class="bk-btn bk-btn-ghost" href="index.html" target="_self">Return Home</a>
             </div>

@@ -2347,3 +2347,53 @@ body.theme-dark .customer-notifications-popover {
     max-height: calc(100vh - 88px);
   }
 }
+
+/* ==========================================================================
+   VirtualBank 404 Page Refinement v1
+   ========================================================================== */
+
+.not-found-main {
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+
+.not-found-card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-md);
+}
+
+.not-found-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  color: var(--blue);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.not-found-kicker {
+  color: var(--blue);
+}
+
+.not-found-title {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.85rem;
+  font-weight: 800;
+}
+
+.not-found-lede {
+  margin: 0 auto 2rem;
+  font-size: 0.95rem;
+}
+
+.not-found-actions {
+  justify-content: center;
+}
