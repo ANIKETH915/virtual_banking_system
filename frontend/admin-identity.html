@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Profile — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
-    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1010">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1010">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb1010">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb1010">
 </head>
 <body class="page-bank">
     <!-- Master Admin Shell -->
@@ -40,8 +40,8 @@
     </div>
 
     <script src="js/env.js"></script>
-    <script src="js/banking-api-client.js?v=vb6"></script>
-    <script src="js/admin-operations.js?v=vb6"></script>
+    <script src="js/banking-api-client.js?v=vb1010"></script>
+    <script src="js/admin-operations.js?v=vb1010"></script>
     <script>
         requireAdmin();
         injectOpsShell('identity');
@@ -62,7 +62,7 @@
                 const username = u.username || getUsername();
 
                 body.innerHTML = `
-                    <div class="ops-dossier" style="grid-template-columns: 340px 1fr;">
+                    <div class="ops-dossier id-dossier-grid">
                         <!-- Administrator Hero Card -->
                         <aside>
                             <div class="ops-plate" aria-label="Administrator profile card">
@@ -73,7 +73,7 @@
                                     <p class="pan">${opsEscape(opsAccount(number))}</p>
                                 </div>
                                 <div class="foot">
-                                    <span class="badge badge-success" style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:100px; font-size:0.75rem; font-weight:700; background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;"><span style="width:6px; height:6px; border-radius:50%; background:#10B981;"></span>Active Administrator</span>
+                                    <span class="badge badge-success id-active-badge"><span class="id-active-dot"></span>Active Administrator</span>
                                     ${number ? opsCopyBtn(number, 'Account number') : ''}
                                 </div>
                             </div>
@@ -83,48 +83,48 @@
                         <div>
                             <div class="admin-card">
                                 <div class="admin-kicker">Account Information</div>
-                                <h2 style="font-size:1.25rem; margin:0 0 16px; color:var(--text); letter-spacing:-0.02em;">Administrator Specifications</h2>
-                                <dl style="margin:0;">
+                                <h2 class="admin-section-title">Administrator Specifications</h2>
+                                <dl class="dl-flush">
                                     <div class="dl-row"><dt>Username</dt><dd><strong>${opsEscape(username)}</strong></dd></div>
-                                    <div class="dl-row"><dt>System Role</dt><dd><span class="badge" style="padding:4px 9px; border-radius:8px; font-size:0.75rem; font-weight:700; background:#EFF6FF; color:#2563EB; border:1px solid #BFDBFE;">Administrator (ROLE_ADMIN)</span></dd></div>
-                                    <div class="dl-row"><dt>System Clearance</dt><dd style="color:var(--success, #10B981);">Full Operations &amp; Audit Access</dd></div>
-                                    <div class="dl-row"><dt>Authentication Method</dt><dd>Encrypted Bearer JWT</dd></div>
+                                    <div class="dl-row"><dt>System Role</dt><dd><span class="badge id-role-badge">Administrator (ROLE_ADMIN)</span></dd></div>
+                                    <div class="dl-row"><dt>System Clearance</dt><dd class="id-success-text">Full Operations &amp; Audit Access</dd></div>
+                                    <div class="dl-row"><dt>Authentication Method</dt><dd>Signed Bearer JWT (HS256)</dd></div>
                                 </dl>
                             </div>
 
                             <div class="admin-card">
                                 <div class="admin-kicker">Contact Information</div>
-                                <h2 style="font-size:1.25rem; margin:0 0 16px; color:var(--text); letter-spacing:-0.02em;">Contact Credentials</h2>
-                                <dl style="margin:0;">
+                                <h2 class="admin-section-title">Contact Credentials</h2>
+                                <dl class="dl-flush">
                                     <div class="dl-row"><dt>Registered Email</dt><dd>${opsEscape(u.email || 'admin@virtualbank.com')}</dd></div>
                                     <div class="dl-row"><dt>Emergency Phone</dt><dd>${opsEscape(u.phone || '9999999999')}</dd></div>
-                                    <div class="dl-row"><dt>Gender</dt><dd style="text-transform:capitalize;">${opsEscape(u.gender || 'Other')}</dd></div>
+                                    <div class="dl-row"><dt>Gender</dt><dd class="id-capitalize">${opsEscape(u.gender || 'Other')}</dd></div>
                                 </dl>
                             </div>
 
                             <div class="admin-card">
                                 <div class="admin-kicker">Linked Operations Account</div>
-                                <h2 style="font-size:1.25rem; margin:0 0 16px; color:var(--text); letter-spacing:-0.02em;">Banking Details</h2>
-                                <dl style="margin:0 0 20px;">
+                                <h2 class="admin-section-title">Banking Details</h2>
+                                <dl class="dl-flush-bottom">
                                     <div class="dl-row">
                                         <dt>Account Number</dt>
-                                        <dd class="font-id" style="font-family:monospace;">
+                                        <dd class="font-id id-mono">
                                             ${opsEscape(opsAccount(number))}
                                             ${number ? opsCopyBtn(number, 'Account number') : ''}
                                         </dd>
                                     </div>
                                     <div class="dl-row"><dt>Account Type</dt><dd>Digital Savings / INR</dd></div>
-                                    <div class="dl-row"><dt>Operating Balance</dt><dd class="font-amount" style="color:var(--primary, #2563EB); font-size:1.05rem;">${account && account.balance != null ? formatINR(account.balance) : formatINR(0)}</dd></div>
+                                    <div class="dl-row"><dt>Operating Balance</dt><dd class="font-amount id-balance-value">${account && account.balance != null ? formatINR(account.balance) : formatINR(0)}</dd></div>
                                     <div class="dl-row"><dt>Daily Limit</dt><dd class="font-amount">${account && account.withdrawalLimit != null ? formatINR(account.withdrawalLimit) : formatINR(0)}</dd></div>
                                     <div class="dl-row"><dt>Status</dt><dd>${opsStatusBadge(status)}</dd></div>
                                 </dl>
 
-                                <div style="display:flex; gap:12px; margin-top:20px; border-top:1px solid var(--border-light); padding-top:16px;">
-                                    <button type="button" class="btn-secondary" onclick="toggleTheme()" style="display:inline-flex; align-items:center; gap:6px;">
+                                <div class="id-actions-row">
+                                    <button type="button" class="btn-secondary id-toggle-btn" onclick="toggleTheme()">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                                         <span>Toggle Light/Dark Theme</span>
                                     </button>
-                                    <button type="button" class="btn-primary" style="background:#EF4444; border-color:#DC2626;" onclick="handleLogout()">
+                                    <button type="button" class="btn-primary id-danger-btn" onclick="handleLogout()">
                                         <span>Sign Out</span>
                                     </button>
                                 </div>

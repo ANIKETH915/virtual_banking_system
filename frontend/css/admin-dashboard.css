@@ -947,3 +947,168 @@ body.theme-dark .tx-card-mobile {
 .admin-mb-12 {
   margin: 0 0 12px;
 }
+
+/* ==========================================================================
+   VirtualBank Admin Identity & Accounts Refinement v1
+   ========================================================================== */
+
+.id-dossier-grid {
+  grid-template-columns: 340px 1fr;
+}
+
+.id-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid #A7F3D0;
+  border-radius: 100px;
+  color: #059669;
+  background: #ECFDF5;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.id-active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10B981;
+}
+
+.admin-section-title {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.dl-flush {
+  margin: 0;
+}
+
+.dl-flush-bottom {
+  margin: 0 0 20px;
+}
+
+.id-role-badge {
+  padding: 4px 9px;
+  border: 1px solid #BFDBFE;
+  border-radius: 8px;
+  color: #2563EB;
+  background: #EFF6FF;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.id-success-text {
+  color: var(--success, #10B981);
+}
+
+.id-capitalize {
+  text-transform: capitalize;
+}
+
+.id-mono {
+  font-family: monospace;
+}
+
+.id-balance-value {
+  color: var(--primary, #2563EB);
+  font-size: 1.05rem;
+}
+
+.id-actions-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+.id-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.id-danger-btn {
+  background: #EF4444;
+  border-color: #DC2626;
+}
+
+.admin-card-flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.admin-table-wrap-flush {
+  border: none;
+  border-radius: 0;
+}
+
+.admin-search-icon {
+  color: var(--muted);
+}
+
+.acc-amt-primary {
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.acc-amt-muted {
+  color: var(--muted);
+}
+
+.admin-view-link-sm {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.admin-mobile-list {
+  padding: 16px;
+}
+
+.admin-mobile-date {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.admin-mobile-name {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.admin-mobile-acc {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.admin-mobile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.admin-mobile-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.admin-mobile-balance {
+  color: var(--primary);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.admin-mobile-actions {
+  display: flex;
+  gap: 6px;
+}

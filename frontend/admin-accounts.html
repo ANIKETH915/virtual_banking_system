@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Accounts — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
-    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1010">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1010">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb1010">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb1010">
 </head>
 <body class="page-bank">
     <!-- Master Admin Shell -->
@@ -39,7 +39,7 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Total Accounts</span>
-                            <div class="quick-action-icon-box icon-box-blue" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-blue dashboard-stat-icon">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M15 10v11M12 3l9 7H3l9-7z"></path></svg>
                             </div>
                         </div>
@@ -49,27 +49,27 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Active Accounts</span>
-                            <div class="quick-action-icon-box icon-box-green" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-green dashboard-stat-icon">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value" id="stat-active-acc" style="color:var(--success, #10B981);">—</div>
+                        <div class="tx-stat-value admin-stat-value-success" id="stat-active-acc">—</div>
                     </div>
 
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Total Deposits Held</span>
-                            <div class="quick-action-icon-box icon-box-indigo" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-indigo dashboard-stat-icon">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"></path></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value font-amount" id="stat-total-bal" style="color:var(--primary, #2563EB);">—</div>
+                        <div class="tx-stat-value font-amount admin-stat-value-primary" id="stat-total-bal">—</div>
                     </div>
 
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Average Balance</span>
-                            <div class="quick-action-icon-box icon-box-amber" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-amber dashboard-stat-icon">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
                             </div>
                         </div>
@@ -80,7 +80,7 @@
                 <!-- Search & Filter Toolbar -->
                 <div class="admin-toolbar">
                     <div class="admin-search-box">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--muted);">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="admin-search-icon">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
@@ -94,7 +94,7 @@
                 </div>
 
                 <!-- Accounts Table Container -->
-                <div class="admin-card" style="padding:0; overflow:hidden;">
+                <div class="admin-card admin-card-flush">
                     <div id="reg-body"></div>
                 </div>
             </main>
@@ -102,8 +102,8 @@
     </div>
 
     <script src="js/env.js"></script>
-    <script src="js/banking-api-client.js?v=vb6"></script>
-    <script src="js/admin-operations.js?v=vb6"></script>
+    <script src="js/banking-api-client.js?v=vb1010"></script>
+    <script src="js/admin-operations.js?v=vb1010"></script>
     <script>
         requireAdmin();
         injectOpsShell('accounts');
@@ -133,7 +133,7 @@
                 return;
             }
             body.innerHTML = `
-                <div class="admin-table-wrap desk-only" style="border:none; border-radius:0;">
+                <div class="admin-table-wrap admin-table-wrap-flush desk-only">
                     <table class="admin-table">
                         <thead>
                             <tr>
@@ -143,44 +143,44 @@
                                 <th class="amt">Withdrawal Limit</th>
                                 <th>Status</th>
                                 <th>Opened Date</th>
-                                <th style="text-align:right;">Action</th>
+                                <th class="admin-col-right">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${rows.map((u) => `
                                 <tr>
-                                    <td class="font-id" style="font-family:monospace; font-weight:700;">
+                                    <td class="font-id id-mono">
                                         ${opsEscape(opsAccount(u.accountNumber))}
                                         ${opsCopyBtn(u.accountNumber, 'Account number')}
                                     </td>
                                     <td><strong>${opsEscape(u.username)}</strong></td>
-                                    <td class="amt font-amount" style="color:var(--primary); font-size:0.95rem;">${formatINR(u.balance)}</td>
-                                    <td class="amt font-amount" style="color:var(--muted);">${formatINR(u.withdrawalLimit)}</td>
+                                    <td class="amt font-amount acc-amt-primary">${formatINR(u.balance)}</td>
+                                    <td class="amt font-amount acc-amt-muted">${formatINR(u.withdrawalLimit)}</td>
                                     <td>${opsStatusBadge(u)}</td>
-                                    <td style="white-space:nowrap;">${opsEscape(opsDate(u.createdAt))}</td>
-                                    <td style="text-align:right; white-space:nowrap;">
-                                        <a class="btn-secondary" style="padding:4px 10px; font-size:0.75rem; text-decoration:none;" href="admin-directory.html?user=${encodeURIComponent(u.username)}" target="_self">View Dossier</a>
+                                    <td class="admin-nowrap">${opsEscape(opsDate(u.createdAt))}</td>
+                                    <td class="admin-col-right admin-nowrap">
+                                        <a class="btn-secondary admin-view-link-sm" href="admin-directory.html?user=${encodeURIComponent(u.username)}" target="_self">View Dossier</a>
                                     </td>
                                 </tr>`).join('')}
                         </tbody>
                     </table>
                 </div>
-                <div class="hand-only" style="padding:16px;">
+                <div class="hand-only admin-mobile-list">
                     ${rows.map((u) => `
-                        <article class="tx-card-mobile" style="background:var(--surface, #FFFFFF); border:1px solid var(--border, #E2E8F0); border-radius:14px; padding:16px; margin-bottom:12px;">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                                <span style="font-size:0.8rem; color:var(--muted);">${opsEscape(opsDate(u.createdAt))}</span>
+                        <article class="tx-card-mobile admin-cust-card-mobile">
+                            <div class="admin-card-mobile-head">
+                                <span class="admin-mobile-date">${opsEscape(opsDate(u.createdAt))}</span>
                                 ${opsStatusBadge(u)}
                             </div>
-                            <p style="font-size:1rem; font-weight:700; color:var(--text); margin:0 0 4px;">${opsEscape(u.username)}</p>
-                            <p style="font-family:monospace; font-size:0.85rem; color:var(--muted); margin:0 0 8px;">${opsEscape(opsAccount(u.accountNumber))}</p>
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                            <p class="admin-mobile-name">${opsEscape(u.username)}</p>
+                            <p class="admin-mobile-acc">${opsEscape(opsAccount(u.accountNumber))}</p>
+                            <div class="admin-mobile-foot">
                                 <div>
-                                    <span style="font-size:0.75rem; color:var(--muted); display:block;">Balance</span>
-                                    <span class="font-amount" style="font-size:1.1rem; font-weight:800; color:var(--primary);">${formatINR(u.balance)}</span>
+                                    <span class="admin-mobile-label">Balance</span>
+                                    <span class="font-amount admin-mobile-balance">${formatINR(u.balance)}</span>
                                 </div>
-                                <div style="display:flex; gap:6px;">
-                                    <a class="btn-secondary" style="padding:5px 12px; font-size:0.78rem; text-decoration:none;" href="admin-directory.html?user=${encodeURIComponent(u.username)}" target="_self">View Dossier</a>
+                                <div class="admin-mobile-actions">
+                                    <a class="btn-secondary admin-view-link-sm" href="admin-directory.html?user=${encodeURIComponent(u.username)}" target="_self">View Dossier</a>
                                 </div>
                             </div>
                         </article>`).join('')}
