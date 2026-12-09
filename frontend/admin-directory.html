@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customers Directory — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
-    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1020">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1020">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb1020">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb1020">
 </head>
 <body class="page-bank">
     <!-- Master Admin Shell -->
@@ -34,9 +34,9 @@
                             <h1 class="page-title">Customer Directory</h1>
                             <p class="page-subtitle">Search, inspect customer accounts, contact information and banking dossiers.</p>
                         </div>
-                        <div class="page-header-actions" style="margin-left:auto;">
-                            <a href="register.html" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:600;" target="_self">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <div class="page-header-actions admin-header-actions-end">
+                            <a href="register.html" class="btn-primary admin-onboard-btn" target="_self">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                                 <span>Onboard Customer</span>
                             </a>
                         </div>
@@ -45,11 +45,11 @@
                     <!-- Search & Filter Toolbar -->
                     <div class="admin-toolbar">
                         <div class="admin-search-box">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--muted);">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="admin-search-icon" aria-hidden="true">
                                 <circle cx="11" cy="11" r="8"></circle>
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                             </svg>
-                            <input type="search" id="dir-search" placeholder="Search customers by username, account, email, or phone…">
+                            <input type="search" id="dir-search" aria-label="Search customers" placeholder="Search customers by username, account, email, or phone…">
                         </div>
                         <div class="admin-chips" id="dir-chips" role="group" aria-label="Account status">
                             <button type="button" class="admin-chip-btn is-on" data-status="">All Customers</button>
@@ -59,7 +59,7 @@
                     </div>
 
                     <!-- Customer Directory Table -->
-                    <div class="admin-card" style="padding:0; overflow:hidden;">
+                    <div class="admin-card admin-card-flush">
                         <div id="dir-body"></div>
                     </div>
                 </div>
@@ -71,8 +71,8 @@
     </div>
 
     <script src="js/env.js"></script>
-    <script src="js/banking-api-client.js?v=vb6"></script>
-    <script src="js/admin-operations.js?v=vb6"></script>
+    <script src="js/banking-api-client.js?v=vb1020"></script>
+    <script src="js/admin-operations.js?v=vb1020"></script>
     <script>
         requireAdmin();
         injectOpsShell('directory');
@@ -105,7 +105,7 @@
                 return;
             }
             body.innerHTML = `
-                <div class="admin-table-wrap desk-only" style="border:none; border-radius:0;">
+                <div class="admin-table-wrap admin-table-wrap-flush desk-only">
                     <table class="admin-table">
                         <thead>
                             <tr>
@@ -115,36 +115,36 @@
                                 <th>Phone</th>
                                 <th>Status</th>
                                 <th>Joined Date</th>
-                                <th style="text-align:right;">Action</th>
+                                <th class="admin-col-right">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${rows.map((u) => `
-                                <tr data-open="${opsEscape(u.username)}" style="cursor:pointer;">
+                                <tr class="admin-row-clickable" data-open="${opsEscape(u.username)}">
                                     <td><strong>${opsEscape(u.username)}</strong></td>
-                                    <td class="font-id" style="font-family:monospace;">${opsHasAccount(u) ? opsEscape(opsAccount(u.accountNumber)) + opsCopyBtn(u.accountNumber, 'Account number') : '—'}</td>
-                                    <td style="color:var(--muted);">${opsEscape(u.email || '—')}</td>
-                                    <td style="color:var(--muted);">${opsEscape(u.phone || '—')}</td>
+                                    <td class="font-id id-mono">${opsHasAccount(u) ? opsEscape(opsAccount(u.accountNumber)) + opsCopyBtn(u.accountNumber, 'Account number') : '—'}</td>
+                                    <td class="admin-cell-muted">${opsEscape(u.email || '—')}</td>
+                                    <td class="admin-cell-muted">${opsEscape(u.phone || '—')}</td>
                                     <td>${opsStatusBadge(u)}</td>
-                                    <td style="white-space:nowrap;">${opsEscape(opsDate(u.createdAt))}</td>
-                                    <td style="text-align:right;">
-                                        <button type="button" class="btn-secondary" data-open="${opsEscape(u.username)}" style="padding:4px 10px; font-size:0.75rem;">View Profile</button>
+                                    <td class="admin-nowrap">${opsEscape(opsDate(u.createdAt))}</td>
+                                    <td class="admin-col-right">
+                                        <button type="button" class="btn-secondary admin-view-link-sm">View Profile</button>
                                     </td>
                                 </tr>`).join('')}
                         </tbody>
                     </table>
                 </div>
-                <div class="hand-only" style="padding:16px;">
+                <div class="hand-only admin-mobile-list">
                     ${rows.map((u) => `
-                        <article class="tx-card-mobile" data-open="${opsEscape(u.username)}" style="background:var(--surface, #FFFFFF); border:1px solid var(--border, #E2E8F0); border-radius:14px; padding:16px; margin-bottom:12px; cursor:pointer;">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                                <span style="font-size:0.8rem; color:var(--muted);">${opsEscape(opsDate(u.createdAt))}</span>
+                        <article class="tx-card-mobile admin-cust-card-mobile admin-card-clickable" data-open="${opsEscape(u.username)}">
+                            <div class="admin-card-mobile-head">
+                                <span class="admin-mobile-date">${opsEscape(opsDate(u.createdAt))}</span>
                                 ${opsStatusBadge(u)}
                             </div>
-                            <p style="font-size:1rem; font-weight:700; color:var(--text); margin:0 0 4px;">${opsEscape(u.username)}</p>
-                            <p style="font-family:monospace; font-size:0.85rem; color:var(--muted); margin:0 0 4px;">${opsHasAccount(u) ? opsEscape(opsAccount(u.accountNumber)) : 'No account yet'}</p>
-                            <p style="font-size:0.82rem; color:var(--muted); margin:0 0 10px;">${opsEscape(u.email || '—')}</p>
-                            <button type="button" class="btn-secondary" data-open="${opsEscape(u.username)}" style="padding:5px 12px; font-size:0.78rem;">View Profile</button>
+                            <p class="admin-mobile-name">${opsEscape(u.username)}</p>
+                            <p class="admin-mobile-acc">${opsHasAccount(u) ? opsEscape(opsAccount(u.accountNumber)) : 'No account yet'}</p>
+                            <p class="dir-mobile-email">${opsEscape(u.email || '—')}</p>
+                            <button type="button" class="btn-secondary admin-view-link-sm">View Profile</button>
                         </article>`).join('')}
                 </div>`;
 
@@ -177,10 +177,12 @@
                 if (cardRes && cardRes.data) userCard = cardRes.data;
             } catch (_) {}
 
+            const accountFrozen = String(u.status || '').toUpperCase() === 'FROZEN';
+
             detail.innerHTML = `
-                <div style="margin-bottom:20px;">
-                    <button type="button" class="btn-secondary" id="dir-back" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; font-size:0.85rem;">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <div class="dir-back-row">
+                    <button type="button" class="btn-secondary dir-back-btn" id="dir-back">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
                         <span>Back to Directory</span>
                     </button>
                 </div>
@@ -201,61 +203,53 @@
 
                     <div class="ops-spec">
                         <div class="admin-kicker">Account Information</div>
-                        <h2 style="font-size:1.3rem; margin:0 0 16px; color:var(--text); text-transform:none; letter-spacing:-0.02em;">Digital Savings Record</h2>
-                        
-                        <dl style="margin:0 0 20px;">
+                        <h2 class="admin-section-title">Digital Savings Record</h2>
+
+                        <dl class="dl-flush-bottom">
                             <div class="dl-row"><dt>Account Type</dt><dd>Digital Savings / INR</dd></div>
-                            <div class="dl-row"><dt>Available Balance</dt><dd class="font-amount" style="color:var(--primary); font-size:1.05rem;">${formatINR(u.balance)}</dd></div>
+                            <div class="dl-row"><dt>Available Balance</dt><dd class="font-amount id-balance-value">${formatINR(u.balance)}</dd></div>
                             <div class="dl-row"><dt>Daily Withdrawal Limit</dt><dd class="font-amount">${formatINR(u.withdrawalLimit)}</dd></div>
                             <div class="dl-row"><dt>Account Opened</dt><dd>${opsEscape(opsDate(u.createdAt))}</dd></div>
                             <div class="dl-row"><dt>Account Status</dt><dd>${opsStatusBadge(u)}</dd></div>
                         </dl>
-                        <div style="margin-top:16px; display:flex; gap:10px;">
-                            ${String(u.status || '').toUpperCase() === 'FROZEN' ? `
-                                <button type="button" class="btn-primary" onclick="setCustomerStatus('${opsEscape(u.username)}', 'ACTIVE')" style="padding:6px 14px; font-size:0.82rem; background:#10B981; border-color:#059669;">
-                                    Unfreeze Account
-                                </button>
+                        <div class="dir-action-row">
+                            ${accountFrozen ? `
+                                <button type="button" class="btn-primary dir-action-btn dir-action-unfreeze" data-status-action="ACTIVE">Unfreeze Account</button>
                             ` : `
-                                <button type="button" class="btn-secondary" onclick="setCustomerStatus('${opsEscape(u.username)}', 'FROZEN')" style="padding:6px 14px; font-size:0.82rem; color:#D97706; border-color:#FCD34D;">
-                                    Freeze Account
-                                </button>
+                                <button type="button" class="btn-secondary dir-action-btn dir-action-freeze-account" data-status-action="FROZEN">Freeze Account</button>
                             `}
                         </div>
 
-                        <div style="height:1px; background:var(--border-light); margin:20px 0;"></div>
+                        <div class="dir-divider"></div>
 
                         <div class="admin-kicker">Card Management</div>
-                        <h3 style="font-size:1.1rem; margin:0 0 14px; color:var(--text); text-transform:none; letter-spacing:-0.02em;">Virtual Debit Card</h3>
+                        <h3 class="admin-section-title admin-section-title-sm">Virtual Debit Card</h3>
                         ${userCard ? `
-                        <dl style="margin:0 0 20px;">
-                            <div class="dl-row"><dt>Card Number</dt><dd class="font-id" style="font-family:monospace; font-weight:700;">${opsEscape(userCard.maskedCardNumber || '•••• •••• •••• ••••')}</dd></div>
+                        <dl class="dl-flush-bottom">
+                            <div class="dl-row"><dt>Card Number</dt><dd class="font-id id-mono dir-mono-strong">${opsEscape(userCard.maskedCardNumber || '•••• •••• •••• ••••')}</dd></div>
                             <div class="dl-row"><dt>Cardholder</dt><dd>${opsEscape(userCard.cardHolderName || u.username)}</dd></div>
                             <div class="dl-row"><dt>Expiry Date</dt><dd>${opsEscape(userCard.expiryDate || '12/29')}</dd></div>
-                            <div class="dl-row"><dt>Card Status</dt><dd><span class="badge-status ${userCard.isFrozen ? 'badge-danger' : 'badge-active'}" style="font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:100px; background:${userCard.isFrozen ? '#FEF2F2' : '#ECFDF5'}; color:${userCard.isFrozen ? '#DC2626' : '#059669'}; border:1px solid ${userCard.isFrozen ? '#FECACA' : '#A7F3D0'};">${userCard.isFrozen ? 'FROZEN' : 'ACTIVE'}</span></dd></div>
+                            <div class="dl-row"><dt>Card Status</dt><dd><span class="dir-card-badge ${userCard.isFrozen ? 'dir-card-badge-frozen' : 'dir-card-badge-active'}">${userCard.isFrozen ? 'FROZEN' : 'ACTIVE'}</span></dd></div>
                         </dl>
-                        <div style="margin-top:16px; display:flex; gap:10px;">
+                        <div class="dir-action-row">
                             ${userCard.isFrozen ? `
-                                <button type="button" class="btn-primary" onclick="setCustomerCardFreeze('${opsEscape(u.username)}')" style="padding:6px 14px; font-size:0.82rem; background:#10B981; border-color:#059669;">
-                                    Unfreeze Card
-                                </button>
+                                <button type="button" class="btn-primary dir-action-btn dir-action-unfreeze" data-card-freeze="true">Unfreeze Card</button>
                             ` : `
-                                <button type="button" class="btn-secondary" onclick="setCustomerCardFreeze('${opsEscape(u.username)}')" style="padding:6px 14px; font-size:0.82rem; color:#DC2626; border-color:#FECACA;">
-                                    Freeze Card
-                                </button>
+                                <button type="button" class="btn-secondary dir-action-btn dir-action-freeze-card" data-card-freeze="true">Freeze Card</button>
                             `}
                         </div>
-                        ` : `<p style="color:var(--muted); font-size:0.85rem;">No card issued yet.</p>`}
+                        ` : `<p class="dir-empty-note">No card issued yet.</p>`}
                     </div>
                 </div>
 
                 <!-- Recent Activity Section -->
-                <section class="admin-card" style="margin-top:24px;">
+                <section class="admin-card dir-activity-card">
                     <div class="admin-card-head">
                         <h2>Recent Activity for ${opsEscape(u.username)}</h2>
-                        <span style="font-size:0.82rem; color:var(--muted);">${txs.length} recorded operations</span>
+                        <span class="dir-activity-count">${txs.length} recorded operations</span>
                     </div>
                     ${txs.length ? `
-                        <div class="admin-table-wrap desk-only" style="border:none; border-radius:0;">
+                        <div class="admin-table-wrap admin-table-wrap-flush desk-only">
                             <table class="admin-table">
                                 <thead>
                                     <tr>
@@ -269,10 +263,10 @@
                                 <tbody>
                                     ${txs.map((tx) => `
                                         <tr>
-                                            <td style="white-space:nowrap;">${opsEscape(opsDate(tx.createdAt))}</td>
-                                            <td class="font-id" style="font-family:monospace; font-weight:700;">${opsEscape(tx.transactionRef || '—')}</td>
+                                            <td class="admin-nowrap">${opsEscape(opsDate(tx.createdAt))}</td>
+                                            <td class="font-id id-mono dir-mono-strong">${opsEscape(tx.transactionRef || '—')}</td>
                                             <td>${opsTxBadge(tx)}</td>
-                                            <td style="color:var(--muted);">${opsEscape(tx.description || '—')}</td>
+                                            <td class="admin-cell-muted">${opsEscape(tx.description || '—')}</td>
                                             <td class="amt font-amount ${opsTxAmtClass(tx)}">${formatINR(Math.abs(tx.amount || 0))}</td>
                                         </tr>`).join('')}
                                 </tbody>
@@ -284,6 +278,12 @@
 
             bindOpsCopies(detail);
             document.getElementById('dir-back').addEventListener('click', closeDetails);
+            detail.querySelectorAll('[data-status-action]').forEach((btn) => {
+                btn.addEventListener('click', () => setCustomerStatus(u.username, btn.getAttribute('data-status-action')));
+            });
+            detail.querySelectorAll('[data-card-freeze]').forEach((btn) => {
+                btn.addEventListener('click', () => setCustomerCardFreeze(u.username));
+            });
             window.scrollTo(0, 0);
         }
 

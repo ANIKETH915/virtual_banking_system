@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transactions Ledger — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb600">
-    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb600">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1020">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1020">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb1020">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb1020">
 </head>
 <body class="page-bank">
     <!-- Master Admin Shell -->
@@ -30,7 +30,7 @@
                     <div class="page-header-text">
                         <div class="admin-kicker">Activity Monitor</div>
                         <h1 class="page-title">Transactions Ledger</h1>
-                        <p class="page-subtitle">Real-time surveillance of deposits, withdrawals, and peer-to-peer transfers across all customer accounts.</p>
+                        <p class="page-subtitle">Deposits, withdrawals and peer-to-peer transfers across all customer accounts.</p>
                     </div>
                 </div>
 
@@ -39,7 +39,7 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Total Transactions</span>
-                            <div class="quick-action-icon-box icon-box-blue" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-blue dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"></path><path d="M3 6h18"></path><path d="m7 22-4-4 4-4"></path><path d="M21 18H3"></path></svg>
                             </div>
                         </div>
@@ -49,42 +49,42 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Deposits Volume</span>
-                            <div class="quick-action-icon-box icon-box-green" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-green dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value font-amount" id="stat-dep-vol" style="color:var(--success, #10B981);">—</div>
+                        <div class="tx-stat-value font-amount admin-stat-value-success" id="stat-dep-vol">—</div>
                     </div>
 
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Withdrawals Volume</span>
-                            <div class="quick-action-icon-box icon-box-amber" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-amber dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 14 12 9 7 14"></polyline><line x1="12" y1="9" x2="12" y2="21"></line></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value font-amount" id="stat-with-vol" style="color:var(--danger, #EF4444);">—</div>
+                        <div class="tx-stat-value font-amount admin-stat-value-danger" id="stat-with-vol">—</div>
                     </div>
 
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Transfers Volume</span>
-                            <div class="quick-action-icon-box icon-box-indigo" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-indigo dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value font-amount" id="stat-xfer-vol" style="color:var(--primary, #2563EB);">—</div>
+                        <div class="tx-stat-value font-amount admin-stat-value-primary" id="stat-xfer-vol">—</div>
                     </div>
                 </section>
 
                 <!-- Search & Filter Toolbar -->
                 <div class="admin-toolbar">
                     <div class="admin-search-box">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--muted);">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="admin-search-icon" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="search" id="tx-search" placeholder="Search by reference ID, customer username, or description…">
+                        <input type="search" id="tx-search" aria-label="Search transactions" placeholder="Search by reference ID, customer username, or description…">
                     </div>
                     <div class="admin-chips" id="tx-chips" role="group" aria-label="Transaction type">
                         <button type="button" class="admin-chip-btn is-on" data-type="">All Activity</button>
@@ -95,7 +95,7 @@
                 </div>
 
                 <!-- Transactions Table Container -->
-                <div class="admin-card" style="padding:0; overflow:hidden;">
+                <div class="admin-card admin-card-flush">
                     <div id="tx-body"></div>
                 </div>
             </main>
@@ -103,8 +103,8 @@
     </div>
 
     <script src="js/env.js"></script>
-    <script src="js/banking-api-client.js?v=vb6"></script>
-    <script src="js/admin-operations.js?v=vb6"></script>
+    <script src="js/banking-api-client.js?v=vb1020"></script>
+    <script src="js/admin-operations.js?v=vb1020"></script>
     <script>
         requireAdmin();
         injectOpsShell('transactions');
@@ -135,22 +135,22 @@
                 return;
             }
             body.innerHTML = `
-                <div class="admin-table-wrap desk-only" style="border:none; border-radius:0;">
+                <div class="admin-table-wrap admin-table-wrap-flush desk-only">
                     <table class="admin-table">
                         <thead>
-                                <tr>
-                                    <th>Date &amp; Time</th>
-                                    <th>Reference ID</th>
-                                    <th>Customer / Operation</th>
-                                    <th>Type</th>
-                                    <th class="amt">Amount</th>
-                                    <th>Status</th>
-                                </tr>
+                            <tr>
+                                <th>Date &amp; Time</th>
+                                <th>Reference ID</th>
+                                <th>Customer / Operation</th>
+                                <th>Type</th>
+                                <th class="amt">Amount</th>
+                                <th>Status</th>
+                            </tr>
                         </thead>
                         <tbody>${rows.map(opsTxRow).join('')}</tbody>
                     </table>
                 </div>
-                <div class="hand-only" style="padding:16px;">${rows.map(opsTxCard).join('')}</div>`;
+                <div class="hand-only admin-mobile-list">${rows.map(opsTxCard).join('')}</div>`;
         }
 
         async function loadLedger() {
@@ -158,7 +158,7 @@
             body.innerHTML = opsSkeletonRows(6);
             try {
                 ledger = await fetchOpsTransactions();
-                
+
                 // Calculate activity metrics
                 let depVol = 0;
                 let withVol = 0;
