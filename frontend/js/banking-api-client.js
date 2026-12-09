@@ -845,6 +845,12 @@ function toggleUserDropdown(e) {
     if (notifPop) notifPop.classList.add('hidden');
 }
 
+function escapeUiText(value) {
+    const element = document.createElement('div');
+    element.textContent = String(value == null ? '' : value);
+    return element.innerHTML;
+}
+
 // Global Search Engine
 let searchDebounceTimer = null;
 function handleGlobalSearchInput(query) {
@@ -883,31 +889,38 @@ function handleGlobalSearchInput(query) {
 
             // Account section
             if (hasAcc) {
+                const safeAccountNumber = escapeUiText(data.account.accountNumber);
+                const safeAccountStatus = escapeUiText(data.account.status);
+                const accountBalance = Number(data.account.balance || 0);
+
                 html += `
-                    <div style="padding:8px 12px 4px 12px; font-size:11px; font-weight:700; color:var(--vb-text-muted); text-transform:uppercase; letter-spacing:0.5px;">Account</div>
-                    <a href="account.html" target="_self" class="user-dropdown-item" style="display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <div style="font-weight:700; color:var(--vb-text-navy); font-size:13px;">${data.account.accountNumber}</div>
-                            <span style="font-size:11px; color:var(--vb-text-muted);">Savings · Status: ${data.account.status}</span>
+                    <div class="shell-search-section-label">Account</div>
+                    <a href="account.html" target="_self" class="user-dropdown-item shell-search-item">
+                        <div class="shell-search-copy">
+                            <div class="shell-search-title">${safeAccountNumber}</div>
+                            <span class="shell-search-meta">Savings · Status: ${safeAccountStatus}</span>
                         </div>
-                        <div style="font-weight:700; color:var(--vb-text-navy); font-size:13px;">₹${Number(data.account.balance || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
+                        <div class="shell-search-amount">₹${accountBalance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
                     </a>
                 `;
             }
 
             // Cards section
             if (hasCards) {
-                html += `
-                    <div style="padding:8px 12px 4px 12px; font-size:11px; font-weight:700; color:var(--vb-text-muted); text-transform:uppercase; letter-spacing:0.5px;">Cards</div>
-                `;
+                html += '<div class="shell-search-section-label">Cards</div>';
+
                 data.cards.forEach(c => {
+                    const safeMaskedNumber = escapeUiText(c.maskedCardNumber);
+                    const safeHolderName = escapeUiText(c.cardHolderName);
+                    const frozen = Boolean(c.isFrozen);
+
                     html += `
-                        <a href="cards.html" target="_self" class="user-dropdown-item" style="display:flex; justify-content:space-between; align-items:center;">
-                            <div>
-                                <div style="font-weight:700; color:var(--vb-text-navy); font-size:13px;">${c.maskedCardNumber}</div>
-                                <span style="font-size:11px; color:var(--vb-text-muted);">${c.cardHolderName} · ${c.isFrozen ? 'BLOCKED' : 'ACTIVE'}</span>
+                        <a href="cards.html" target="_self" class="user-dropdown-item shell-search-item">
+                            <div class="shell-search-copy">
+                                <div class="shell-search-title">${safeMaskedNumber}</div>
+                                <span class="shell-search-meta">${safeHolderName} · ${frozen ? 'BLOCKED' : 'ACTIVE'}</span>
                             </div>
-                            <span class="active-badge-pill" style="font-size:10px; padding:2px 8px;">${c.isFrozen ? 'Frozen' : 'Active'}</span>
+                            <span class="active-badge-pill shell-search-badge ${frozen ? 'shell-search-badge-frozen' : ''}">${frozen ? 'Frozen' : 'Active'}</span>
                         </a>
                     `;
                 });
@@ -915,20 +928,29 @@ function handleGlobalSearchInput(query) {
 
             // Transactions section
             if (hasTx) {
-                html += `
-                    <div style="padding:8px 12px 4px 12px; font-size:11px; font-weight:700; color:var(--vb-text-muted); text-transform:uppercase; letter-spacing:0.5px;">Transactions</div>
-                `;
+                html += '<div class="shell-search-section-label">Transactions</div>';
+
                 data.transactions.forEach(t => {
-                    const isCredit = Number(t.amount) > 0;
+                    const amount = Number(t.amount) || 0;
+                    const isCredit = amount > 0;
                     const sign = isCredit ? '+' : '-';
-                    const color = isCredit ? 'var(--vb-success)' : 'var(--vb-text-navy)';
+                    const safeDescription = escapeUiText(t.description || t.type);
+                    const safeReference = escapeUiText(t.transactionRef);
+                    const createdAt = new Date(t.createdAt);
+                    const dateText = Number.isNaN(createdAt.getTime())
+                        ? '—'
+                        : createdAt.toLocaleDateString('en-IN', {
+                            day: '2-digit',
+                            month: 'short'
+                        });
+
                     html += `
-                        <a href="passbook.html" target="_self" class="user-dropdown-item" style="display:flex; justify-content:space-between; align-items:center;">
-                            <div>
-                                <div style="font-weight:600; color:var(--vb-text-navy); font-size:13px;">${t.description || t.type}</div>
-                                <span style="font-size:11px; color:var(--vb-text-muted);">${t.transactionRef} · ${new Date(t.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}</span>
+                        <a href="passbook.html" target="_self" class="user-dropdown-item shell-search-item">
+                            <div class="shell-search-copy">
+                                <div class="shell-search-title shell-search-title-regular">${safeDescription}</div>
+                                <span class="shell-search-meta">${safeReference} · ${dateText}</span>
                             </div>
-                            <div style="font-weight:700; color:${color}; font-size:13px;">${sign}₹${Math.abs(t.amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
+                            <div class="shell-search-amount ${isCredit ? 'shell-search-amount-credit' : ''}">${sign}₹${Math.abs(amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
                         </a>
                     `;
                 });
@@ -936,7 +958,9 @@ function handleGlobalSearchInput(query) {
 
             if (resultsContainer) resultsContainer.innerHTML = html;
         } catch (err) {
-            if (resultsContainer) resultsContainer.innerHTML = '<div style="padding:16px; text-align:center; font-size:13px; color:var(--vb-danger);">Search unavailable.</div>';
+            if (resultsContainer) {
+                resultsContainer.innerHTML = '<div class="shell-dropdown-state shell-dropdown-state-error" role="alert">Search unavailable.</div>';
+            }
         }
     }, 280);
 }
@@ -985,36 +1009,70 @@ async function toggleNotificationsMenu(e) {
 async function loadNotificationsList() {
     const listContainer = document.getElementById('notifications-list-container');
     if (!listContainer) return;
-    listContainer.innerHTML = '<div style="padding:20px; text-align:center; font-size:13px; color:var(--vb-text-muted);">Loading alerts…</div>';
+
+    listContainer.innerHTML = '<div class="shell-dropdown-state">Loading alerts…</div>';
 
     try {
         const res = await apiFetch('/notifications');
-        if (res.success && res.data && Array.isArray(res.data.notifications)) {
-            const list = res.data.notifications;
-            if (list.length === 0) {
-                listContainer.innerHTML = '<div style="padding:24px 16px; text-align:center; font-size:13px; color:var(--vb-text-muted);">You are completely up to date. No new alerts.</div>';
-                return;
-            }
 
-            listContainer.innerHTML = list.map(n => {
-                const dateStr = new Date(n.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-                const unreadBg = !n.isRead ? 'background:rgba(37, 99, 235, 0.05);' : '';
-                const unreadDot = !n.isRead ? '<span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#2563EB; margin-left:6px;"></span>' : '';
-                const safeTitle = (n.title || '').replace(/'/g, "\\'");
-                const safeMsg = (n.message || '').replace(/'/g, "\\'");
-                return `
-                    <div onclick="handleNotificationItemClick(${n.id}, '${safeTitle}', '${safeMsg}')" style="padding:12px 16px; border-bottom:1px solid var(--vb-border-light); cursor:pointer; transition:background-color 0.15s; ${unreadBg}">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                            <strong style="font-size:13px; color:var(--vb-text-navy);">${n.title}${unreadDot}</strong>
-                            <span style="font-size:11px; color:var(--vb-text-muted);">${dateStr}</span>
-                        </div>
-                        <p style="font-size:12px; color:var(--vb-text-muted); margin:0; line-height:1.4;">${n.message}</p>
-                    </div>
-                `;
-            }).join('');
+        if (!res.success || !res.data || !Array.isArray(res.data.notifications)) {
+            listContainer.innerHTML = '<div class="shell-dropdown-state shell-dropdown-state-error" role="alert">Failed to load notifications.</div>';
+            return;
         }
+
+        const list = res.data.notifications;
+
+        if (list.length === 0) {
+            listContainer.innerHTML = '<div class="shell-dropdown-state shell-dropdown-state-empty">You are up to date. No new alerts.</div>';
+            return;
+        }
+
+        listContainer.innerHTML = list.map((notification, index) => {
+            const createdAt = new Date(notification.createdAt);
+            const dateText = Number.isNaN(createdAt.getTime())
+                ? '—'
+                : createdAt.toLocaleDateString('en-IN', {
+                    day: '2-digit',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+            const safeTitle = escapeUiText(notification.title);
+            const safeMessage = escapeUiText(notification.message);
+            const safeDate = escapeUiText(dateText);
+            const unreadClass = notification.isRead ? '' : ' is-unread';
+            const unreadDot = notification.isRead
+                ? ''
+                : '<span class="shell-notification-unread-dot" aria-label="Unread"></span>';
+
+            return `
+                <button type="button" class="shell-notification-item${unreadClass}" data-notification-index="${index}">
+                    <span class="shell-notification-head">
+                        <strong class="shell-notification-title">${safeTitle}${unreadDot}</strong>
+                        <span class="shell-notification-date">${safeDate}</span>
+                    </span>
+                    <span class="shell-notification-message">${safeMessage}</span>
+                </button>
+            `;
+        }).join('');
+
+        listContainer.querySelectorAll('[data-notification-index]').forEach(button => {
+            button.addEventListener('click', () => {
+                const index = Number(button.dataset.notificationIndex);
+                const notification = list[index];
+
+                if (!notification) return;
+
+                handleNotificationItemClick(
+                    notification.id,
+                    String(notification.title || ''),
+                    String(notification.message || '')
+                );
+            });
+        });
     } catch (_) {
-        listContainer.innerHTML = '<div style="padding:20px; text-align:center; font-size:13px; color:var(--vb-danger);">Failed to load notifications.</div>';
+        listContainer.innerHTML = '<div class="shell-dropdown-state shell-dropdown-state-error" role="alert">Failed to load notifications.</div>';
     }
 }
 
