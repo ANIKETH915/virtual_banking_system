@@ -81,13 +81,6 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- ByteBuddy for Java reflection mocking -->
-        <dependency>
-            <groupId>net.bytebuddy</groupId>
-            <artifactId>byte-buddy</artifactId>
-            <version>${byte-buddy.version}</version>
-        </dependency>
-
         <!-- Spring Boot Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

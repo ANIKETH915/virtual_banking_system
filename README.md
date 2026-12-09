@@ -70,7 +70,6 @@ javamainprokject/
     │   └── resources/
     │       ├── application.yml (Master configuration with environment variable overrides)
     │       ├── application-postgresql.yml (Production profile)
-    │       ├── schema-postgresql.sql (Database schema & performance indexes)
     │       └── static/
     │           ├── *.html (Customer portal, Admin console, Auth, PIN setup)
     │           ├── css/ (styles, bank, customer-pages, admin, landing, auth, pin)
