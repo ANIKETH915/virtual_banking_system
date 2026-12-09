@@ -4854,3 +4854,107 @@ body.theme-dark .profile-theme-icon-system {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   VirtualBank Passbook Refinement v1
+   ========================================================================== */
+
+.vb-no-scroll {
+  overflow: hidden;
+}
+
+.tx-col-right {
+  text-align: right;
+}
+
+.tx-skeleton-cell {
+  padding: 32px;
+  text-align: center;
+}
+
+.tx-skeleton-bar {
+  width: 80%;
+  height: 32px;
+  margin: 0 auto;
+}
+
+.tx-error-cell {
+  padding: 24px;
+  color: var(--vb-danger);
+  font-weight: 600;
+  text-align: center;
+}
+
+.tx-type-muted {
+  color: var(--vb-text-muted);
+  font-size: 13px;
+}
+
+.tx-net-negative {
+  color: var(--vb-danger);
+}
+
+.tx-row[tabindex] {
+  cursor: pointer;
+}
+
+.tx-row[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--vb-primary);
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.drawer-kicker {
+  color: var(--vb-primary);
+}
+
+.drawer-title {
+  margin: 0 0 16px;
+  color: var(--vb-text-navy);
+  font-size: 1.4rem;
+}
+
+.drawer-amount-box {
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid var(--vb-border);
+  border-radius: var(--vb-radius-md);
+  background: var(--vb-surface-secondary);
+  text-align: center;
+}
+
+.drawer-amount {
+  margin-top: 4px;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.drawer-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.drawer-balance {
+  font-size: 1rem;
+}
+
+.drawer-close-wide {
+  width: 100%;
+  justify-content: center;
+}
+
+#modal-tx-ref,
+#modal-tx-desc {
+  overflow-wrap: anywhere;
+  text-align: right;
+}

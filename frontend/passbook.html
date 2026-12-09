@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transaction History — VirtualBank</title>
-    <link rel="stylesheet" href="css/banking-theme.css?v=vb600">
-    <link rel="stylesheet" href="css/banking-layout.css?v=vb600">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb810">
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb960">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb960">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb960">
 </head>
 <body class="page-bank">
     <div class="dashboard-shell">
@@ -16,7 +16,7 @@
             <div id="shell-header"></div>
 
             <main id="main-content" class="dashboard-page">
-                
+
                 <!-- Page Header Component -->
                 <div class="page-header-row">
                     <div class="page-header-text">
@@ -24,16 +24,16 @@
                         <p class="page-subtitle">Track and manage all your VirtualBank transactions.</p>
                     </div>
                     <div class="page-header-actions">
-                        <a href="dashboard.html" target="_self" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <a href="dashboard.html" target="_self" class="btn-secondary account-back-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                             <span>Back to Dashboard</span>
                         </a>
                         <button type="button" class="btn-secondary" onclick="exportToCsv()">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                             <span>Export</span>
                         </button>
                         <button type="button" class="btn-secondary" onclick="document.getElementById('search-input').focus()">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
                             <span>Filter</span>
                         </button>
                     </div>
@@ -44,7 +44,7 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Total Transactions</span>
-                            <div class="quick-action-icon-box icon-box-blue" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-blue dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
                             </div>
                         </div>
@@ -54,17 +54,17 @@
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Money Received</span>
-                            <div class="quick-action-icon-box icon-box-green" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-green dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value" id="stat-money-received" style="color: var(--vb-success);">₹0.00</div>
+                        <div class="tx-stat-value dashboard-stat-positive" id="stat-money-received">₹0.00</div>
                     </div>
 
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
                             <span class="tx-stat-label">Money Sent</span>
-                            <div class="quick-action-icon-box icon-box-indigo" style="width:34px; height:34px;">
+                            <div class="quick-action-icon-box icon-box-indigo dashboard-stat-icon" aria-hidden="true">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 14 12 9 7 14"></polyline><line x1="12" y1="9" x2="12" y2="21"></line></svg>
                             </div>
                         </div>
@@ -73,30 +73,30 @@
 
                     <div class="tx-stat-card">
                         <div class="tx-stat-top">
-                            <span class="tx-stat-label">Total Spent</span>
-                            <div class="quick-action-icon-box icon-box-amber" style="width:34px; height:34px;">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                            <span class="tx-stat-label">Net Flow</span>
+                            <div class="quick-action-icon-box icon-box-amber dashboard-stat-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
                             </div>
                         </div>
-                        <div class="tx-stat-value" id="stat-total-spent">₹0.00</div>
+                        <div class="tx-stat-value" id="stat-net-flow">₹0.00</div>
                     </div>
                 </section>
 
                 <!-- Transaction Toolbar -->
                 <div class="tx-toolbar-container">
                     <div class="tx-search-wrapper">
-                        <svg class="tx-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <svg class="tx-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="search" id="search-input" class="tx-search-input" placeholder="Search transactions..." onkeyup="debounceSearch()">
+                        <input type="search" id="search-input" class="tx-search-input" placeholder="Search transactions..." aria-label="Search transactions" onkeyup="debounceSearch()">
                     </div>
 
-                    <div class="tx-filter-pills" role="tablist">
-                        <button type="button" class="filter-pill-btn is-active" data-filter="" onclick="setFilter('')">All</button>
-                        <button type="button" class="filter-pill-btn" data-filter="IN" onclick="setFilter('IN')">Money In</button>
-                        <button type="button" class="filter-pill-btn" data-filter="OUT" onclick="setFilter('OUT')">Money Out</button>
-                        <button type="button" class="filter-pill-btn" data-filter="TRANSFER" onclick="setFilter('TRANSFER')">Transfers</button>
+                    <div class="tx-filter-pills" role="group" aria-label="Filter transactions">
+                        <button type="button" class="filter-pill-btn is-active" aria-pressed="true" data-filter="" onclick="setFilter('')">All</button>
+                        <button type="button" class="filter-pill-btn" aria-pressed="false" data-filter="IN" onclick="setFilter('IN')">Money In</button>
+                        <button type="button" class="filter-pill-btn" aria-pressed="false" data-filter="OUT" onclick="setFilter('OUT')">Money Out</button>
+                        <button type="button" class="filter-pill-btn" aria-pressed="false" data-filter="TRANSFER" onclick="setFilter('TRANSFER')">Transfers</button>
                     </div>
                 </div>
 
@@ -109,22 +109,22 @@
                                 <th>DESCRIPTION</th>
                                 <th>TYPE</th>
                                 <th>STATUS</th>
-                                <th style="text-align: right;">AMOUNT</th>
+                                <th class="tx-col-right">AMOUNT</th>
                             </tr>
                         </thead>
                         <tbody id="passbook-body">
                             <!-- Populated dynamically via JavaScript -->
                             <tr>
-                                <td colspan="5" style="text-align:center; padding: 32px;">
-                                    <div class="skeleton" style="height: 32px; width: 80%; margin: 0 auto;"></div>
+                                <td colspan="5" class="tx-skeleton-cell">
+                                    <div class="skeleton tx-skeleton-bar"></div>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
 
-                    <!-- Beautiful Empty State Container (Hidden by default) -->
+                    <!-- Empty State (hidden by default) -->
                     <div id="empty-state" class="empty-state-card hidden">
-                        <div class="empty-state-icon">
+                        <div class="empty-state-icon" aria-hidden="true">
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                 <polyline points="14 2 14 8 20 8"></polyline>
@@ -146,38 +146,55 @@
 
     <!-- Transaction Details Slide-out Drawer -->
     <div id="side-drawer-backdrop" class="bk-side-bg" hidden onclick="closeTxDrawer()"></div>
-    <aside id="tx-drawer" class="bk-side" hidden aria-hidden="true" aria-label="Transaction Detail View">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
-            <span class="spec-label" style="color: var(--vb-primary);">TRANSACTION RECEIPT</span>
-            <button type="button" class="bk-side-x" onclick="closeTxDrawer()" aria-label="Close details">✕</button>
+    <aside id="tx-drawer" class="bk-side" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-tx-type">
+        <div class="drawer-head">
+            <span class="spec-label drawer-kicker">TRANSACTION RECEIPT</span>
+            <button type="button" id="drawer-close-btn" class="bk-side-x" onclick="closeTxDrawer()" aria-label="Close details">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
         </div>
 
-        <h2 id="modal-tx-type" style="margin: 0 0 16px; font-size: 1.4rem; color: var(--vb-text-navy);">—</h2>
+        <h2 id="modal-tx-type" class="drawer-title">—</h2>
 
-        <div style="background: #F8FAFC; border: 1px solid var(--vb-border); border-radius: var(--vb-radius-md); padding: 18px; margin-bottom: 24px; text-align: center;">
+        <div class="drawer-amount-box">
             <span class="spec-label">Amount</span>
-            <div id="modal-tx-amount" class="font-amount" style="font-size: 28px; margin-top: 4px;">—</div>
+            <div id="modal-tx-amount" class="font-amount drawer-amount">—</div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom: 28px;">
+        <div class="drawer-detail-list">
             <div class="dl-row"><dt>Reference</dt><dd id="modal-tx-ref" class="font-id">—</dd></div>
             <div class="dl-row"><dt>Date</dt><dd id="modal-tx-date">—</dd></div>
             <div class="dl-row"><dt>Description</dt><dd id="modal-tx-desc">—</dd></div>
-            <div class="dl-row"><dt>Balance After</dt><dd id="modal-tx-balance" class="font-amount" style="font-size:1rem;">—</dd></div>
-            <div class="dl-row"><dt>Status</dt><dd><span class="tx-badge badge-completed">Completed ✓</span></dd></div>
+            <div class="dl-row"><dt>Balance After</dt><dd id="modal-tx-balance" class="font-amount drawer-balance">—</dd></div>
+            <div class="dl-row"><dt>Status</dt><dd><span class="tx-badge badge-completed">Completed</span></dd></div>
         </div>
 
-        <button type="button" class="btn-secondary" style="width:100%;" onclick="closeTxDrawer()">Close</button>
+        <button type="button" class="btn-secondary drawer-close-wide" onclick="closeTxDrawer()">Close</button>
     </aside>
 
     <script src="js/env.js"></script>
-    <script src="js/banking-api-client.js?v=vb850"></script>
+    <script src="js/banking-api-client.js?v=vb960"></script>
     <script>
         requireCustomer();
         injectAppShell('passbook');
 
         let allTransactions = [];
         let currentFilter = '';
+        let drawerReturnFocus = null;
+
+        // Transaction text can come from another customer (transfer notes), so it must be escaped before innerHTML.
+        function escapePassbookText(value) {
+            const el = document.createElement('div');
+            el.textContent = String(value == null ? '' : value);
+            return el.innerHTML;
+        }
+
+        // Prevents spreadsheet formula execution when the CSV is opened in Excel or Sheets.
+        function csvSafe(value) {
+            let text = String(value == null ? '' : value);
+            if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+            return '"' + text.replace(/"/g, '""') + '"';
+        }
 
         function fmtDate(iso) {
             const d = new Date(iso);
@@ -188,7 +205,9 @@
         function setFilter(value) {
             currentFilter = value;
             document.querySelectorAll('.filter-pill-btn').forEach(btn => {
-                btn.classList.toggle('is-active', btn.dataset.filter === value);
+                const selected = btn.dataset.filter === value;
+                btn.classList.toggle('is-active', selected);
+                btn.setAttribute('aria-pressed', String(selected));
             });
             renderPassbookRows();
         }
@@ -203,19 +222,22 @@
             document.getElementById('modal-tx-type').textContent = typeLabel(tx.type);
             document.getElementById('modal-tx-desc').textContent = tx.description || '—';
             document.getElementById('modal-tx-date').textContent = new Date(tx.createdAt).toLocaleString('en-IN');
-            
+
             const amt = document.getElementById('modal-tx-amount');
             amt.textContent = formatINRSigned(tx.amount);
-            amt.className = 'font-amount ' + cls;
+            amt.className = 'font-amount drawer-amount ' + cls;
             document.getElementById('modal-tx-balance').textContent = formatINR(tx.balance);
 
             const panel = document.getElementById('tx-drawer');
             const bg = document.getElementById('side-drawer-backdrop');
+            drawerReturnFocus = document.activeElement;
             panel.hidden = false;
             bg.hidden = false;
             requestAnimationFrame(() => panel.classList.add('is-open'));
             panel.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
+            document.body.classList.add('vb-no-scroll');
+            const closeBtn = document.getElementById('drawer-close-btn');
+            if (closeBtn) closeBtn.focus();
         }
 
         function closeTxDrawer() {
@@ -224,11 +246,22 @@
             panel.classList.remove('is-open');
             bg.hidden = true;
             panel.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
+            document.body.classList.remove('vb-no-scroll');
             setTimeout(() => { panel.hidden = true; }, 220);
+            if (drawerReturnFocus && typeof drawerReturnFocus.focus === 'function') {
+                drawerReturnFocus.focus();
+            }
+            drawerReturnFocus = null;
         }
 
         window.closeTxDrawer = closeTxDrawer;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const panel = document.getElementById('tx-drawer');
+                if (panel && !panel.hidden) closeTxDrawer();
+            }
+        });
 
         let searchTimeout;
         function debounceSearch() {
@@ -239,7 +272,7 @@
         function calculateSummaryMetrics(rows) {
             let received = 0;
             let sent = 0;
-            let count = rows.length;
+            const count = rows.length;
 
             rows.forEach(t => {
                 const amt = Number(t.amount) || 0;
@@ -247,10 +280,15 @@
                 else sent += Math.abs(amt);
             });
 
+            const net = received - sent;
+            const netEl = document.getElementById('stat-net-flow');
+
             document.getElementById('stat-total-count').textContent = count;
             document.getElementById('stat-money-received').textContent = '+' + formatINR(received);
             document.getElementById('stat-money-sent').textContent = '-' + formatINR(sent);
-            document.getElementById('stat-total-spent').textContent = formatINR(sent);
+            netEl.textContent = (net >= 0 ? '+' : '-') + formatINR(Math.abs(net));
+            netEl.classList.toggle('dashboard-stat-positive', net > 0);
+            netEl.classList.toggle('tx-net-negative', net < 0);
         }
 
         function renderPassbookRows() {
@@ -261,7 +299,6 @@
 
             let filtered = allTransactions.slice();
 
-            // Filter by Tab
             if (currentFilter === 'IN') {
                 filtered = filtered.filter(t => Number(t.amount) > 0);
             } else if (currentFilter === 'OUT') {
@@ -270,9 +307,8 @@
                 filtered = filtered.filter(t => String(t.type || '').includes('TRANSFER'));
             }
 
-            // Filter by Search Query
             if (query) {
-                filtered = filtered.filter(t => 
+                filtered = filtered.filter(t =>
                     (t.description && t.description.toLowerCase().includes(query)) ||
                     (t.transactionRef && t.transactionRef.toLowerCase().includes(query)) ||
                     (t.type && t.type.toLowerCase().includes(query))
@@ -293,16 +329,18 @@
                 const isCredit = Number(tx.amount) > 0;
                 const amtClass = isCredit ? 'amt-received' : 'amt-spent';
                 const signedAmt = (isCredit ? '+' : '-') + formatINR(Math.abs(tx.amount));
-                const statusBadge = `<span class="tx-badge badge-completed">Completed</span>`;
+                const statusBadge = '<span class="tx-badge badge-completed">Completed</span>';
                 const displayType = isCredit ? 'Money In' : 'Money Out';
+                const safeDescription = escapePassbookText(tx.description || typeLabel(tx.type));
+                const txId = Number(tx.id);
 
                 return `
-                    <tr class="tx-row" onclick="openTxDrawer(${tx.id})">
+                    <tr class="tx-row" tabindex="0" role="button" aria-label="View transaction details" onclick="openTxDrawer(${txId})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTxDrawer(${txId});}">
                         <td data-label="Date">${fmtDate(tx.createdAt)}</td>
-                        <td data-label="Description"><strong>${tx.description || typeLabel(tx.type)}</strong></td>
-                        <td data-label="Type"><span style="color:var(--vb-text-muted); font-size:13px;">${displayType}</span></td>
+                        <td data-label="Description"><strong>${safeDescription}</strong></td>
+                        <td data-label="Type"><span class="tx-type-muted">${displayType}</span></td>
                         <td data-label="Status">${statusBadge}</td>
-                        <td data-label="Amount" style="text-align: right;" class="${amtClass}">${signedAmt}</td>
+                        <td data-label="Amount" class="tx-col-right ${amtClass}">${signedAmt}</td>
                     </tr>
                 `;
             }).join('');
@@ -318,7 +356,7 @@
             } catch (err) {
                 showToast('Unable to load transactions.', 'error');
                 const body = document.getElementById('passbook-body');
-                body.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:#DC2626;">Error retrieving transactions.</td></tr>`;
+                body.innerHTML = '<tr><td colspan="5" class="tx-error-cell" role="alert">Error retrieving transactions.</td></tr>';
             }
         }
 
@@ -329,7 +367,14 @@
             }
             let csv = 'Transaction ID,Date,Description,Type,Amount,Balance\n';
             allTransactions.forEach(t => {
-                csv += `"${t.transactionRef || t.id}","${t.createdAt}","${(t.description || '').replace(/"/g, '""')}","${t.type}","${t.amount}","${t.balance}"\n`;
+                csv += [
+                    csvSafe(t.transactionRef || t.id),
+                    csvSafe(t.createdAt),
+                    csvSafe(t.description || ''),
+                    csvSafe(t.type),
+                    csvSafe(t.amount),
+                    csvSafe(t.balance)
+                ].join(',') + '\n';
             });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
