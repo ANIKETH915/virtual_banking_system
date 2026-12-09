@@ -1063,3 +1063,30 @@ html.theme-dark .pin-notice-card, body.theme-dark .pin-notice-card {
   border-color: rgba(96, 165, 250, 0.25) !important;
 }
 
+/* ==========================================================================
+   VirtualBank PIN Setup Refinement v1
+   SVG icons replacing emoji; sized from the parent so existing layout holds.
+   ========================================================================== */
+
+.pin-watermark-symbol svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
+.pin-info-icon svg,
+.pin-notice-icon svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.pin-sec-feature {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pin-sec-feature svg {
+  flex: 0 0 auto;
+}
+
