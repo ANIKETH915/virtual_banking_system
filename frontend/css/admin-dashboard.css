@@ -14,15 +14,10 @@
 }
 
 /* Base Body & Layout */
-.page-ops, .page-bank {
+.page-bank {
   background-color: var(--background, #F8FAFC);
   color: var(--text, #0F172A);
   min-height: 100vh;
-}
-
-/* 2. Admin Header & Kickers */
-.admin-page-header {
-  margin-bottom: 1.75rem;
 }
 
 .admin-kicker {
@@ -32,27 +27,6 @@
   text-transform: uppercase;
   color: var(--primary, #2563EB);
   margin-bottom: 0.35rem;
-}
-
-.admin-page-title {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--text, #0F172A);
-  letter-spacing: -0.03em;
-  margin: 0 0 0.4rem;
-  line-height: 1.2;
-}
-
-.admin-page-title em, .admin-page-title i {
-  font-style: normal;
-  color: var(--primary, #2563EB);
-}
-
-.admin-page-subtitle {
-  font-size: 0.92rem;
-  color: var(--muted, #64748B);
-  margin: 0;
-  max-width: 680px;
 }
 
 /* 3. Stat Cards Grid & Individual Card */

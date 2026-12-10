@@ -701,44 +701,6 @@ button.quick-action-card {
   width: fit-content;
 }
 
-/* Security Card Specifications */
-.security-status-card {
-  background: var(--vb-surface);
-  border: 1px solid var(--vb-border);
-  border-radius: var(--vb-radius-lg);
-  padding: 26px 28px;
-  box-shadow: var(--vb-shadow-sm);
-  transition: background-color 0.25s ease;
-}
-
-.security-badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--vb-success-light);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #059669;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 9999px;
-}
-
-.security-checklist {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.security-check-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
 .check-icon-circle {
   width: 22px;
   height: 22px;
@@ -752,19 +714,6 @@ button.quick-action-card {
   font-weight: 800;
   flex-shrink: 0;
   margin-top: 2px;
-}
-
-.check-content-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--vb-text-navy);
-  margin: 0 0 2px;
-}
-
-.check-content-desc {
-  font-size: 12px;
-  color: var(--vb-text-muted);
-  margin: 0;
 }
 
 /* ==========================================================================
@@ -1217,8 +1166,6 @@ button.quick-action-card {
 }
 
 .badge-completed { background: var(--vb-success-light); color: #059669; }
-.badge-pending { background: var(--vb-warning-light); color: #D97706; }
-.badge-failed { background: var(--vb-danger-light); color: #DC2626; }
 
 .amt-received {
   color: var(--vb-success) !important;
@@ -2666,7 +2613,6 @@ textarea {
 }
 
 .content-card,
-.security-status-card,
 .form-input-card,
 .form-summary-card,
 .tx-table-container,
@@ -4060,14 +4006,6 @@ body.theme-dark .profile-theme-icon-system {
 .security-hero-actions {
   display: flex;
   gap: 12px;
-}
-
-.security-hero-btn {
-  min-height: 38px;
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.25);
-  font-size: 13px;
-  text-decoration: none;
 }
 
 .security-hero-btn:hover {
