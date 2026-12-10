@@ -1439,23 +1439,6 @@ function applyAccountTransactionRestrictions(account, card) {
     const accountRestricted = status !== 'ACTIVE';
     const cardBlocked = isCardFrozen(currentCardCache);
     const restricted = accountRestricted || cardBlocked;
-    const toastMessage = frozen
-        ? (adminFrozen
-            ? 'Account frozen by administrator. Contact support to unfreeze.'
-            : 'Account is frozen. Transactions are not permitted.')
-        : (closed
-            ? 'This account has been closed. Financial transactions are not permitted.'
-            : (cardBlocked
-                ? 'Card is frozen. Transactions are not permitted.'
-                : 'Account is frozen. Transactions are not permitted.'));
-
-    const bannerMsg = frozen
-        ? (adminFrozen
-            ? 'Your account has been frozen by an administrator. Please contact support to unfreeze.'
-            : 'Account is frozen. Transactions are not permitted.')
-        : (closed
-            ? 'This account has been closed. Financial transactions are not permitted.'
-            : 'Card is frozen. Transactions are not permitted.');
     const bannerTitle = frozen ? (adminFrozen ? 'Account Frozen by Administrator' : 'Account Frozen') : (closed ? 'Account Closed' : 'Card Frozen');
     const statusLabelText = frozen ? (adminFrozen ? 'FROZEN (ADMIN)' : 'FROZEN ACCOUNT') : (closed ? 'CLOSED ACCOUNT' : (status === 'ACTIVE' ? 'ACTIVE ACCOUNT' : 'ACCOUNT'));
 

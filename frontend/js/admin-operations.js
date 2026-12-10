@@ -220,7 +220,6 @@ function injectOpsShell(active) {
 }
 
 function handleOpsGlobalSearch(query) {
-    const q = (query || '').trim().toLowerCase();
     // Dispatch custom event for active page to respond if it has an in-page search
     const activeSearch = document.getElementById('dir-search') || document.getElementById('acc-search') || document.getElementById('tx-search') || document.getElementById('led-search') || document.getElementById('search-input');
     if (activeSearch) {
