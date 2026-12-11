@@ -5227,3 +5227,9 @@ body.theme-dark .profile-theme-icon-system {
     flex: 1;
   }
 }
+
+/* Password visibility controls */
+.profile-password-field { position: relative; }
+.profile-password-field .profile-input { padding-right: 2.75rem; }
+.profile-password-toggle { position: absolute; right: .65rem; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; padding: .35rem; color: inherit; background: transparent; border: 0; cursor: pointer; }
+.profile-password-toggle svg { width: 18px; height: 18px; }

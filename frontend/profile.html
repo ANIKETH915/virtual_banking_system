@@ -7,7 +7,7 @@
     <title>Settings &amp; Profile — VirtualBank</title>
     <link rel="stylesheet" href="css/banking-theme.css?v=vb920">
     <link rel="stylesheet" href="css/banking-layout.css?v=vb920">
-    <link rel="stylesheet" href="css/customer-pages.css?v=vb920">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb921">
 </head>
 <body class="page-bank">
     <div class="dashboard-shell">
@@ -221,14 +221,14 @@
                                 </div>
 
                                 <form id="pwd-change-form" onsubmit="savePassword(event)" class="profile-password-form">
-                                    <div><label class="spec-label profile-label" for="current-password">Current Password</label><input type="password" id="current-password" class="currency-text-input profile-input" autocomplete="current-password" required></div>
+                                    <div><label class="spec-label profile-label" for="current-password">Current Password</label><div class="profile-password-field"><input type="password" id="current-password" class="currency-text-input profile-input" autocomplete="current-password" required><button type="button" class="profile-password-toggle" onclick="togglePasswordVisibility('current-password', 'eye-current-password')" aria-label="Show current password" aria-pressed="false" aria-controls="current-password" data-password-label="current password"><svg id="eye-current-password" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 12 C2 12 5.5 5 12 5 S22 12 22 12 S18.5 19 12 19 S2 12 2 12 Z"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg></button></div></div>
                                     <div class="profile-form-group">
                                         <label class="spec-label profile-label" for="new-password">New Password</label>
-                                        <input type="password" id="new-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="At least 12 characters">
+                                        <div class="profile-password-field"><input type="password" id="new-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="At least 12 characters"><button type="button" class="profile-password-toggle" onclick="togglePasswordVisibility('new-password', 'eye-new-password')" aria-label="Show new password" aria-pressed="false" aria-controls="new-password" data-password-label="new password"><svg id="eye-new-password" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 12 C2 12 5.5 5 12 5 S22 12 22 12 S18.5 19 12 19 S2 12 2 12 Z"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg></button></div>
                                     </div>
                                     <div class="profile-form-group">
                                         <label class="spec-label profile-label" for="confirm-password">Confirm New Password</label>
-                                        <input type="password" id="confirm-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="Re-enter new password">
+                                        <div class="profile-password-field"><input type="password" id="confirm-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="Re-enter new password"><button type="button" class="profile-password-toggle" onclick="togglePasswordVisibility('confirm-password', 'eye-confirm-password')" aria-label="Show confirm new password" aria-pressed="false" aria-controls="confirm-password" data-password-label="confirm new password"><svg id="eye-confirm-password" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 12 C2 12 5.5 5 12 5 S22 12 22 12 S18.5 19 12 19 S2 12 2 12 Z"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg></button></div>
                                     </div>
                                     <button type="submit" class="btn-primary profile-password-submit">Update Password</button>
                                 </form>
@@ -322,6 +322,7 @@
         </div>
     </div>
 
+    <script src="js/password-visibility.js"></script>
     <script src="js/env.js"></script>
     <script src="js/banking-api-client.js?v=vb920"></script>
     <script>
