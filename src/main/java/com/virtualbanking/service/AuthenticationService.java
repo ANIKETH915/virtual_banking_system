@@ -25,6 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.Random;
 
 @Service
@@ -82,6 +83,7 @@ public class AuthenticationService {
 
     @Transactional
     public JwtResponse register(RegisterRequest request) {
+        validatePasswordForHashing(request.getPassword());
         logger.info("[REGISTER-START] Registration request received for username: '{}', email: '{}'", 
                 request.getUsername(), request.getEmail());
 
@@ -139,14 +141,16 @@ public class AuthenticationService {
     }
 
     public JwtResponse login(LoginRequest request) {
-        logger.info("[LOGIN-START] Attempting login for username: '{}'", request.getUsername());
+        String identifier = request.getUsername().trim();
+        logger.info("[LOGIN-START] Attempting login for identifier: '{}'", identifier);
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+                new UsernamePasswordAuthenticationToken(identifier, request.getPassword()));
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = tokenProvider.generateToken(authentication);
 
-        User user = userRepository.findByUsername(request.getUsername())
+        User user = userRepository.findByUsernameIgnoreCase(identifier)
+                .or(() -> userRepository.findByEmailIgnoreCase(identifier))
                 .orElseThrow(() -> new InvalidTransactionException("User not found"));
 
         logger.info("[LOGIN-SUCCESS] Login successful for user ID: {}, username: '{}'", user.getId(), user.getUsername());
@@ -212,5 +216,15 @@ public class AuthenticationService {
             accountNumber = "VB" + number;
         } while (accountRepository.existsByAccountNumber(accountNumber));
         return accountNumber;
+    }
+
+    private void validatePasswordForHashing(String password) {
+        if (password == null || password.length() < 12) {
+            throw new InvalidTransactionException("Password must be at least 12 characters");
+        }
+        // BCrypt only considers the first 72 UTF-8 bytes. Reject rather than silently truncating.
+        if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new InvalidTransactionException("Password is too long");
+        }
     }
 }

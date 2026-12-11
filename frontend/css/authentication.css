@@ -9,6 +9,7 @@
    ========================================================================== */
 
 :root {
+  --vb-education-notice-bg: #fffbeb;
   --vb-bg-ivory: #FAF9F5;
   --vb-surface: #FFFFFF;
   --vb-surface-subtle: #F8FAFC;
@@ -34,6 +35,8 @@
   --vb-shadow-card: 0 22px 48px -10px rgba(11, 21, 40, 0.48);
   --vb-shadow-chip: 0 8px 22px -3px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(0, 0, 0, 0.04);
 }
+
+.auth-education-notice { margin: 0 0 1rem; padding: .75rem; border: 1px solid #f59e0b; border-radius: .5rem; color: #78350f; background: var(--vb-education-notice-bg); font-size: .82rem; line-height: 1.45; }
 
 /* Base Page */
 .page-auth {
@@ -357,6 +360,23 @@
   line-height: 1.5;
   margin: 0 0 1.25rem;
   max-width: 440px;
+}
+
+.auth-demo-callout {
+  margin: 0 0 1.15rem;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  max-width: 440px;
+}
+
+.auth-demo-callout strong {
+  color: #1e40af;
+  font-weight: 700;
 }
 
 /* 2-Column Responsive Row */

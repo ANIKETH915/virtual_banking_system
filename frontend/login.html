@@ -166,6 +166,7 @@
                 
                 <!-- Left: Form Column -->
                 <section class="auth-form-panel" aria-labelledby="login-heading">
+                    <p class="auth-education-notice">VirtualBank is an educational banking simulation developed for learning and demonstration purposes. It is not a real bank or financial institution. All balances, cards and transactions are simulated. Do not enter real personal information, financial details or banking credentials.</p>
                     <h1 id="login-heading" class="auth-title">Welcome Back</h1>
                     <p class="auth-subtitle">Sign in securely to manage your money, payments and digital account.</p>
 
@@ -200,7 +201,7 @@
                                 <input type="checkbox" id="remember-me" class="auth-checkbox">
                                 <span class="auth-checkbox-text">Remember me</span>
                             </label>
-                            <a href="javascript:void(0)" class="auth-forgot-link" id="forgot-link">Forgot password?</a>
+                            <span class="auth-forgot-link" aria-label="Password recovery unavailable">Password recovery unavailable in this demo</span>
                         </div>
 
                         <!-- Primary CTA Button -->
@@ -434,7 +435,8 @@
             document.getElementById('reset-password-modal').classList.add('hidden');
         }
 
-        document.getElementById('forgot-link').addEventListener('click', (e) => {
+        const forgotLink = document.getElementById('forgot-link');
+        if (forgotLink) forgotLink.addEventListener('click', (e) => {
             e.preventDefault();
             openResetModal();
         });

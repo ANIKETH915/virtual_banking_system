@@ -1,11 +1,19 @@
 /**
  * VirtualBank — Centralized API & Client Engine
  */
-const API_BASE_URL = window.ENV_API_URL || (
-    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
-        ? 'http://localhost:8080/api'
-        : window.location.origin + '/api'
-);
+const configuredApiBase = window.ENV && window.ENV.API_BASE;
+if (typeof configuredApiBase !== 'string') {
+    throw new Error('VirtualBank API configuration was not loaded.');
+}
+const apiUrl = new URL(configuredApiBase);
+const allowedApiOrigins = new Set([
+    'http://localhost:8080',
+    'https://virtualbank-backend.onrender.com'
+]);
+if (!allowedApiOrigins.has(apiUrl.origin) || apiUrl.pathname.replace(/\/$/, '') !== '/api') {
+    throw new Error('VirtualBank API configuration is invalid.');
+}
+const API_BASE_URL = apiUrl.origin + '/api';
 
 const AUTH_KEYS = ['vbs_token', 'vbs_username', 'vbs_role', 'vbs_account_number', 'vbs_fullname'];
 
@@ -293,11 +301,14 @@ function showToast(message, type = 'success') {
     const toast = document.createElement('div');
     toast.className = `vb-toast ${type === 'error' ? 'error' : (type === 'info' ? 'info' : 'success')}`;
     toast.setAttribute('role', 'status');
-    toast.innerHTML = `
-        <div>${message}</div>
-        <button type="button" aria-label="Dismiss">×</button>
-    `;
-    toast.querySelector('button').addEventListener('click', () => toast.remove());
+    const text = document.createElement('div');
+    text.textContent = String(message == null ? '' : message);
+    const dismiss = document.createElement('button');
+    dismiss.type = 'button';
+    dismiss.setAttribute('aria-label', 'Dismiss');
+    dismiss.textContent = '×';
+    dismiss.addEventListener('click', () => toast.remove());
+    toast.append(text, dismiss);
     container.appendChild(toast);
 
     setTimeout(() => {

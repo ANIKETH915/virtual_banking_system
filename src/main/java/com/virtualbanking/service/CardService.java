@@ -65,10 +65,10 @@ public class CardService {
             newCard.setAccount(account);
             newCard.setCardHolderName(user.getUsername().toUpperCase());
 
-            // Deterministic or pseudo-random card generation
+            // Simulation PAN only — 0000 prefix is intentionally not a payment-network BIN.
             String accNum = account.getAccountNumber();
-            String last4 = accNum.length() >= 4 ? accNum.substring(accNum.length() - 4) : "4821";
-            newCard.setCardNumber("4532 9811 7432 " + last4);
+            String last4 = accNum.length() >= 4 ? accNum.substring(accNum.length() - 4) : "0000";
+            newCard.setCardNumber("0000 0000 0000 " + last4);
             newCard.setExpiryDate("12/29");
             newCard.setCvv(String.format("%03d", new Random().nextInt(900) + 100));
             newCard.setIsFrozen(false);
@@ -269,7 +269,7 @@ public class CardService {
     private CardResponse mapToResponse(Card card) {
         CardResponse res = new CardResponse();
         res.setId(card.getId());
-        // Mask card number: "•••• •••• •••• 4821"
+        // Mask card number: "•••• •••• •••• 0000"
         String full = card.getCardNumber();
         String last4 = full.length() >= 4 ? full.substring(full.length() - 4) : "0000";
         res.setMaskedCardNumber("•••• •••• •••• " + last4);

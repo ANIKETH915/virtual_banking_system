@@ -52,10 +52,6 @@ public class DatabaseLogger {
     }
 
     private String sanitizeUrl(String url) {
-        if (url == null) {
-            return "N/A";
-        }
-        // Remove password parameter if present in query string
-        return url.replaceAll("(?i)password=[^&]*", "password=***");
+        return DatabaseUrlNormalizer.sanitizeUrl(url);
     }
 }
