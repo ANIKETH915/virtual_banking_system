@@ -58,7 +58,10 @@ hs_err_pid*
 
 # ------------------------------------------------------------------------------
 # 6. Test / QA Generated Artifacts
-# (Note: Automated source tests in src/test/ are explicitly preserved)
+# Local test sources and profile
+/src/test/
+/src/main/resources/application-test.yml
+/IDENTITY-MIGRATION.md
 # ------------------------------------------------------------------------------
 test-results/
 test-results/**
