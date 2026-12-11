@@ -25,6 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.Random;
 
 @Service
@@ -32,8 +33,9 @@ import java.util.Random;
 public class AuthenticationService {
 
     private static final Logger logger = LoggerFactory.getLogger(AuthenticationService.class);
+    private static final String PLACEHOLDER_ADMIN_PASSWORD = "change-me-admin-password";
 
-    @Value("${app.admin.password:vinay}")
+    @Value("${app.admin.password:" + PLACEHOLDER_ADMIN_PASSWORD + "}")
     private String defaultAdminPassword;
 
     private final UserRepository userRepository;
@@ -49,78 +51,55 @@ public class AuthenticationService {
     @PostConstruct
     @Transactional
     public void initDefaultAdmin() {
-        try {
-            java.util.Optional<User> existingAdminOpt = userRepository.findByUsername("admin");
-            if (existingAdminOpt.isEmpty()) {
-                logger.info("[INIT] Creating default admin user in database...");
-                User admin = User.builder()
-                        .username("admin")
-                        .password(passwordEncoder.encode(defaultAdminPassword))
-                        .phone("9999999999")
-                        .email("admin@virtualbank.com")
-                        .gender("other")
-                        .role(Role.ROLE_ADMIN)
-                        .build();
+        if (defaultAdminPassword == null || defaultAdminPassword.isBlank()
+                || PLACEHOLDER_ADMIN_PASSWORD.equals(defaultAdminPassword)) {
+            logger.warn("[SECURITY-WARN] Default admin bootstrap is using the insecure placeholder password. Set APP_ADMIN_PASSWORD (app.admin.password) before deploying.");
+        }
+        if (!userRepository.existsByUsername("admin")) {
+            logger.info("[INIT] Creating default admin user in database...");
+            User admin = User.builder()
+                    .username("admin")
+                    .password(passwordEncoder.encode(defaultAdminPassword))
+                    .phone("9999999999")
+                    .email("admin@virtualbank.com")
+                    .gender("other")
+                    .role(Role.ROLE_ADMIN)
+                    .build();
 
-                Account adminAccount = Account.builder()
-                        .accountNumber(generateAccountNumber())
-                        .balance(BigDecimal.ZERO)
-                        .withdrawalLimit(BigDecimal.ZERO)
-                        .status("ACTIVE")
-                        .user(admin)
-                        .build();
+            Account adminAccount = Account.builder()
+                    .accountNumber(generateAccountNumber())
+                    .balance(BigDecimal.ZERO)
+                    .withdrawalLimit(BigDecimal.ZERO)
+                    .status("ACTIVE")
+                    .user(admin)
+                    .build();
 
-                admin.setAccount(adminAccount);
-                User savedAdmin = userRepository.saveAndFlush(admin);
-                logger.info("[INIT] Default admin created with ID: {}, Account: {}", 
-                        savedAdmin.getId(), savedAdmin.getAccount() != null ? savedAdmin.getAccount().getAccountNumber() : "N/A");
-            } else {
-                User existingAdmin = existingAdminOpt.get();
-                boolean updated = false;
-                if (existingAdmin.getRole() == null || existingAdmin.getRole() != Role.ROLE_ADMIN) {
-                    existingAdmin.setRole(Role.ROLE_ADMIN);
-                    updated = true;
-                }
-                if (existingAdmin.getAccount() == null) {
-                    Account adminAccount = Account.builder()
-                            .accountNumber(generateAccountNumber())
-                            .balance(BigDecimal.ZERO)
-                            .withdrawalLimit(BigDecimal.ZERO)
-                            .status("ACTIVE")
-                            .user(existingAdmin)
-                            .build();
-                    existingAdmin.setAccount(adminAccount);
-                    updated = true;
-                }
-                if (updated) {
-                    userRepository.saveAndFlush(existingAdmin);
-                    logger.info("[INIT] Default admin repaired with valid role and account.");
-                }
-            }
-        } catch (Exception e) {
-            logger.error("[INIT] Failed to initialize/verify default admin user: {}", e.getMessage());
+            admin.setAccount(adminAccount);
+            User savedAdmin = userRepository.saveAndFlush(admin);
+            logger.info("[INIT] Default admin created with ID: {}, Account: {}", 
+                    savedAdmin.getId(), savedAdmin.getAccount().getAccountNumber());
         }
     }
 
     @Transactional
     public JwtResponse register(RegisterRequest request) {
+        validatePasswordForHashing(request.getPassword());
+        userRepository.lockIdentityCoordinator().orElseThrow(() -> new IllegalStateException("Identity coordinator unavailable"));
         logger.info("[REGISTER-START] Registration request received for username: '{}', email: '{}'", 
                 request.getUsername(), request.getEmail());
 
-        if (userRepository.existsByUsername(request.getUsername())) {
-            logger.warn("[REGISTER-FAIL] Username '{}' is already taken", request.getUsername());
-            throw new InvalidTransactionException("Username is already taken");
-        }
-        if (request.getEmail() != null && !request.getEmail().isBlank() && userRepository.existsByEmail(request.getEmail())) {
-            logger.warn("[REGISTER-FAIL] Email '{}' is already registered", request.getEmail());
-            throw new InvalidTransactionException("Email is already registered");
+        String username = request.getUsername().trim();
+        String email = request.getEmail() == null || request.getEmail().isBlank() ? null : request.getEmail().trim();
+        if (!userRepository.findIdentityMatches(username).isEmpty()
+                || (email != null && (!userRepository.findIdentityMatches(email).isEmpty() || username.equalsIgnoreCase(email)))) {
+            throw new InvalidTransactionException("Unable to register with these details.");
         }
 
         User user = User.builder()
-                .username(request.getUsername().trim())
+                .username(username)
                 .password(passwordEncoder.encode(request.getPassword()))
                 .phone(request.getPhone())
-                .email(request.getEmail())
+                .email(email)
                 .gender(request.getGender() != null ? request.getGender().toLowerCase() : "male")
                 .role(Role.ROLE_USER)
                 .build();
@@ -144,27 +123,22 @@ public class AuthenticationService {
         // Generate token upon registration
         logger.info("[REGISTER-AUTH] Authenticating new user '{}' for JWT token...", savedUser.getUsername());
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getUsername().trim(), request.getPassword()));
+                new UsernamePasswordAuthenticationToken(username, request.getPassword()));
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = tokenProvider.generateToken(authentication);
 
         logger.info("[REGISTER-SUCCESS] Registration & transaction completed for user ID: {}, username: '{}'", 
                 savedUser.getId(), savedUser.getUsername());
 
-        String roleName = savedUser.getRole() != null ? savedUser.getRole().name() : Role.ROLE_USER.name();
-        String accountNumber = savedUser.getAccount() != null ? savedUser.getAccount().getAccountNumber() : "N/A";
-        boolean pinSet = savedUser.hasTransactionPin() || (savedUser.getRole() != null && savedUser.getRole() == Role.ROLE_ADMIN);
-
         return JwtResponse.builder()
                 .token(jwt)
                 .username(savedUser.getUsername())
-                .role(roleName)
-                .accountNumber(accountNumber)
-                .pinSet(pinSet)
+                .role(savedUser.getRole().name())
+                .accountNumber(savedUser.getAccount().getAccountNumber())
+                .pinSet(savedUser.hasTransactionPin() || savedUser.getRole() == Role.ROLE_ADMIN)
                 .build();
     }
 
-    @Transactional(readOnly = true)
     public JwtResponse login(LoginRequest request) {
         String identifier = request.getUsername().trim();
         logger.info("[LOGIN-START] Attempting login for identifier: '{}'", identifier);
@@ -174,22 +148,18 @@ public class AuthenticationService {
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = tokenProvider.generateToken(authentication);
 
-        User user = userRepository.findByUsernameIgnoreCase(identifier)
-                .or(() -> userRepository.findByEmailIgnoreCase(identifier))
-                .orElseThrow(() -> new InvalidTransactionException("User not found"));
+        java.util.List<User> matches = userRepository.findIdentityMatches(identifier);
+        if (matches.size() != 1) throw new InvalidTransactionException("Invalid credentials");
+        User user = matches.get(0);
 
         logger.info("[LOGIN-SUCCESS] Login successful for user ID: {}, username: '{}'", user.getId(), user.getUsername());
-
-        String roleName = user.getRole() != null ? user.getRole().name() : Role.ROLE_USER.name();
-        String accountNumber = user.getAccount() != null ? user.getAccount().getAccountNumber() : "N/A";
-        boolean pinSet = user.hasTransactionPin() || (user.getRole() != null && user.getRole() == Role.ROLE_ADMIN);
 
         return JwtResponse.builder()
                 .token(jwt)
                 .username(user.getUsername())
-                .role(roleName)
-                .accountNumber(accountNumber)
-                .pinSet(pinSet)
+                .role(user.getRole().name())
+                .accountNumber(user.getAccount() != null ? user.getAccount().getAccountNumber() : "N/A")
+                .pinSet(user.hasTransactionPin() || user.getRole() == Role.ROLE_ADMIN)
                 .build();
     }
 
@@ -245,5 +215,15 @@ public class AuthenticationService {
             accountNumber = "VB" + number;
         } while (accountRepository.existsByAccountNumber(accountNumber));
         return accountNumber;
+    }
+
+    private void validatePasswordForHashing(String password) {
+        if (password == null || password.length() < 12) {
+            throw new InvalidTransactionException("Password must be at least 12 characters");
+        }
+        // BCrypt only considers the first 72 UTF-8 bytes. Reject rather than silently truncating.
+        if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new InvalidTransactionException("Password is too long");
+        }
     }
 }

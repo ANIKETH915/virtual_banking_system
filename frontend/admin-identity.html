@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1010">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1010">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb1010">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb1010">
+</head>
+<body class="page-bank">
+    <!-- Master Admin Shell -->
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <!-- Ambient Canvas -->
+            <div class="vb-ambient-canvas" aria-hidden="true">
+                <div class="vb-ambient-dots"></div>
+                <div class="vb-ambient-orb-top"></div>
+                <div class="vb-ambient-orb-bottom"></div>
+            </div>
+
+            <main id="main-content" class="dashboard-page">
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <div class="admin-kicker">Security &amp; Identity</div>
+                        <h1 class="page-title">Administrator Profile</h1>
+                        <p class="page-subtitle">Your VirtualBank operations account credentials, linked banking balance, and security session.</p>
+                    </div>
+                </div>
+
+                <div id="id-body"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/env.js"></script>
+    <script src="js/banking-api-client.js?v=vb1010"></script>
+    <script src="js/admin-operations.js?v=vb1010"></script>
+    <script>
+        requireAdmin();
+        injectOpsShell('identity');
+
+        async function loadIdentity() {
+            const body = document.getElementById('id-body');
+            body.innerHTML = opsSkeletonRows(5);
+            try {
+                const profileRes = await apiFetch('/users/profile');
+                const u = profileRes.data || {};
+                let account = null;
+                try {
+                    const accRes = await apiFetch('/accounts');
+                    account = accRes.data || null;
+                } catch (_) { account = null; }
+                const number = account && account.accountNumber ? account.accountNumber : u.accountNumber;
+                const status = account && account.status ? opsStatusLabel(account.status) : 'ACTIVE';
+                const username = u.username || getUsername();
+
+                body.innerHTML = `
+                    <div class="ops-dossier id-dossier-grid">
+                        <!-- Administrator Hero Card -->
+                        <aside>
+                            <div class="ops-plate" aria-label="Administrator profile card">
+                                <div>
+                                    <p class="prod">VirtualBank · Operations Identity</p>
+                                    <div class="ops-avatar">${opsEscape(opsInitials(username))}</div>
+                                    <h2 class="holder">${opsEscape(username)}</h2>
+                                    <p class="pan">${opsEscape(opsAccount(number))}</p>
+                                </div>
+                                <div class="foot">
+                                    <span class="badge badge-success id-active-badge"><span class="id-active-dot"></span>Active Administrator</span>
+                                    ${number ? opsCopyBtn(number, 'Account number') : ''}
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Profile Details -->
+                        <div>
+                            <div class="admin-card">
+                                <div class="admin-kicker">Account Information</div>
+                                <h2 class="admin-section-title">Administrator Specifications</h2>
+                                <dl class="dl-flush">
+                                    <div class="dl-row"><dt>Username</dt><dd><strong>${opsEscape(username)}</strong></dd></div>
+                                    <div class="dl-row"><dt>System Role</dt><dd><span class="badge id-role-badge">Administrator (ROLE_ADMIN)</span></dd></div>
+                                    <div class="dl-row"><dt>System Clearance</dt><dd class="id-success-text">Full Operations &amp; Audit Access</dd></div>
+                                    <div class="dl-row"><dt>Authentication Method</dt><dd>Signed Bearer JWT (HS256)</dd></div>
+                                </dl>
+                            </div>
+
+                            <div class="admin-card">
+                                <div class="admin-kicker">Contact Information</div>
+                                <h2 class="admin-section-title">Contact Credentials</h2>
+                                <dl class="dl-flush">
+                                    <div class="dl-row"><dt>Registered Email</dt><dd>${opsEscape(u.email || 'admin@virtualbank.com')}</dd></div>
+                                    <div class="dl-row"><dt>Emergency Phone</dt><dd>${opsEscape(u.phone || '9999999999')}</dd></div>
+                                    <div class="dl-row"><dt>Gender</dt><dd class="id-capitalize">${opsEscape(u.gender || 'Other')}</dd></div>
+                                </dl>
+                            </div>
+
+                            <div class="admin-card">
+                                <div class="admin-kicker">Linked Operations Account</div>
+                                <h2 class="admin-section-title">Banking Details</h2>
+                                <dl class="dl-flush-bottom">
+                                    <div class="dl-row">
+                                        <dt>Account Number</dt>
+                                        <dd class="font-id id-mono">
+                                            ${opsEscape(opsAccount(number))}
+                                            ${number ? opsCopyBtn(number, 'Account number') : ''}
+                                        </dd>
+                                    </div>
+                                    <div class="dl-row"><dt>Account Type</dt><dd>Digital Savings / INR</dd></div>
+                                    <div class="dl-row"><dt>Operating Balance</dt><dd class="font-amount id-balance-value">${account && account.balance != null ? formatINR(account.balance) : formatINR(0)}</dd></div>
+                                    <div class="dl-row"><dt>Daily Limit</dt><dd class="font-amount">${account && account.withdrawalLimit != null ? formatINR(account.withdrawalLimit) : formatINR(0)}</dd></div>
+                                    <div class="dl-row"><dt>Status</dt><dd>${opsStatusBadge(status)}</dd></div>
+                                </dl>
+
+                                <div class="id-actions-row">
+                                    <button type="button" class="btn-secondary id-toggle-btn" onclick="toggleTheme()">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                                        <span>Toggle Light/Dark Theme</span>
+                                    </button>
+                                    <button type="button" class="btn-primary id-danger-btn" onclick="handleLogout()">
+                                        <span>Sign Out</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                bindOpsCopies(body);
+            } catch (err) {
+                body.innerHTML = opsError('Unable to load administrator profile.', (err && err.message) || 'Please try again in a moment.');
+                const retry = document.getElementById('ops-retry');
+                if (retry) retry.addEventListener('click', loadIdentity);
+            }
+        }
+
+        loadIdentity();
+    </script>
+</body>
+</html>

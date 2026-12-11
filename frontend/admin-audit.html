@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Ledger — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1030">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1030">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb1030">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb1030">
+</head>
+<body class="page-bank">
+    <!-- Master Admin Shell -->
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <!-- Ambient Canvas -->
+            <div class="vb-ambient-canvas" aria-hidden="true">
+                <div class="vb-ambient-dots"></div>
+                <div class="vb-ambient-orb-top"></div>
+                <div class="vb-ambient-orb-bottom"></div>
+            </div>
+
+            <main id="main-content" class="dashboard-page">
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <div class="admin-kicker">Financial Audit &amp; Compliance</div>
+                        <h1 class="page-title">System Ledger Statement</h1>
+                        <p class="page-subtitle">General banking ledger, double-entry audit statement, and transaction reconciliation history.</p>
+                    </div>
+                </div>
+
+                <article class="ops-stmt">
+                    <header class="ops-letter">
+                        <div>
+                            <p class="house">VirtualBank Official Audit Ledger</p>
+                            <h1>Comprehensive Statement</h1>
+                            <p id="led-period" class="audit-letter-period">Statement period — Loading…</p>
+                        </div>
+                        <div class="meta">
+                            <span class="audit-letter-meta-label">Total Records</span>
+                            <strong id="led-count">—</strong>
+                            <p id="led-date" class="audit-letter-meta-date"></p>
+                        </div>
+                    </header>
+
+                    <!-- Filter & Search Toolbar -->
+                    <div class="admin-toolbar audit-toolbar-spaced">
+                        <div class="admin-search-box">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="admin-search-icon" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="search" id="led-search" aria-label="Search ledger" placeholder="Search ledger by reference, customer or description…">
+                        </div>
+                        <div class="admin-chips" id="led-chips" role="group" aria-label="Transaction type">
+                            <button type="button" class="admin-chip-btn is-on" data-type="">All Entries</button>
+                            <button type="button" class="admin-chip-btn" data-type="DEPOSIT">Deposits</button>
+                            <button type="button" class="admin-chip-btn" data-type="WITHDRAWAL">Withdrawals</button>
+                            <button type="button" class="admin-chip-btn" data-type="TRANSFER">Transfers</button>
+                        </div>
+                    </div>
+
+                    <div id="audit-body" class="audit-body-spaced"></div>
+                </article>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/env.js"></script>
+    <script src="js/banking-api-client.js?v=vb1030"></script>
+    <script src="js/admin-operations.js?v=vb1030"></script>
+    <script>
+        requireAdmin();
+        injectOpsShell('audit');
+        document.getElementById('led-date').textContent = 'Generated ' + new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+        let ledger = [];
+        let txType = '';
+
+        function filtered() {
+            const q = document.getElementById('led-search').value.trim().toLowerCase();
+            return ledger.filter((tx) => {
+                if (txType && opsTxKind(tx) !== txType) return false;
+                if (!q) return true;
+                return [tx.transactionRef, tx.username, tx.description, opsTxKindLabel(tx)].join(' ').toLowerCase().includes(q);
+            });
+        }
+
+        function render() {
+            const body = document.getElementById('audit-body');
+            const rows = filtered();
+            document.getElementById('led-count').textContent = String(rows.length);
+            if (!ledger.length) {
+                document.getElementById('led-period').textContent = 'Statement period — to date';
+                body.innerHTML = opsEmpty('No transactions yet.', 'The system ledger will fill as customers perform banking transactions.');
+                return;
+            }
+            if (!rows.length) {
+                body.innerHTML = opsEmpty('No matching records found.', 'Try adjusting your search criteria or transaction filter.');
+                return;
+            }
+            const oldest = rows[rows.length - 1];
+            const newest = rows[0];
+            document.getElementById('led-period').textContent =
+                'Statement period: ' + opsDate(oldest.createdAt) + '  –  ' + opsDate(newest.createdAt);
+
+            body.innerHTML = `
+                <div class="admin-table-wrap desk-only">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date &amp; Time</th>
+                                <th>Reference ID</th>
+                                <th>Customer</th>
+                                <th>Description</th>
+                                <th>Type</th>
+                                <th class="amt">Debit</th>
+                                <th class="amt">Credit</th>
+                                <th class="amt">Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows.map(opsLedgerRow).join('')}</tbody>
+                    </table>
+                </div>
+                <div class="hand-only">${rows.map(opsLedgerCard).join('')}</div>`;
+        }
+
+        async function loadLedger() {
+            const body = document.getElementById('audit-body');
+            body.innerHTML = opsSkeletonRows(6);
+            try {
+                ledger = await fetchOpsTransactions();
+                render();
+            } catch (err) {
+                ledger = [];
+                body.innerHTML = opsError('Unable to load audit ledger.', (err && err.message) || 'Please try again in a moment.');
+                const retry = document.getElementById('ops-retry');
+                if (retry) retry.addEventListener('click', loadLedger);
+            }
+        }
+
+        document.getElementById('led-search').addEventListener('input', render);
+        document.getElementById('led-chips').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-type]');
+            if (!btn) return;
+            txType = btn.getAttribute('data-type') || '';
+            document.querySelectorAll('#led-chips button').forEach((b) => b.classList.toggle('is-on', b === btn));
+            render();
+        });
+
+        loadLedger();
+    </script>
+</body>
+</html>

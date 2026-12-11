@@ -25,9 +25,9 @@ public class CustomUserDetailsService implements UserDetailsService {
             throw new UsernameNotFoundException("Username or email cannot be empty");
         }
         String cleanId = identifier.trim();
-        User user = userRepository.findByUsernameIgnoreCase(cleanId)
-                .or(() -> userRepository.findByEmailIgnoreCase(cleanId))
-                .orElseThrow(() -> new UsernameNotFoundException("User not found with username or email: " + cleanId));
+        java.util.List<User> matches = userRepository.findIdentityMatches(cleanId);
+        if (matches.size() != 1) throw new UsernameNotFoundException("Invalid credentials");
+        User user = matches.get(0);
 
         String roleName = user.getRole() != null ? user.getRole().name() : com.virtualbanking.entity.Role.ROLE_USER.name();
 

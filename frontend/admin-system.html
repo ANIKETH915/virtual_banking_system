@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Status — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1030">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1030">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb1030">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb1030">
+</head>
+<body class="page-bank">
+    <!-- Master Admin Shell -->
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <!-- Ambient Canvas -->
+            <div class="vb-ambient-canvas" aria-hidden="true">
+                <div class="vb-ambient-dots"></div>
+                <div class="vb-ambient-orb-top"></div>
+                <div class="vb-ambient-orb-bottom"></div>
+            </div>
+
+            <main id="main-content" class="dashboard-page">
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <div class="admin-kicker">Operational Status</div>
+                        <h1 class="page-title">Account Status Overview</h1>
+                        <p class="page-subtitle">Real-time status breakdown of active, inactive, and newly issued digital banking accounts.</p>
+                    </div>
+                </div>
+
+                <div id="sys-body"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/env.js"></script>
+    <script src="js/banking-api-client.js?v=vb1030"></script>
+    <script src="js/admin-operations.js?v=vb1030"></script>
+    <script>
+        requireAdmin();
+        injectOpsShell('system');
+
+        function accountRows(rows) {
+            if (!rows.length) return opsEmpty('No accounts in this category.', 'There are currently no customer accounts with this status.');
+            return `
+                <div class="admin-table-wrap admin-table-wrap-flush desk-only">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Account Number</th>
+                                <th>Status</th>
+                                <th>Opened Date</th>
+                                <th class="admin-col-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows.map((u) => `
+                                <tr>
+                                    <td><strong>${opsEscape(u.username)}</strong></td>
+                                    <td class="font-id id-mono">${opsHasAccount(u) ? opsEscape(opsAccount(u.accountNumber)) + opsCopyBtn(u.accountNumber, 'Account number') : '—'}</td>
+                                    <td>${opsStatusBadge(u)}</td>
+                                    <td class="admin-nowrap">${opsEscape(opsDate(u.createdAt))}</td>
+                                    <td class="admin-col-right"><a class="btn-secondary admin-view-link-sm" href="admin-directory.html?user=${encodeURIComponent(u.username)}" target="_self">View Dossier</a></td>
+                                </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="hand-only admin-mobile-list">
+                    ${rows.map((u) => `
+                        <article class="tx-card-mobile admin-cust-card-mobile">
+                            <div class="admin-card-mobile-head">
+                                <span class="admin-mobile-date">${opsEscape(opsDate(u.createdAt))}</span>
+                                ${opsStatusBadge(u)}
+                            </div>
+                            <p class="admin-mobile-name">${opsEscape(u.username)}</p>
+                            <p class="admin-mobile-acc">${opsHasAccount(u) ? opsEscape(opsAccount(u.accountNumber)) : '—'}</p>
+                            <a class="btn-secondary admin-view-link-sm" href="admin-directory.html?user=${encodeURIComponent(u.username)}" target="_self">View Dossier</a>
+                        </article>`).join('')}
+                </div>`;
+        }
+
+        async function loadSystem() {
+            const body = document.getElementById('sys-body');
+            body.innerHTML = opsSkeletonRows(4);
+            try {
+                const users = await fetchOpsUsers();
+                const customers = users.filter(opsIsCustomer);
+                const withAcc = customers.filter(opsHasAccount);
+                const active = withAcc.filter(opsIsActiveAccount);
+                const inactive = withAcc.filter((u) => !opsIsActiveAccount(u));
+                const recent = [...customers].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, 8);
+
+                body.innerHTML = `
+                    <section class="tx-stats-grid sys-stats-grid" aria-label="Status Metrics">
+                        <div class="tx-stat-card">
+                            <div class="tx-stat-top">
+                                <span class="tx-stat-label">Active Accounts</span>
+                                <div class="quick-action-icon-box icon-box-green dashboard-stat-icon" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                            </div>
+                            <div class="tx-stat-value admin-stat-value-success">${active.length}</div>
+                        </div>
+
+                        <div class="tx-stat-card">
+                            <div class="tx-stat-top">
+                                <span class="tx-stat-label">Inactive Accounts</span>
+                                <div class="quick-action-icon-box icon-box-amber dashboard-stat-icon" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                </div>
+                            </div>
+                            <div class="tx-stat-value sys-stat-muted">${inactive.length}</div>
+                        </div>
+
+                        <div class="tx-stat-card">
+                            <div class="tx-stat-top">
+                                <span class="tx-stat-label">Issued Accounts</span>
+                                <div class="quick-action-icon-box icon-box-blue dashboard-stat-icon" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M15 10v11M12 3l9 7H3l9-7z"></path></svg>
+                                </div>
+                            </div>
+                            <div class="tx-stat-value">${withAcc.length}</div>
+                        </div>
+
+                        <div class="tx-stat-card">
+                            <div class="tx-stat-top">
+                                <span class="tx-stat-label">Total Customers</span>
+                                <div class="quick-action-icon-box icon-box-indigo dashboard-stat-icon" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                                </div>
+                            </div>
+                            <div class="tx-stat-value">${customers.length}</div>
+                        </div>
+                    </section>
+
+                    <section class="admin-card admin-card-flush sys-section">
+                        <div class="admin-card-head sys-section-head">
+                            <h2>Active Customer Accounts (${active.length})</h2>
+                        </div>
+                        ${accountRows(active)}
+                    </section>
+
+                    <section class="admin-card admin-card-flush sys-section">
+                        <div class="admin-card-head sys-section-head">
+                            <h2>Inactive Customer Accounts (${inactive.length})</h2>
+                        </div>
+                        ${accountRows(inactive)}
+                    </section>
+
+                    <section class="admin-card admin-card-flush">
+                        <div class="admin-card-head sys-section-head">
+                            <h2>Recently Created Accounts</h2>
+                        </div>
+                        ${accountRows(recent)}
+                    </section>`;
+                bindOpsCopies(body);
+            } catch (err) {
+                body.innerHTML = opsError('Unable to load account status breakdown.', (err && err.message) || 'Please try again in a moment.');
+                const retry = document.getElementById('ops-retry');
+                if (retry) retry.addEventListener('click', loadSystem);
+            }
+        }
+
+        loadSystem();
+    </script>
+</body>
+</html>

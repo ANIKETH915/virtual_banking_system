@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings &amp; Profile — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb920">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb920">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb920">
+</head>
+<body class="page-bank">
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <main id="main-content" class="dashboard-page">
+                
+                <!-- Page Header Component -->
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <h1 class="page-title">Settings &amp; Preferences</h1>
+                        <p class="page-subtitle">Manage your personal profile, security credentials, appearance themes, and notifications.</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <a href="dashboard.html" target="_self" class="btn-secondary profile-back-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            <span>Back to Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Settings Master 2-Column Grid -->
+                <div class="settings-grid">
+                    
+                    <!-- Left Navigation Rail -->
+                    <aside class="settings-nav" role="tablist" aria-label="Settings sections">
+                        <button type="button" id="settings-tab-profile" role="tab" aria-controls="section-profile" aria-selected="true" class="settings-nav-btn is-active" onclick="switchSettingsSection('profile', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span>Profile</span>
+                        </button>
+                        <button type="button" id="settings-tab-appearance" role="tab" aria-controls="section-appearance" aria-selected="false" class="settings-nav-btn" onclick="switchSettingsSection('appearance', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                            <span>Appearance</span>
+                        </button>
+                        <button type="button" id="settings-tab-security" role="tab" aria-controls="section-security" aria-selected="false" class="settings-nav-btn" onclick="switchSettingsSection('security', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span>Security</span>
+                        </button>
+                        <button type="button" id="settings-tab-notifications" role="tab" aria-controls="section-notifications" aria-selected="false" class="settings-nav-btn" onclick="switchSettingsSection('notifications', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                            <span>Notifications</span>
+                        </button>
+                        <button type="button" id="settings-tab-preferences" role="tab" aria-controls="section-preferences" aria-selected="false" class="settings-nav-btn" onclick="switchSettingsSection('preferences', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            <span>Preferences</span>
+                        </button>
+                    </aside>
+
+                    <!-- Right Panels Container -->
+                    <div class="settings-panel">
+                        
+                        <!-- ==============================================
+                             1. PROFILE SECTION
+                             ============================================== -->
+                        <div id="section-profile" class="settings-tab-pane" role="tabpanel" tabindex="0" aria-labelledby="settings-tab-profile">
+                            <!-- Hero Profile Card -->
+                            <div class="content-card profile-section-card">
+                                <div class="profile-hero">
+                                    <div id="profile-avatar-large" class="profile-avatar-large">
+                                        VB
+                                    </div>
+                                    <div class="profile-hero-copy">
+                                        <h2 id="profile-name-text" class="profile-name">Loading…</h2>
+                                        <div class="profile-account-meta">
+                                            Account <span id="profile-acc-text" class="font-id profile-account-number">•••• •••• •••• ••••</span> · <span id="profile-status-text" class="profile-active-status">Loading status…</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Personal Information -->
+                            <section class="content-card profile-section-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h3 class="content-card-title">Personal Details</h3>
+                                        <p class="content-card-subtitle">Your identity attributes associated with this bank account.</p>
+                                    </div>
+                                    <div class="profile-card-actions">
+                                        <button type="button" id="edit-personal-btn" class="btn-secondary profile-action-btn" onclick="toggleEditPersonal(true)">Edit</button>
+                                        <button type="button" id="save-personal-btn" class="btn-primary hidden profile-action-btn" onclick="savePersonal()">Save</button>
+                                        <button type="button" id="cancel-personal-btn" class="btn-secondary hidden profile-action-btn" onclick="toggleEditPersonal(false)">Cancel</button>
+                                    </div>
+                                </div>
+
+                                <div id="view-personal-pane" class="profile-detail-list">
+                                    <div class="dl-row"><dt>Username</dt><dd id="view-username">—</dd></div>
+                                    <div class="dl-row"><dt>Gender</dt><dd id="view-gender">—</dd></div>
+                                </div>
+
+                                <div id="edit-personal-form" class="hidden profile-edit-form">
+                                    <div class="profile-form-group">
+                                        <label class="spec-label profile-label" for="prof-username">Username</label>
+                                        <input type="text" id="prof-username" class="currency-text-input profile-input" autocomplete="username" readonly>
+                                        <span class="profile-field-help">Username is your permanent sign-in identity.</span>
+                                    </div>
+                                    <div class="profile-form-group">
+                                        <label class="spec-label profile-label" for="gender">Gender</label>
+                                        <select id="gender" class="currency-text-input profile-input">
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Contact Details -->
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h3 class="content-card-title">Contact Information</h3>
+                                        <p class="content-card-subtitle">Direct communication channels for alerts and statements.</p>
+                                    </div>
+                                    <div class="profile-card-actions">
+                                        <button type="button" id="edit-contact-btn" class="btn-secondary profile-action-btn" onclick="toggleEditContact(true)">Edit</button>
+                                        <button type="button" id="save-contact-btn" class="btn-primary hidden profile-action-btn" onclick="saveContact()">Save</button>
+                                        <button type="button" id="cancel-contact-btn" class="btn-secondary hidden profile-action-btn" onclick="toggleEditContact(false)">Cancel</button>
+                                    </div>
+                                </div>
+
+                                <div id="view-contact-pane" class="profile-detail-list">
+                                    <div class="dl-row"><dt>Email Address</dt><dd id="view-email">—</dd></div>
+                                    <div class="dl-row"><dt>Phone Number</dt><dd id="view-phone">—</dd></div>
+                                </div>
+
+                                <div id="edit-contact-form" class="hidden profile-edit-form">
+                                    <div class="profile-form-group">
+                                        <label class="spec-label profile-label" for="prof-email">Email Address</label>
+                                        <input type="email" id="prof-email" class="currency-text-input profile-input" autocomplete="email">
+                                    </div>
+                                    <div class="profile-form-group">
+                                        <label class="spec-label profile-label" for="prof-phone">Phone Number</label>
+                                        <input type="tel" id="prof-phone" class="currency-text-input profile-input" autocomplete="tel" inputmode="tel">
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- ==============================================
+                             2. APPEARANCE (THEME: LIGHT / DARK / SYSTEM)
+                             ============================================== -->
+                        <div id="section-appearance" class="settings-tab-pane hidden" role="tabpanel" tabindex="0" aria-labelledby="settings-tab-appearance">
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h2 class="content-card-title">Theme &amp; Appearance</h2>
+                                        <p class="content-card-subtitle">Choose your preferred visual mode for the VirtualBank interface.</p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-theme-grid">
+                                    <!-- Light Mode Card -->
+                                    <button type="button" class="payment-method-card profile-theme-card" id="theme-card-light" aria-pressed="false" onclick="selectThemeMode('light')">
+                                        <span class="profile-theme-icon profile-theme-icon-light">
+                                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                                <circle cx="12" cy="12" r="4"></circle>
+                                                <line x1="12" y1="2" x2="12" y2="5"></line>
+                                                <line x1="12" y1="19" x2="12" y2="22"></line>
+                                                <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+                                                <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+                                                <line x1="2" y1="12" x2="5" y2="12"></line>
+                                                <line x1="19" y1="12" x2="22" y2="12"></line>
+                                                <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+                                                <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+                                            </svg>
+                                        </span>
+                                        <strong class="profile-theme-title">Light Mode</strong>
+                                        <span class="profile-theme-desc">Clean fintech aesthetic (#F6F8FC).</span>
+                                    </button>
+
+                                    <!-- Dark Mode Card -->
+                                    <button type="button" class="payment-method-card profile-theme-card" id="theme-card-dark" aria-pressed="false" onclick="selectThemeMode('dark')">
+                                        <span class="profile-theme-icon profile-theme-icon-dark">
+                                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                            </svg>
+                                        </span>
+                                        <strong class="profile-theme-title">Dark Mode</strong>
+                                        <span class="profile-theme-desc">Deep navy fintech (#07111F).</span>
+                                    </button>
+
+                                    <!-- System Sync Card -->
+                                    <button type="button" class="payment-method-card profile-theme-card" id="theme-card-system" aria-pressed="false" onclick="selectThemeMode('system')">
+                                        <span class="profile-theme-icon profile-theme-icon-system">
+                                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                                            </svg>
+                                        </span>
+                                        <strong class="profile-theme-title">System Sync</strong>
+                                        <span class="profile-theme-desc">Match OS display setting automatically.</span>
+                                    </button>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- ==============================================
+                             3. SECURITY SETTINGS SECTION
+                             ============================================== -->
+                        <div id="section-security" class="settings-tab-pane hidden" role="tabpanel" tabindex="0" aria-labelledby="settings-tab-security">
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h2 class="content-card-title">Change Password</h2>
+                                        <p class="content-card-subtitle">Ensure your account uses a strong, unique password.</p>
+                                    </div>
+                                </div>
+
+                                <form id="pwd-change-form" onsubmit="savePassword(event)" class="profile-password-form">
+                                    <div><label class="spec-label profile-label" for="current-password">Current Password</label><input type="password" id="current-password" class="currency-text-input profile-input" autocomplete="current-password" required></div>
+                                    <div class="profile-form-group">
+                                        <label class="spec-label profile-label" for="new-password">New Password</label>
+                                        <input type="password" id="new-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="At least 12 characters">
+                                    </div>
+                                    <div class="profile-form-group">
+                                        <label class="spec-label profile-label" for="confirm-password">Confirm New Password</label>
+                                        <input type="password" id="confirm-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="Re-enter new password">
+                                    </div>
+                                    <button type="submit" class="btn-primary profile-password-submit">Update Password</button>
+                                </form>
+                            </section>
+                        </div>
+
+                        <!-- ==============================================
+                             4. NOTIFICATIONS PREFERENCES SECTION
+                             ============================================== -->
+                        <div id="section-notifications" class="settings-tab-pane hidden" role="tabpanel" tabindex="0" aria-labelledby="settings-tab-notifications">
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h2 class="content-card-title">Notification Preferences</h2>
+                                        <p class="content-card-subtitle">Choose the frequency and channels for banking notifications.</p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-preference-list">
+                                    <div class="profile-preference-row">
+                                        <div class="profile-preference-copy">
+                                            <strong class="profile-preference-title">Transaction Alerts</strong>
+                                            <span class="profile-preference-desc">Real-time debit, credit and transfer push notifications.</span>
+                                        </div>
+                                        <label class="vb-switch">
+                                            <input type="checkbox" id="pref-tx-alerts" checked onchange="updatePreference('txAlerts', this.checked)">
+                                            <span class="vb-switch-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="profile-preference-row">
+                                        <div class="profile-preference-copy">
+                                            <strong class="profile-preference-title">Security Alerts</strong>
+                                            <span class="profile-preference-desc">High-priority notices for new device sign-ins and PIN changes.</span>
+                                        </div>
+                                        <label class="vb-switch">
+                                            <input type="checkbox" id="pref-sec-alerts" checked onchange="updatePreference('secAlerts', this.checked)">
+                                            <span class="vb-switch-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="profile-preference-row">
+                                        <div class="profile-preference-copy">
+                                            <strong class="profile-preference-title">Promotional &amp; Product Updates</strong>
+                                            <span class="profile-preference-desc">News regarding new banking tiers and investment opportunities.</span>
+                                        </div>
+                                        <label class="vb-switch">
+                                            <input type="checkbox" id="pref-promo-alerts" onchange="updatePreference('promoAlerts', this.checked)">
+                                            <span class="vb-switch-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- ==============================================
+                             5. ACCOUNT PREFERENCES (LANGUAGE, CURRENCY)
+                             ============================================== -->
+                        <div id="section-preferences" class="settings-tab-pane hidden" role="tabpanel" tabindex="0" aria-labelledby="settings-tab-preferences">
+                            <section class="content-card">
+                                <div class="content-card-header">
+                                    <div class="content-card-title-group">
+                                        <h2 class="content-card-title">Localization &amp; Currency</h2>
+                                        <p class="content-card-subtitle">Set regional preferences for your dashboard ledger.</p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-localization-form">
+                                    <div class="profile-form-group">
+                                        <label class="spec-label profile-label" for="pref-language">Display Language</label>
+                                        <select id="pref-language" class="currency-text-input profile-input" onchange="updatePreference('lang', this.value)">
+                                            <option value="en" selected>English (India) - en-IN</option>
+                                            <option value="hi">हिन्दी (Hindi)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="profile-form-group">
+                                        <label class="spec-label profile-label" for="pref-currency">Base Currency</label>
+                                        <select id="pref-currency" class="currency-text-input profile-input" onchange="showToast('Base ledger currency is fixed to INR.', 'info')">
+                                            <option value="INR" selected>Indian Rupee (INR - ₹)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="js/env.js"></script>
+    <script src="js/banking-api-client.js?v=vb920"></script>
+    <script>
+        requireCustomer();
+        injectAppShell('profile');
+
+        let profileData = {};
+
+        function switchSettingsSection(sectionId, btn) {
+            document.querySelectorAll('.settings-nav-btn').forEach(b => {
+                b.classList.remove('is-active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            document.querySelectorAll('.settings-tab-pane').forEach(p => p.classList.add('hidden'));
+
+            if (btn) {
+                btn.classList.add('is-active');
+                btn.setAttribute('aria-selected', 'true');
+            }
+            const target = document.getElementById('section-' + sectionId);
+            if (target) target.classList.remove('hidden');
+
+            const url = new URL(window.location);
+            url.hash = sectionId;
+            window.history.replaceState({}, '', url);
+        }
+
+        function toggleEditPersonal(isEditing) {
+            document.getElementById('view-personal-pane').classList.toggle('hidden', isEditing);
+            document.getElementById('edit-personal-form').classList.toggle('hidden', !isEditing);
+            document.getElementById('edit-personal-btn').classList.toggle('hidden', isEditing);
+            document.getElementById('save-personal-btn').classList.toggle('hidden', !isEditing);
+            document.getElementById('cancel-personal-btn').classList.toggle('hidden', !isEditing);
+        }
+
+        function toggleEditContact(isEditing) {
+            document.getElementById('view-contact-pane').classList.toggle('hidden', isEditing);
+            document.getElementById('edit-contact-form').classList.toggle('hidden', !isEditing);
+            document.getElementById('edit-contact-btn').classList.toggle('hidden', isEditing);
+            document.getElementById('save-contact-btn').classList.toggle('hidden', !isEditing);
+            document.getElementById('cancel-contact-btn').classList.toggle('hidden', !isEditing);
+        }
+
+        async function savePersonal() {
+            const gender = document.getElementById('gender').value;
+            try {
+                const res = await apiFetch('/users/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ gender })
+                });
+                if (res.success) {
+                    showToast('Personal details updated.', 'success');
+                    document.getElementById('view-gender').textContent = gender;
+                    toggleEditPersonal(false);
+                }
+            } catch (err) {
+                showToast(err.message || 'Update failed.', 'error');
+            }
+        }
+
+        async function saveContact() {
+            const email = document.getElementById('prof-email').value.trim();
+            const phone = document.getElementById('prof-phone').value.trim();
+            try {
+                const res = await apiFetch('/users/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ email, phone })
+                });
+                if (res.success) {
+                    showToast('Contact details updated.', 'success');
+                    document.getElementById('view-email').textContent = email || '—';
+                    document.getElementById('view-phone').textContent = phone || '—';
+                    toggleEditContact(false);
+                }
+            } catch (err) {
+                showToast(err.message || 'Update failed.', 'error');
+            }
+        }
+
+        async function savePassword(e) {
+            e.preventDefault();
+            const np = document.getElementById('new-password').value;
+            const currentPassword = document.getElementById('current-password').value;
+            const cp = document.getElementById('confirm-password').value;
+            if (np !== cp) {
+                showToast('Passwords do not match.', 'error');
+                return;
+            }
+            try {
+                const res = await apiFetch('/users/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ password: np, currentPassword })
+                });
+                if (res.success) {
+                    showToast('Password changed successfully.', 'success');
+                    document.getElementById('pwd-change-form').reset();
+                }
+            } catch (err) {
+                showToast(err.message || 'Password update failed.', 'error');
+            }
+        }
+
+        function selectThemeMode(mode) {
+            document.querySelectorAll('#section-appearance .payment-method-card').forEach(c => {
+                c.classList.remove('is-active');
+                c.setAttribute('aria-pressed', 'false');
+            });
+            const card = document.getElementById('theme-card-' + mode);
+            if (card) {
+                card.classList.add('is-active');
+                card.setAttribute('aria-pressed', 'true');
+            }
+
+            if (mode === 'system') {
+                const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                applyTheme(isDark ? 'dark' : 'light');
+            } else {
+                applyTheme(mode);
+            }
+        }
+
+        async function loadProfile() {
+            try {
+                const [userRes, accRes] = await Promise.all([
+                    apiFetch('/users/profile').catch(() => ({})),
+                    apiFetch('/accounts').catch(() => ({}))
+                ]);
+
+                if (userRes.success && userRes.data) {
+                    const u = userRes.data;
+                    profileData = u;
+                    const fullName = u.fullName || u.username || getUsername() || 'Account Holder';
+                    document.getElementById('profile-name-text').textContent = fullName.toUpperCase();
+                    document.getElementById('view-username').textContent = u.username || '—';
+                    document.getElementById('prof-username').value = u.username || '';
+                    document.getElementById('view-gender').textContent = u.gender || '—';
+                    document.getElementById('gender').value = u.gender || 'Male';
+                    document.getElementById('view-email').textContent = u.email || '—';
+                    document.getElementById('prof-email').value = u.email || '';
+                    document.getElementById('view-phone').textContent = u.phone || '—';
+                    document.getElementById('prof-phone').value = u.phone || '';
+
+                    const initials = fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'VB';
+                    document.getElementById('profile-avatar-large').textContent = initials;
+                }
+
+                if (accRes.success && accRes.data) {
+                    const acc = accRes.data;
+                    document.getElementById('profile-acc-text').textContent = formatAccountGrouped(acc.accountNumber);
+                    const statusEl = document.getElementById('profile-status-text');
+                    if (statusEl) {
+                        const rawStatus = String(acc.status || 'ACTIVE').trim().toUpperCase();
+                        const label = rawStatus === 'ACTIVE'
+                            ? 'Active'
+                            : rawStatus === 'FROZEN'
+                                ? 'Frozen'
+                                : rawStatus === 'CLOSED'
+                                    ? 'Closed'
+                                    : rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1).toLowerCase();
+                        statusEl.textContent = label;
+                        statusEl.classList.remove('profile-status-active', 'profile-status-frozen', 'profile-status-closed');
+                        if (rawStatus === 'FROZEN') {
+                            statusEl.classList.add('profile-status-frozen');
+                        } else if (rawStatus === 'CLOSED') {
+                            statusEl.classList.add('profile-status-closed');
+                        } else {
+                            statusEl.classList.add('profile-status-active');
+                        }
+                    }
+                }
+            } catch (err) {
+                showToast('Unable to load profile data.', 'error');
+            }
+
+            // Highlight current theme
+            const currentTheme = localStorage.getItem('vb_theme') || 'light';
+            selectThemeMode(currentTheme);
+
+            // Load saved user preferences
+            loadUserPreferences();
+
+            // Check URL hash for direct tab linking
+            if (window.location.hash) {
+                const sec = window.location.hash.replace('#', '');
+                const btn = Array.from(document.querySelectorAll('.settings-nav-btn')).find(b => b.textContent.toLowerCase().includes(sec));
+                if (btn) switchSettingsSection(sec, btn);
+            }
+        }
+
+        function loadUserPreferences() {
+            try {
+                const prefs = JSON.parse(localStorage.getItem('vb_user_prefs') || '{"txAlerts":true,"secAlerts":true,"promoAlerts":false,"lang":"en"}');
+                const txEl = document.getElementById('pref-tx-alerts');
+                const secEl = document.getElementById('pref-sec-alerts');
+                const promoEl = document.getElementById('pref-promo-alerts');
+                const langEl = document.getElementById('pref-language');
+                if (txEl) txEl.checked = Boolean(prefs.txAlerts);
+                if (secEl) secEl.checked = Boolean(prefs.secAlerts);
+                if (promoEl) promoEl.checked = Boolean(prefs.promoAlerts);
+                if (langEl) langEl.value = prefs.lang || 'en';
+            } catch (_) {}
+        }
+
+        function updatePreference(key, val) {
+            try {
+                const prefs = JSON.parse(localStorage.getItem('vb_user_prefs') || '{"txAlerts":true,"secAlerts":true,"promoAlerts":false,"lang":"en"}');
+                prefs[key] = val;
+                localStorage.setItem('vb_user_prefs', JSON.stringify(prefs));
+                showToast('Settings saved successfully.', 'success');
+            } catch (_) {
+                showToast('Unable to save preference.', 'error');
+            }
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

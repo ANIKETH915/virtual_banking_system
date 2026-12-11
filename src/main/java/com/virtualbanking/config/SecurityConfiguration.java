@@ -68,9 +68,12 @@ public class SecurityConfiguration {
             )
             .authorizeHttpRequests(auth -> auth
                 // Public API endpoints (transaction PIN create/status require a JWT)
-                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/reset-password").permitAll()
+                .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                 // Static Web resources
                 .requestMatchers("/", "/*.html", "/css/**", "/js/**", "/images/**", "/favicon.ico").permitAll()
+                // Render health check only; every other actuator endpoint is denied regardless of exposure config
+                .requestMatchers("/actuator/health").permitAll()
+                .requestMatchers("/actuator/**").denyAll()
                 // Admin endpoints
                 .requestMatchers("/api/admin/**", "/admin/**").hasAuthority("ROLE_ADMIN")
                 // All other API endpoints require authentication

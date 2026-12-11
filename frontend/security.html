@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Center — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb930">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb930">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb930">
+</head>
+<body class="page-bank">
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <main id="main-content" class="dashboard-page">
+
+                <!-- Page Header Component -->
+                <div class="page-header-row">
+                    <div class="page-header-text">
+                        <h1 class="page-title">Security Center</h1>
+                        <p class="page-subtitle">Protect your account, manage your credentials and understand how your session is secured.</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <a href="dashboard.html" target="_self" class="btn-secondary account-back-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            <span>Back to Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Security Overview Banner -->
+                <section class="account-card-hero security-hero" aria-label="Security Status Overview">
+                    <div class="account-card-top">
+                        <div class="account-brand-wrap">
+                            <div class="account-brand-icon security-brand-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </div>
+                            <div>
+                                <span class="account-brand-name">Security &amp; Authentication</span>
+                                <span class="account-brand-type">Transaction PIN protection and session security</span>
+                            </div>
+                        </div>
+                        <span class="account-status-pill">
+                            <span class="pulse-dot-green"></span>
+                            <span>SESSION ACTIVE</span>
+                        </span>
+                    </div>
+
+                    <div class="security-hero-main">
+                        <div>
+                            <div class="security-hero-label">Account Status</div>
+                            <div class="security-hero-title">Signed In</div>
+                        </div>
+
+                        <div class="security-hero-actions">
+                            <span class="security-pin-note-pill">PIN set during onboarding</span>
+                        </div>
+                    </div>
+
+                    <div class="account-card-bottom security-hero-bottom">
+                        <div class="account-info-block">
+                            <span class="account-info-lbl">Session Type</span>
+                            <span class="account-info-val">Token-based sign-in</span>
+                        </div>
+                        <div class="account-info-block">
+                            <span class="account-info-lbl">Transaction PIN</span>
+                            <span class="account-info-val security-value-positive">Required for payments</span>
+                        </div>
+                        <div class="account-info-block account-info-block-right">
+                            <span class="account-info-lbl">Active Session</span>
+                            <span class="account-info-val">This browser</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security Pillars Grid -->
+                <section class="tx-stats-grid" aria-label="Security Pillars">
+                    <div class="tx-stat-card">
+                        <div class="tx-stat-top">
+                            <span class="tx-stat-label">Transaction PIN</span>
+                            <div class="quick-action-icon-box icon-box-green dashboard-stat-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </div>
+                        </div>
+                        <div class="tx-stat-value security-stat-value security-stat-positive">Required</div>
+                    </div>
+
+                    <div class="tx-stat-card">
+                        <div class="tx-stat-top">
+                            <span class="tx-stat-label">Login Password</span>
+                            <div class="quick-action-icon-box icon-box-blue dashboard-stat-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-1.5 1.5L14 9m0 0l-3 3m3-3l3 3m-6-3l-3 3M3 21l6-6m-3 3l3-3"></path><circle cx="7.5" cy="7.5" r="4.5"></circle></svg>
+                            </div>
+                        </div>
+                        <div class="tx-stat-value security-stat-value">Active</div>
+                    </div>
+
+                    <div class="tx-stat-card">
+                        <div class="tx-stat-top">
+                            <span class="tx-stat-label">Two-Factor Auth</span>
+                            <div class="quick-action-icon-box icon-box-indigo dashboard-stat-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                        </div>
+                        <div class="tx-stat-value security-stat-value security-stat-muted">Not enabled</div>
+                    </div>
+
+                    <div class="tx-stat-card">
+                        <div class="tx-stat-top">
+                            <span class="tx-stat-label">Current Session</span>
+                            <div class="quick-action-icon-box icon-box-amber dashboard-stat-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                            </div>
+                        </div>
+                        <div class="tx-stat-value security-stat-value">This device</div>
+                    </div>
+                </section>
+
+                <!-- Two-Column Layout: Controls & Session Protection -->
+                <div class="two-col-layout">
+
+                    <!-- Left: Security Credentials -->
+                    <section class="content-card" aria-label="Credential Controls">
+                        <div class="content-card-header">
+                            <div class="content-card-title-group">
+                                <h2 class="content-card-title">Security Credentials</h2>
+                                <p class="content-card-subtitle">Manage your passwords and payment verification.</p>
+                            </div>
+                        </div>
+
+                        <div class="security-setting-list">
+                            <div class="security-setting-row">
+                                <div class="security-setting-copy">
+                                    <strong class="security-setting-title">Transaction PIN Verification</strong>
+                                    <span class="security-setting-desc">Required for outgoing transfers, withdrawals and card reveals. Changing an existing PIN is not available yet.</span>
+                                </div>
+                            </div>
+
+                            <div class="security-setting-row">
+                                <div class="security-setting-copy">
+                                    <strong class="security-setting-title">Account Sign-In Password</strong>
+                                    <span class="security-setting-desc">Change your password from your profile settings.</span>
+                                </div>
+                                <a href="profile.html#security" class="btn-secondary security-setting-btn" target="_self">Update</a>
+                            </div>
+
+                            <div class="security-setting-row">
+                                <div class="security-setting-copy">
+                                    <strong class="security-setting-title">Alert Preferences</strong>
+                                    <span class="security-setting-desc">Choose which account and transaction alerts you receive.</span>
+                                </div>
+                                <a href="profile.html#notifications" class="btn-secondary security-setting-btn" target="_self">Manage</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Right: Session Protection -->
+                    <section class="content-card" aria-label="Session Protection">
+                        <div class="content-card-header">
+                            <div class="content-card-title-group">
+                                <h2 class="content-card-title">Session Protection</h2>
+                                <p class="content-card-subtitle">How this session is secured</p>
+                            </div>
+                        </div>
+
+                        <div class="security-event-list">
+                            <div class="security-event">
+                                <div class="check-icon-circle security-event-icon" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <div class="security-event-body">
+                                    <div class="security-event-head">
+                                        <strong class="security-event-title">Signed-in session</strong>
+                                        <span class="security-event-tag">Current</span>
+                                    </div>
+                                    <p class="security-event-text">This browser holds a signed token that expires automatically. Sign out when using a shared device.</p>
+                                </div>
+                            </div>
+
+                            <div class="security-event">
+                                <div class="check-icon-circle security-event-icon" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <div class="security-event-body">
+                                    <div class="security-event-head">
+                                        <strong class="security-event-title">Transaction PIN required</strong>
+                                        <span class="security-event-tag">Always</span>
+                                    </div>
+                                    <p class="security-event-text">Transfers, withdrawals and card reveals need your PIN, even while you are signed in.</p>
+                                </div>
+                            </div>
+
+                            <div class="security-event">
+                                <div class="check-icon-circle security-event-icon" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <div class="security-event-body">
+                                    <div class="security-event-head">
+                                        <strong class="security-event-title">Encrypted connection</strong>
+                                        <span class="security-event-tag">HTTPS</span>
+                                    </div>
+                                    <p class="security-event-text">Traffic between your browser and the server is encrypted over HTTPS on the deployed site.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="js/env.js"></script>
+    <script src="js/banking-api-client.js?v=vb930"></script>
+    <script>
+        requireCustomer();
+        injectAppShell('security');
+    </script>
+</body>
+</html>

@@ -1,22 +1,15 @@
 spring:
   datasource:
-    url: ${DB_URL:${DATABASE_URL:jdbc:postgresql://localhost:5432/virtualbank}}
-    username: ${DB_USERNAME:}
-    password: ${DB_PASSWORD:}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/virtualbank}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:change-me}
     driver-class-name: org.postgresql.Driver
   jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: ${DDL_AUTO:update}
     show-sql: false
     properties:
       hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
-
-app:
-  jwt:
-    # In production (postgresql profile), JWT_SECRET must be supplied via environment variable.
-    # Leaving the fallback empty ensures fail-fast startup rejection if JWT_SECRET is not provided on Render.
-    secret: ${JWT_SECRET:}
-    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
-  cors:
-    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:8080,http://127.0.0.1:8080,https://virtual-banking-system-git-master-aniketh.vercel.app,https://*.vercel.app}

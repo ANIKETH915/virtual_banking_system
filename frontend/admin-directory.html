@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers Directory — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb1020">
+    <link rel="stylesheet" href="css/banking-layout.css?v=vb1020">
+    <link rel="stylesheet" href="css/customer-pages.css?v=vb1020">
+    <link rel="stylesheet" href="css/admin-dashboard.css?v=vb1020">
+</head>
+<body class="page-bank">
+    <!-- Master Admin Shell -->
+    <div class="dashboard-shell">
+        <div id="shell-sidebar"></div>
+
+        <div class="dashboard-body bk-app-layout">
+            <div id="shell-header"></div>
+
+            <!-- Ambient Canvas -->
+            <div class="vb-ambient-canvas" aria-hidden="true">
+                <div class="vb-ambient-dots"></div>
+                <div class="vb-ambient-orb-top"></div>
+                <div class="vb-ambient-orb-bottom"></div>
+            </div>
+
+            <main id="main-content" class="dashboard-page">
+                <!-- Customer List View -->
+                <div id="dir-list">
+                    <div class="page-header-row">
+                        <div class="page-header-text">
+                            <div class="admin-kicker">Customer Management</div>
+                            <h1 class="page-title">Customer Directory</h1>
+                            <p class="page-subtitle">Search, inspect customer accounts, contact information and banking dossiers.</p>
+                        </div>
+                        <div class="page-header-actions admin-header-actions-end">
+                            <a href="register.html" class="btn-primary admin-onboard-btn" target="_self">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                <span>Onboard Customer</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Search & Filter Toolbar -->
+                    <div class="admin-toolbar">
+                        <div class="admin-search-box">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="admin-search-icon" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="search" id="dir-search" aria-label="Search customers" placeholder="Search customers by username, account, email, or phone…">
+                        </div>
+                        <div class="admin-chips" id="dir-chips" role="group" aria-label="Account status">
+                            <button type="button" class="admin-chip-btn is-on" data-status="">All Customers</button>
+                            <button type="button" class="admin-chip-btn" data-status="ACTIVE">Active</button>
+                            <button type="button" class="admin-chip-btn" data-status="INACTIVE">Inactive</button>
+                        </div>
+                    </div>
+
+                    <!-- Customer Directory Table -->
+                    <div class="admin-card admin-card-flush">
+                        <div id="dir-body"></div>
+                    </div>
+                </div>
+
+                <!-- Customer Detail / Dossier View (Hidden by default) -->
+                <div id="dir-detail" class="hidden"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/env.js"></script>
+    <script src="js/banking-api-client.js?v=vb1020"></script>
+    <script src="js/admin-operations.js?v=vb1020"></script>
+    <script>
+        requireAdmin();
+        injectOpsShell('directory');
+
+        let directoryUsers = [];
+        let allTx = [];
+        let statusFilter = '';
+
+        function filteredUsers() {
+            const q = document.getElementById('dir-search').value.trim().toLowerCase();
+            return directoryUsers.filter((u) => {
+                if (!opsIsCustomer(u)) return false;
+                if (statusFilter === 'ACTIVE' && !opsIsActiveAccount(u)) return false;
+                if (statusFilter === 'INACTIVE' && opsIsActiveAccount(u)) return false;
+                if (!q) return true;
+                return [u.username, u.email, u.phone, u.accountNumber].join(' ').toLowerCase().includes(q);
+            });
+        }
+
+        function renderDirectory() {
+            const body = document.getElementById('dir-body');
+            const rows = filteredUsers();
+            const q = document.getElementById('dir-search').value.trim();
+            if (!directoryUsers.filter(opsIsCustomer).length) {
+                body.innerHTML = opsEmpty('No customers registered yet.', 'Customer accounts will appear here when users register.');
+                return;
+            }
+            if (!rows.length) {
+                body.innerHTML = opsEmpty(q ? 'No matching customers.' : 'No customers match the current filter.', 'Try adjusting your search terms or filter selection.');
+                return;
+            }
+            body.innerHTML = `
+                <div class="admin-table-wrap admin-table-wrap-flush desk-only">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Account Number</th>
+                                <th>Email Address</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Joined Date</th>
+                                <th class="admin-col-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows.map((u) => `
+                                <tr class="admin-row-clickable" data-open="${opsEscape(u.username)}">
+                                    <td><strong>${opsEscape(u.username)}</strong></td>
+                                    <td class="font-id id-mono">${opsHasAccount(u) ? opsEscape(opsAccount(u.accountNumber)) + opsCopyBtn(u.accountNumber, 'Account number') : '—'}</td>
+                                    <td class="admin-cell-muted">${opsEscape(u.email || '—')}</td>
+                                    <td class="admin-cell-muted">${opsEscape(u.phone || '—')}</td>
+                                    <td>${opsStatusBadge(u)}</td>
+                                    <td class="admin-nowrap">${opsEscape(opsDate(u.createdAt))}</td>
+                                    <td class="admin-col-right">
+                                        <button type="button" class="btn-secondary admin-view-link-sm">View Profile</button>
+                                    </td>
+                                </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="hand-only admin-mobile-list">
+                    ${rows.map((u) => `
+                        <article class="tx-card-mobile admin-cust-card-mobile admin-card-clickable" data-open="${opsEscape(u.username)}">
+                            <div class="admin-card-mobile-head">
+                                <span class="admin-mobile-date">${opsEscape(opsDate(u.createdAt))}</span>
+                                ${opsStatusBadge(u)}
+                            </div>
+                            <p class="admin-mobile-name">${opsEscape(u.username)}</p>
+                            <p class="admin-mobile-acc">${opsHasAccount(u) ? opsEscape(opsAccount(u.accountNumber)) : 'No account yet'}</p>
+                            <p class="dir-mobile-email">${opsEscape(u.email || '—')}</p>
+                            <button type="button" class="btn-secondary admin-view-link-sm">View Profile</button>
+                        </article>`).join('')}
+                </div>`;
+
+            bindOpsCopies(body);
+            body.querySelectorAll('[data-open]').forEach((el) => {
+                el.addEventListener('click', (e) => {
+                    if (e.target.closest('button[data-copy]')) return;
+                    openDetails(el.getAttribute('data-open'));
+                });
+            });
+        }
+
+        function customerTx(username) {
+            return allTx.filter((tx) => String(tx.username || '').toLowerCase() === String(username || '').toLowerCase()).slice(0, 10);
+        }
+
+        async function openDetails(username) {
+            const u = directoryUsers.find((x) => x.username === username);
+            if (!u) return;
+            const txs = customerTx(username);
+            document.getElementById('dir-list').classList.add('hidden');
+            const detail = document.getElementById('dir-detail');
+            detail.classList.remove('hidden');
+            const acc = opsHasAccount(u) ? opsAccount(u.accountNumber) : '—';
+            history.replaceState(null, '', 'admin-directory.html?user=' + encodeURIComponent(u.username));
+
+            let userCard = null;
+            try {
+                const cardRes = await apiFetch('/admin/users/' + encodeURIComponent(u.username) + '/card');
+                if (cardRes && cardRes.data) userCard = cardRes.data;
+            } catch (_) {}
+
+            const accountFrozen = String(u.status || '').toUpperCase() === 'FROZEN';
+
+            detail.innerHTML = `
+                <div class="dir-back-row">
+                    <button type="button" class="btn-secondary dir-back-btn" id="dir-back">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        <span>Back to Directory</span>
+                    </button>
+                </div>
+
+                <div class="ops-dossier">
+                    <section class="ops-plate" aria-label="Customer identity card">
+                        <div>
+                            <p class="prod">VirtualBank · Customer Identity</p>
+                            <div class="ops-avatar">${opsEscape(opsInitials(u.username))}</div>
+                            <h2 class="holder">${opsEscape(u.username)}</h2>
+                            <p class="pan">${opsEscape(acc)}</p>
+                        </div>
+                        <div class="foot">
+                            <div>${opsStatusBadge(u)}</div>
+                            ${opsHasAccount(u) ? opsCopyBtn(u.accountNumber, 'Account number') : ''}
+                        </div>
+                    </section>
+
+                    <div class="ops-spec">
+                        <div class="admin-kicker">Account Information</div>
+                        <h2 class="admin-section-title">Digital Savings Record</h2>
+
+                        <dl class="dl-flush-bottom">
+                            <div class="dl-row"><dt>Account Type</dt><dd>Digital Savings / INR</dd></div>
+                            <div class="dl-row"><dt>Available Balance</dt><dd class="font-amount id-balance-value">${formatINR(u.balance)}</dd></div>
+                            <div class="dl-row"><dt>Daily Withdrawal Limit</dt><dd class="font-amount">${formatINR(u.withdrawalLimit)}</dd></div>
+                            <div class="dl-row"><dt>Account Opened</dt><dd>${opsEscape(opsDate(u.createdAt))}</dd></div>
+                            <div class="dl-row"><dt>Account Status</dt><dd>${opsStatusBadge(u)}</dd></div>
+                        </dl>
+                        <div class="dir-action-row">
+                            ${accountFrozen ? `
+                                <button type="button" class="btn-primary dir-action-btn dir-action-unfreeze" data-status-action="ACTIVE">Unfreeze Account</button>
+                            ` : `
+                                <button type="button" class="btn-secondary dir-action-btn dir-action-freeze-account" data-status-action="FROZEN">Freeze Account</button>
+                            `}
+                        </div>
+
+                        <div class="dir-divider"></div>
+
+                        <div class="admin-kicker">Card Management</div>
+                        <h3 class="admin-section-title admin-section-title-sm">Virtual Debit Card</h3>
+                        ${userCard ? `
+                        <dl class="dl-flush-bottom">
+                            <div class="dl-row"><dt>Card Number</dt><dd class="font-id id-mono dir-mono-strong">${opsEscape(userCard.maskedCardNumber || '•••• •••• •••• ••••')}</dd></div>
+                            <div class="dl-row"><dt>Cardholder</dt><dd>${opsEscape(userCard.cardHolderName || u.username)}</dd></div>
+                            <div class="dl-row"><dt>Expiry Date</dt><dd>${opsEscape(userCard.expiryDate || '12/29')}</dd></div>
+                            <div class="dl-row"><dt>Card Status</dt><dd><span class="dir-card-badge ${userCard.isFrozen ? 'dir-card-badge-frozen' : 'dir-card-badge-active'}">${userCard.isFrozen ? 'FROZEN' : 'ACTIVE'}</span></dd></div>
+                        </dl>
+                        <div class="dir-action-row">
+                            ${userCard.isFrozen ? `
+                                <button type="button" class="btn-primary dir-action-btn dir-action-unfreeze" data-card-freeze="true">Unfreeze Card</button>
+                            ` : `
+                                <button type="button" class="btn-secondary dir-action-btn dir-action-freeze-card" data-card-freeze="true">Freeze Card</button>
+                            `}
+                        </div>
+                        ` : `<p class="dir-empty-note">No card issued yet.</p>`}
+                    </div>
+                </div>
+
+                <!-- Recent Activity Section -->
+                <section class="admin-card dir-activity-card">
+                    <div class="admin-card-head">
+                        <h2>Recent Activity for ${opsEscape(u.username)}</h2>
+                        <span class="dir-activity-count">${txs.length} recorded operations</span>
+                    </div>
+                    ${txs.length ? `
+                        <div class="admin-table-wrap admin-table-wrap-flush desk-only">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Reference</th>
+                                        <th>Type</th>
+                                        <th>Description</th>
+                                        <th class="amt">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${txs.map((tx) => `
+                                        <tr>
+                                            <td class="admin-nowrap">${opsEscape(opsDate(tx.createdAt))}</td>
+                                            <td class="font-id id-mono dir-mono-strong">${opsEscape(tx.transactionRef || '—')}</td>
+                                            <td>${opsTxBadge(tx)}</td>
+                                            <td class="admin-cell-muted">${opsEscape(tx.description || '—')}</td>
+                                            <td class="amt font-amount ${opsTxAmtClass(tx)}">${formatINR(Math.abs(tx.amount || 0))}</td>
+                                        </tr>`).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="hand-only">${txs.map(opsTxCard).join('')}</div>` : opsEmpty('No transactions yet.', 'This customer has no recorded transaction ledger history.')}
+                </section>
+            `;
+
+            bindOpsCopies(detail);
+            document.getElementById('dir-back').addEventListener('click', closeDetails);
+            detail.querySelectorAll('[data-status-action]').forEach((btn) => {
+                btn.addEventListener('click', () => setCustomerStatus(u.username, btn.getAttribute('data-status-action')));
+            });
+            detail.querySelectorAll('[data-card-freeze]').forEach((btn) => {
+                btn.addEventListener('click', () => setCustomerCardFreeze(u.username));
+            });
+            window.scrollTo(0, 0);
+        }
+
+        async function setCustomerCardFreeze(username) {
+            try {
+                const res = await apiFetch('/admin/users/' + encodeURIComponent(username) + '/card/freeze', {
+                    method: 'PUT'
+                });
+                if (res.success && res.data) {
+                    showToast(res.message || (res.data.isFrozen ? 'Card frozen successfully' : 'Card unfrozen successfully'), 'success');
+                    await openDetails(username);
+                }
+            } catch (err) {
+                showToast(err.message || 'Failed to update card status', 'error');
+            }
+        }
+
+        async function setCustomerStatus(username, newStatus) {
+            try {
+                const res = await apiFetch('/admin/users/' + encodeURIComponent(username) + '/status', {
+                    method: 'PUT',
+                    body: JSON.stringify({ status: newStatus })
+                });
+                if (res.success && res.data) {
+                    const idx = directoryUsers.findIndex(x => x.username === username);
+                    if (idx !== -1) {
+                        directoryUsers[idx].status = res.data.status;
+                        directoryUsers[idx].freezeSource = res.data.freezeSource;
+                    }
+                    showToast('Account status updated to ' + newStatus, 'success');
+                    openDetails(username);
+                }
+            } catch (err) {
+                showToast(err.message || 'Failed to update account status', 'error');
+            }
+        }
+
+        function closeDetails() {
+            document.getElementById('dir-detail').classList.add('hidden');
+            document.getElementById('dir-list').classList.remove('hidden');
+            history.replaceState(null, '', 'admin-directory.html');
+        }
+
+        async function loadDirectory() {
+            const body = document.getElementById('dir-body');
+            body.innerHTML = opsSkeletonRows(8);
+            try {
+                directoryUsers = await fetchOpsUsers();
+                try { allTx = await fetchOpsTransactions(); } catch (_) { allTx = []; }
+                renderDirectory();
+                const wanted = new URLSearchParams(window.location.search).get('user');
+                if (wanted) openDetails(wanted);
+            } catch (err) {
+                body.innerHTML = opsError('Unable to load customers directory.', (err && err.message) || 'Please try again in a moment.');
+                const retry = document.getElementById('ops-retry');
+                if (retry) retry.addEventListener('click', loadDirectory);
+            }
+        }
+
+        document.getElementById('dir-search').addEventListener('input', renderDirectory);
+        document.getElementById('dir-chips').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-status]');
+            if (!btn) return;
+            statusFilter = btn.getAttribute('data-status') || '';
+            document.querySelectorAll('#dir-chips button').forEach((b) => b.classList.toggle('is-on', b === btn));
+            renderDirectory();
+        });
+        loadDirectory();
+    </script>
+</body>
+</html>

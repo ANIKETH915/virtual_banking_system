@@ -1,28 +1,18 @@
-﻿# Maven and build outputs
-target/
-*.class
-*.jar
-*.war
-*.ear
-
-# Git & IDEs
-.git/
+.git
 .gitignore
-.idea/
+.idea
+.vscode
+.mvn
+target
+frontend
+node_modules
+*.md
 *.iml
-.vscode/
-
-# Logs and OS files
 *.log
 logs/
-.DS_Store
-Thumbs.db
-
-# Local environment and secrets
 .env
 .env.*
 !.env.example
-
-# Scratch and documentation
-scratch/
-README.md
+PROJECT_STRUCTURE_REPORT.txt
+Dockerfile
+.dockerignore

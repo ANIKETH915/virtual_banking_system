@@ -3,7 +3,6 @@ package com.virtualbanking.controller;
 import com.virtualbanking.dto.ApiResponse;
 import com.virtualbanking.dto.JwtResponse;
 import com.virtualbanking.dto.LoginRequest;
-import com.virtualbanking.dto.PasswordResetRequest;
 import com.virtualbanking.dto.RegisterRequest;
 import com.virtualbanking.service.AuthenticationService;
 import jakarta.validation.Valid;
@@ -30,9 +29,4 @@ public class AuthenticationController {
         return ResponseEntity.ok(ApiResponse.success("Login successful", response));
     }
 
-    @PostMapping("/reset-password")
-    public ResponseEntity<ApiResponse<Void>> resetPassword(@Valid @RequestBody PasswordResetRequest request) {
-        authenticationService.resetPassword(request);
-        return ResponseEntity.ok(ApiResponse.ok("Password reset successful. Please sign in with your new password.", null));
-    }
 }

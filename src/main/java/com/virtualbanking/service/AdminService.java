@@ -45,7 +45,8 @@ public class AdminService {
         this.cardService = cardService;
     }
 
-    @Transactional(readOnly = true)
+    // Delegates to CardService.getCardResponse(), which may lazily create and save a Card; must not be readOnly.
+    @Transactional
     public CardResponse getUserCard(String username) {
         if (cardService == null) {
             throw new IllegalStateException("CardService is not configured");

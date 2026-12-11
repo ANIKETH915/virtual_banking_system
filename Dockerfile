@@ -1,45 +1,42 @@
-# ------------------------------------------------------------------------------
-# Build Stage: Compile and package the Spring Boot application using Maven & Java 17
-# ------------------------------------------------------------------------------
-FROM maven:3.9-eclipse-temurin-17 AS builder
+# ============================================================================
+# VirtualBank Backend — multi-stage build
+# Stage 1 compiles the executable jar with Maven + JDK 17.
+# Stage 2 runs it on a minimal JRE 17 image as a non-root user.
+# Both stages pin Java 17 explicitly so the build matches pom.xml
+# regardless of the Java version installed on the host machine.
+# ============================================================================
 
-WORKDIR /app
+# ---- Stage 1: Build ----
+FROM maven:3.9.9-eclipse-temurin-17 AS build
+WORKDIR /build
 
-# Copy pom.xml and pre-fetch dependencies for efficient Docker layer caching
+# Copy only the POM first so dependency resolution is cached
+# independently of source code changes.
 COPY pom.xml .
-RUN mvn dependency:go-offline -B
+RUN mvn -q -B dependency:go-offline
 
-# Copy project source code
+# Now copy the actual source and build the executable jar.
 COPY src ./src
+RUN mvn -q -B clean package -DskipTests
 
-# Exclude static frontend files from backend container build so static/ is not bundled into the JAR
-RUN rm -rf src/main/resources/static
-
-# Build the executable Spring Boot JAR skipping tests
-RUN mvn clean package -DskipTests -B
-
-# ------------------------------------------------------------------------------
-# Runtime Stage: Lightweight Eclipse Temurin JRE 17 runtime container
-# ------------------------------------------------------------------------------
-FROM eclipse-temurin:17-jre-jammy
-
+# ---- Stage 2: Runtime ----
+FROM eclipse-temurin:17-jre-jammy AS runtime
 WORKDIR /app
 
-# Create a non-root system user and group for enhanced container security
-RUN groupadd --system spring && useradd --system --gid spring spring
+# Run as a non-root user.
+RUN groupadd --system virtualbank \
+    && useradd --system --gid virtualbank --no-create-home virtualbank
 
-# Copy the generated JAR artifact from the builder stage
-COPY --from=builder /app/target/virtual-banking-system-*.jar /app/app.jar
+COPY --from=build /build/target/virtual-banking-system-1.0.0.jar app.jar
+RUN chown virtualbank:virtualbank app.jar
 
-# Adjust file ownership to the non-root user
-RUN chown -R spring:spring /app
+USER virtualbank
 
-# Switch to non-root user
-USER spring:spring
+# MaxRAMPercentage lets the JVM size its heap from the container's
+# actual memory limit instead of the host's, which matters on
+# Render's free tier (512MB).
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=75.0"
 
-# Default port configuration (overridden at runtime by Render via PORT environment variable)
-ENV PORT=8080
 EXPOSE 8080
 
-# Run Spring Boot application
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]

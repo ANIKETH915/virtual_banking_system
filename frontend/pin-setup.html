@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Transaction PIN — VirtualBank</title>
+    <link rel="stylesheet" href="css/banking-theme.css?v=vb930">
+    <link rel="stylesheet" href="css/pin-security.css?v=vb60">
+</head>
+<body class="page-pin">
+    <a class="skip-link" href="#pin-main">Skip to PIN setup</a>
+
+    <!-- Full-Page FinTech Security Ambient Canvas -->
+    <div class="pin-ambient-wrapper" aria-hidden="true">
+        <div class="pin-ambient-orb pin-orb-1"></div>
+        <div class="pin-ambient-orb pin-orb-2"></div>
+        <div class="pin-ambient-orb pin-orb-3"></div>
+
+        <div class="pin-grid-texture"></div>
+
+        <div class="pin-decor-curve">
+            <svg width="100%" height="100%" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+                <path d="M-80 300 C 280 140, 620 420, 1040 200 S 1480 320, 1600 160" stroke="rgba(29, 78, 216, 0.05)" stroke-width="1.5" stroke-dasharray="6 8"/>
+                <path d="M-40 660 C 320 460, 680 700, 1080 460 S 1440 540, 1580 400" stroke="rgba(99, 102, 241, 0.04)" stroke-width="1.2"/>
+                <path d="M 80 800 C 440 620, 820 740, 1260 540" stroke="rgba(16, 185, 129, 0.035)" stroke-width="1.2"/>
+
+                <circle cx="260" cy="210" r="3.5" fill="#3B82F6" opacity="0.4" filter="drop-shadow(0 0 4px rgba(59,130,246,0.6))"/>
+                <circle cx="680" cy="380" r="3" fill="#6366F1" opacity="0.35" filter="drop-shadow(0 0 3px rgba(99,102,241,0.5))"/>
+                <circle cx="1060" cy="210" r="3.5" fill="#10B981" opacity="0.45" filter="drop-shadow(0 0 4px rgba(16,185,129,0.6))"/>
+                <circle cx="480" cy="600" r="3" fill="#3B82F6" opacity="0.35" filter="drop-shadow(0 0 3px rgba(59,130,246,0.5))"/>
+                <circle cx="980" cy="520" r="3.5" fill="#10B981" opacity="0.4" filter="drop-shadow(0 0 4px rgba(16,185,129,0.6))"/>
+            </svg>
+        </div>
+
+        <!-- Faint Strategic Security & Banking Watermarks -->
+        <div class="pin-watermark-symbol sym-1">₹</div>
+        <div class="pin-watermark-symbol sym-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2L4 5.5V12c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5.5L12 2z"/></svg>
+        </div>
+        <div class="pin-watermark-symbol sym-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="pin-watermark-symbol sym-4">+</div>
+
+        <div class="pin-watermark-shield">
+            <svg width="220" height="260" viewBox="0 0 24 28" fill="none">
+                <path d="M12 2L3 6V13C3 19.5 7 24.5 12 26C17 24.5 21 19.5 21 13V6L12 2Z" stroke="rgba(29, 78, 216, 0.035)" stroke-width="1.2" fill="none"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Translucent Minimal Header -->
+    <header class="pin-minimal-header">
+        <a href="dashboard.html" class="pin-brand-link" target="_self">
+            <div class="pin-brand-icon">
+                <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+                    <path d="M7 9L14 27L21 9" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 27C17 27 26 27 26 21.5C26 17 20 17 14.5 17" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M14.5 17C18.5 17 24.5 17 24.5 13C24.5 9 19.5 9 14 9" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+                    <circle cx="26" cy="9" r="2.2" fill="#10B981"/>
+                </svg>
+            </div>
+            <div class="pin-brand-texts">
+                <div class="pin-brand-row">
+                    <span class="pin-brand-title">VirtualBank</span>
+                    <span class="pin-brand-badge">SECURE</span>
+                </div>
+                <span class="pin-brand-tagline">Transaction Authorization Engine</span>
+            </div>
+        </a>
+
+        <button type="button" class="pin-cancel-btn" onclick="handleLogout()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Logout</span>
+        </button>
+    </header>
+
+    <!-- Main Viewport Container -->
+    <main id="pin-main" class="pin-viewport">
+        <div id="pin-flow" class="pin-workspace-card">
+
+            <div class="pin-two-col-grid">
+
+                <!-- Left Side: Security Explanation -->
+                <section class="pin-story-col" aria-label="Security Information">
+
+                    <div class="pin-kicker-pill">
+                        <span class="pin-pdot"></span>
+                        <span>SECURE YOUR ACCOUNT</span>
+                    </div>
+
+                    <h1 id="pin-title" class="pin-main-heading">
+                        Create your transaction <span class="vb-blue-accent">PIN.</span>
+                    </h1>
+
+                    <p class="pin-main-lede" id="pin-lede">
+                        Your 4-digit PIN authorizes deposits, withdrawals and transfers. It is not your login password.
+                    </p>
+
+                    <!-- Security Core Card -->
+                    <div class="pin-security-card" aria-hidden="true">
+                        <div class="pin-sec-header">
+                            <div class="pin-sec-chip">
+                                <span class="pin-pdot pulse-dot"></span>
+                                <span>SECURE CORE</span>
+                            </div>
+                            <span class="pin-sec-enc">HASHED STORAGE</span>
+                        </div>
+
+                        <div class="pin-sec-center">
+                            <div class="pin-shield-orbit">
+                                <div class="pin-shield-glow"></div>
+                                <div class="pin-shield-badge">
+                                    <svg width="34" height="34" viewBox="0 0 24 28" fill="none">
+                                        <path d="M12 2L3 6V13C3 19.5 7 24.5 12 26C17 24.5 21 19.5 21 13V6L12 2Z" fill="url(#shieldGrad)" stroke="#60A5FA" stroke-width="1.5"/>
+                                        <polyline points="9 13.5 11.5 16 15.5 11" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <defs>
+                                            <linearGradient id="shieldGrad" x1="12" y1="2" x2="12" y2="26" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#1D4ED8"/>
+                                                <stop offset="1" stop-color="#0F172A"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="pin-sec-title">TRANSACTION PROTECTED</div>
+                            <div class="pin-sec-sub">Your PIN is hashed before it is stored</div>
+                        </div>
+
+                        <!-- Mini Floating Virtual Debit Card Preview -->
+                        <div class="pin-mini-card-preview">
+                            <div class="pin-mcard-top">
+                                <span>VirtualBank</span>
+                                <span class="pin-mcard-pill">VIRTUAL</span>
+                            </div>
+                            <div class="pin-mcard-chip"></div>
+                            <div class="pin-mcard-pan">•••• 4821</div>
+                        </div>
+
+                        <!-- Core Features Row -->
+                        <div class="pin-sec-features">
+                            <span class="pin-sec-feature">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                Secure PIN
+                            </span>
+                            <span>•</span>
+                            <span class="pin-sec-feature">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                Hashed storage
+                            </span>
+                            <span>•</span>
+                            <span class="pin-sec-feature">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                Transaction protected
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Security Information Section -->
+                    <div class="pin-info-section">
+                        <h2 class="pin-info-heading">Your PIN protects every transaction.</h2>
+
+                        <div class="pin-info-grid">
+                            <div class="pin-info-item">
+                                <div class="pin-info-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                </div>
+                                <div class="pin-info-content">
+                                    <strong>Private</strong>
+                                    <span>Never share your PIN with anyone.</span>
+                                </div>
+                            </div>
+
+                            <div class="pin-info-item">
+                                <div class="pin-info-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <div class="pin-info-content">
+                                    <strong>Protected</strong>
+                                    <span>Used to authorize sensitive transactions.</span>
+                                </div>
+                            </div>
+
+                            <div class="pin-info-item">
+                                <div class="pin-info-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                </div>
+                                <div class="pin-info-content">
+                                    <strong>Instant</strong>
+                                    <span>Confirm deposits, withdrawals and transfers securely.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notice Box -->
+                    <div class="pin-notice-card">
+                        <div class="pin-notice-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5.5V12c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5.5L12 2z"/></svg>
+                        </div>
+                        <div class="pin-notice-texts">
+                            <strong>NEVER SHARE YOUR PIN</strong>
+                            <span>VirtualBank will never ask for your transaction PIN by email, phone or chat.</span>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Right Side: PIN Keypad Console -->
+                <aside class="pin-terminal-col" aria-label="Transaction PIN Console">
+                    <section class="pin-terminal" aria-label="Create transaction PIN">
+
+                        <div class="pin-console-header">
+                            <span class="pin-console-badge">SECURE TRANSACTION</span>
+                            <h2 class="pin-step" id="pin-step">Create your PIN</h2>
+                            <p class="pin-hint" id="pin-hint">Enter a 4-digit transaction PIN</p>
+                        </div>
+
+                        <div id="pin-pad-host"></div>
+
+                        <p class="pin-msg" id="pin-msg" role="status"></p>
+
+                        <div class="pin-actions">
+                            <button type="button" class="pin-go" data-pin-go disabled id="pin-continue">
+                                <span>Continue →</span>
+                            </button>
+                        </div>
+
+                        <div class="pin-terminal-footnote">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <span>Your PIN is stored as a one-way hash, never as plain text.</span>
+                        </div>
+
+                    </section>
+                </aside>
+
+            </div>
+
+        </div>
+
+        <!-- Success State Overlay Card -->
+        <div id="pin-done" class="pin-success-card hidden">
+            <div class="pin-success-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <p class="pin-kicker-pill">PIN CONFIGURED</p>
+            <h2 class="pin-done-title">Your transaction PIN is ready.</h2>
+            <p class="pin-done-desc">Your digital account is now protected. Opening your banking dashboard…</p>
+        </div>
+    </main>
+
+    <script src="js/env.js"></script>
+    <script src="js/banking-api-client.js?v=vb930"></script>
+    <script src="js/transaction-pin.js?v=vb60"></script>
+    <script>
+        requireCustomer({ skipPinSetup: true });
+
+        (async function () {
+            try {
+                const res = await apiFetch('/auth/pin/status');
+                if (res.data && res.data.pinSet) {
+                    rememberPinSet(true);
+                    window.location.replace('dashboard.html');
+                    return;
+                }
+                rememberPinSet(false);
+            } catch (_) { /* stay on setup */ }
+        })();
+
+        const host = document.getElementById('pin-pad-host');
+        host.innerHTML = pinDotsHtml() + pinPadHtml(false);
+
+        let firstPin = '';
+        let confirming = false;
+        let busy = false;
+        let pad;
+
+        function setCopy(step, hint, titleHtml, lede) {
+            document.getElementById('pin-step').textContent = step;
+            document.getElementById('pin-hint').textContent = hint;
+            document.getElementById('pin-title').innerHTML = titleHtml;
+            document.getElementById('pin-lede').textContent = lede;
+            document.getElementById('pin-msg').textContent = '';
+            document.getElementById('pin-msg').className = 'pin-msg';
+        }
+
+        function bindPad() {
+            if (pad) pad.destroy();
+            pad = mountPinPad(document.querySelector('.pin-terminal'), {
+                onFull(pin) { submitStep(pin); },
+                onSubmit(pin) { submitStep(pin); }
+            });
+        }
+
+        bindPad();
+
+        function submitStep(pin) {
+            if (busy) return;
+            if (!isFourDigitPin(pin)) {
+                document.getElementById('pin-msg').textContent = 'PIN must be exactly 4 digits.';
+                pad.markError();
+                return;
+            }
+            if (!confirming) {
+                firstPin = pin;
+                confirming = true;
+                pad.wipe();
+                setCopy(
+                    'Confirm your PIN',
+                    'Enter the same 4-digit PIN again.',
+                    'Confirm your <span class="vb-blue-accent">PIN.</span>',
+                    'Re-enter the PIN to make sure it was recorded correctly.'
+                );
+                document.getElementById('pin-continue').innerHTML = '<span>Confirm PIN →</span>';
+                return;
+            }
+            if (pin !== firstPin) {
+                document.getElementById('pin-msg').textContent = 'PINs do not match. Please try again.';
+                firstPin = '';
+                confirming = false;
+                pad.markError();
+                setCopy(
+                    'Create your PIN',
+                    'Enter a 4-digit transaction PIN',
+                    'Create your transaction <span class="vb-blue-accent">PIN.</span>',
+                    'Your 4-digit PIN authorizes deposits, withdrawals and transfers. It is not your login password.'
+                );
+                document.getElementById('pin-continue').innerHTML = '<span>Continue →</span>';
+                return;
+            }
+            createPin(firstPin, pin);
+        }
+
+        async function createPin(pin, confirmPin) {
+            if (busy) return;
+            busy = true;
+            const btn = document.getElementById('pin-continue');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Saving…</span>';
+            document.getElementById('pin-msg').textContent = '';
+            try {
+                await apiFetch('/auth/pin/create', {
+                    method: 'POST',
+                    body: JSON.stringify({ pin, confirmPin })
+                });
+                firstPin = '';
+                pad.wipe();
+                pad.destroy();
+                rememberPinSet(true);
+                document.getElementById('pin-flow').classList.add('hidden');
+                document.getElementById('pin-done').classList.remove('hidden');
+                setTimeout(() => {
+                    window.location.replace('dashboard.html');
+                }, 1000);
+            } catch (err) {
+                busy = false;
+                btn.disabled = false;
+                btn.innerHTML = '<span>Confirm PIN →</span>';
+                document.getElementById('pin-msg').textContent = err.message || 'Could not save PIN. Please try again.';
+                pad.markError();
+            }
+        }
+    </script>
+</body>
+</html>
