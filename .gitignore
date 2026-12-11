@@ -68,6 +68,9 @@ screenshots/
 reports/
 *.html.report
 *.xml.report
+playwright-report/
+blob-report/
+.nyc_output/
 
 # ------------------------------------------------------------------------------
 # 7. Frontend / Node (if applicable)
@@ -87,6 +90,8 @@ yarn-error.log*
 *.secret
 *.pem
 *.key
+*.p12
+*.pfx
 
 # ------------------------------------------------------------------------------
 # 9. Database Dumps & Local Backups
@@ -106,3 +111,11 @@ yarn-error.log*
 Thumbs.db
 ehthumbs.db
 [Dd]esktop.ini
+
+# Local helper and staging review files (kept on the developer's computer)
+/powershell.cmd
+/scripts/*staging*.ps1
+/scripts/staging-restricted-role.sql
+/scripts/identity-collision-audit.sql
+/scripts/identity-migration-rollback-plan.md
+/scripts/identity-uniqueness-proposed.sql
