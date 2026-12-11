@@ -51,10 +51,7 @@ public class UserService {
                     throw new InvalidTransactionException("Username cannot be changed.");
 
                 case "password":
-                    if (newValue.length() < 4) {
-                        throw new InvalidTransactionException("Password must be at least 4 characters.");
-                    }
-                    user.setPassword(passwordEncoder.encode(newValue));
+                    changePassword(user, request.getCurrentPassword(), request.getNewValue());
                     break;
 
                 case "phone":
@@ -62,9 +59,7 @@ public class UserService {
                     break;
 
                 case "email":
-                    if (!newValue.equalsIgnoreCase(user.getEmail()) && userRepository.existsByEmail(newValue)) {
-                        throw new InvalidTransactionException("Email '" + newValue + "' is already registered");
-                    }
+                    validateEmailIdentity(user, newValue);
                     user.setEmail(newValue);
                     break;
 
@@ -79,9 +74,7 @@ public class UserService {
             boolean updated = false;
             if (request.getEmail() != null && !request.getEmail().isBlank()) {
                 String newEmail = request.getEmail().trim();
-                if (!newEmail.equalsIgnoreCase(user.getEmail()) && userRepository.existsByEmail(newEmail)) {
-                    throw new InvalidTransactionException("Email '" + newEmail + "' is already registered");
-                }
+                validateEmailIdentity(user, newEmail);
                 user.setEmail(newEmail);
                 updated = true;
             }
@@ -94,7 +87,7 @@ public class UserService {
                 updated = true;
             }
             if (request.getPassword() != null && !request.getPassword().isBlank()) {
-                user.setPassword(passwordEncoder.encode(request.getPassword()));
+                changePassword(user, request.getCurrentPassword(), request.getPassword());
                 updated = true;
             }
             if (!updated) {
@@ -116,5 +109,24 @@ public class UserService {
                 .withdrawalLimit(updatedUser.getAccount() != null ? updatedUser.getAccount().getWithdrawalLimit() : null)
                 .createdAt(updatedUser.getCreatedAt())
                 .build();
+    }
+
+    private void changePassword(User user, String current, String replacement) {
+        if (current == null || !passwordEncoder.matches(current, user.getPassword())) {
+            throw new InvalidTransactionException("Current password is incorrect.");
+        }
+        if (replacement == null || replacement.isBlank() || replacement.length() < 12 || replacement.length() > 72
+                || replacement.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            throw new InvalidTransactionException("Use at least 12 characters and at most 72 UTF-8 bytes.");
+        }
+        user.setPassword(passwordEncoder.encode(replacement));
+    }
+
+    private void validateEmailIdentity(User user, String email) {
+        userRepository.lockIdentityCoordinator().orElseThrow(() -> new IllegalStateException("Identity coordinator unavailable"));
+        if (userRepository.findIdentityMatches(email).stream().anyMatch(match -> !match.getId().equals(user.getId())))
+            throw new InvalidTransactionException("Unable to update with these details.");
+        if (email.equalsIgnoreCase(user.getUsername()))
+            throw new InvalidTransactionException("Unable to update with these details.");
     }
 }

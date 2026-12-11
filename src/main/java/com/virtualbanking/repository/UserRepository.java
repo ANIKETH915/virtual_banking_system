@@ -5,6 +5,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.Lock;
+import jakarta.persistence.LockModeType;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -24,6 +26,13 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByUsername(String username);
 
     boolean existsByEmail(String email);
+
+    @Query("select u from User u where lower(u.username) = lower(:identifier) or lower(u.email) = lower(:identifier)")
+    List<User> findIdentityMatches(@Param("identifier") String identifier);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from User u where u.username = 'admin'")
+    Optional<User> lockIdentityCoordinator();
 
     @Query("SELECT u FROM User u JOIN u.account a WHERE a.balance BETWEEN :minBalance AND :maxBalance")
     List<User> findUsersByBalanceRange(@Param("minBalance") BigDecimal minBalance, 

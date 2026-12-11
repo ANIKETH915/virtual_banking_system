@@ -1,145 +1,63 @@
 package com.virtualbanking.config;
 
-import org.springframework.boot.ApplicationArguments;
-import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.ApplicationListener;
+import org.springframework.boot.context.event.ApplicationEnvironmentPreparedEvent;
 import org.springframework.core.env.Environment;
-import org.springframework.stereotype.Component;
-
 import java.net.URI;
 import java.util.Arrays;
 import java.util.Locale;
 
-@Component
-public class ProductionConfigurationGuard implements ApplicationRunner {
-
-    private static final String PRODUCTION = "production";
-    private static final int MINIMUM_JWT_SECRET_LENGTH = 64;
-
-    private final Environment environment;
-
-    public ProductionConfigurationGuard(Environment environment) {
-        this.environment = environment;
-    }
-
+/** Validate resolved properties before the application context and datasource exist. */
+public final class ProductionConfigurationGuard implements ApplicationListener<ApplicationEnvironmentPreparedEvent> {
     @Override
-    public void run(ApplicationArguments args) {
-        String deploymentEnvironment = value("APP_ENVIRONMENT", "local");
+    public void onApplicationEvent(ApplicationEnvironmentPreparedEvent event) { validate(event.getEnvironment()); }
 
-        if (!PRODUCTION.equalsIgnoreCase(deploymentEnvironment)) {
+    public static void validate(Environment env) {
+        String mode = env.getProperty("APP_ENVIRONMENT", "production").trim().toLowerCase(Locale.ROOT);
+        if (!mode.equals("production") && !mode.equals("local")) fail("APP_ENVIRONMENT must be production or local");
+        boolean test = Arrays.stream(env.getActiveProfiles()).anyMatch(p -> p.equalsIgnoreCase("test"));
+        String url = env.getProperty("spring.datasource.url", "").trim();
+        if (test && (!mode.equals("local") || !url.startsWith("jdbc:h2:mem:") || url.toUpperCase(Locale.ROOT).contains("INIT=")))
+            fail("The test profile requires local mode and an in-memory H2 datasource without INIT");
+        if (!mode.equals("production")) {
+            if (!test && !url.matches("(?i)jdbc:postgresql://(localhost|127\\.0\\.0\\.1)(:[0-9]+)?/[^?]+(\\?.*)?"))
+                fail("Local mode requires a localhost PostgreSQL datasource or the test profile");
             return;
         }
-
-        validateDatabaseConfiguration();
-        validateJwtConfiguration();
-        validateAdminConfiguration();
-        validateCorsConfiguration();
-    }
-
-    private void validateDatabaseConfiguration() {
-        String databaseUrl = required("DB_URL");
-        required("DB_USERNAME");
-        String databasePassword = required("DB_PASSWORD");
-
-        rejectPlaceholder("DB_PASSWORD", databasePassword);
-
-        if (!databaseUrl.toLowerCase(Locale.ROOT).startsWith("jdbc:postgresql://")) {
-            fail("DB_URL must be a PostgreSQL JDBC URL in production.");
+        String normalizedUrl = url.toLowerCase(Locale.ROOT);
+        if (!normalizedUrl.startsWith("jdbc:postgresql://") ||
+                !normalizedUrl.matches(".*[?&]sslmode=verify-full(?:&.*)?$") ||
+                normalizedUrl.split("sslmode=", -1).length != 2)
+            fail("Production datasource must be PostgreSQL with sslmode=verify-full");
+        requireSafe(env, "DB_USERNAME", 1);
+        requireSafe(env, "DB_PASSWORD", 1);
+        requireSafe(env, "JWT_SECRET", 64);
+        requireSafe(env, "APP_ADMIN_PASSWORD", 12);
+        requireSafe(env, "spring.datasource.username", 1);
+        requireSafe(env, "spring.datasource.password", 1);
+        requireSafe(env, "app.jwt.secret", 64);
+        requireSafe(env, "app.admin.password", 12);
+        if (!"validate".equalsIgnoreCase(env.getProperty("spring.jpa.hibernate.ddl-auto", "")))
+            fail("Production schema mode must be validate; review schema compatibility before deployment");
+        String origins = requireSafe(env, "APP_CORS_ALLOWED_ORIGINS", 1);
+        if (!origins.equals(env.getProperty("app.cors.allowed-origins", "").trim()))
+            fail("Effective production CORS origins must match APP_CORS_ALLOWED_ORIGINS");
+        for (String origin : origins.split(",", -1)) {
+            try {
+                URI uri = URI.create(origin.trim());
+                if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null || uri.getUserInfo() != null ||
+                        uri.getHost().equalsIgnoreCase("localhost") || uri.getHost().equals("127.0.0.1") ||
+                        (uri.getPath() != null && !uri.getPath().isEmpty()) || uri.getQuery() != null || uri.getFragment() != null)
+                    fail("Production CORS origins must be exact HTTPS origins");
+            } catch (IllegalArgumentException ex) { fail("Invalid production CORS origin"); }
         }
     }
-
-    private void validateJwtConfiguration() {
-        String jwtSecret = required("JWT_SECRET");
-        rejectPlaceholder("JWT_SECRET", jwtSecret);
-
-        if (jwtSecret.length() < MINIMUM_JWT_SECRET_LENGTH) {
-            fail("JWT_SECRET must contain at least "
-                    + MINIMUM_JWT_SECRET_LENGTH
-                    + " characters in production.");
-        }
+    private static String requireSafe(Environment env, String key, int min) {
+        String v = env.getProperty(key, "").trim();
+        String n = v.toLowerCase(Locale.ROOT);
+        if (v.length() < min || n.contains("change-me") || n.contains("replace-with") || n.contains("your-") || n.contains("example"))
+            fail(key + " is missing or insecure");
+        return v;
     }
-
-    private void validateAdminConfiguration() {
-        String adminPassword = required("APP_ADMIN_PASSWORD");
-        rejectPlaceholder("APP_ADMIN_PASSWORD", adminPassword);
-
-        if (adminPassword.length() < 12) {
-            fail("APP_ADMIN_PASSWORD must contain at least 12 characters in production.");
-        }
-    }
-
-    private void validateCorsConfiguration() {
-        String allowedOrigins = required("APP_CORS_ALLOWED_ORIGINS");
-
-        Arrays.stream(allowedOrigins.split(","))
-                .map(String::trim)
-                .filter(origin -> !origin.isEmpty())
-                .forEach(this::validateProductionOrigin);
-    }
-
-    private void validateProductionOrigin(String origin) {
-        final URI uri;
-
-        try {
-            uri = URI.create(origin);
-        } catch (IllegalArgumentException exception) {
-            fail("APP_CORS_ALLOWED_ORIGINS contains an invalid origin.");
-            return;
-        }
-
-        String scheme = uri.getScheme();
-        String host = uri.getHost();
-
-        if (!"https".equalsIgnoreCase(scheme)) {
-            fail("Every production CORS origin must use HTTPS.");
-        }
-
-        if (host == null || host.isBlank()) {
-            fail("Every production CORS origin must include a valid host.");
-        }
-
-        if ("localhost".equalsIgnoreCase(host) || "127.0.0.1".equals(host)) {
-            fail("Localhost is not allowed in production CORS origins.");
-        }
-
-        if (uri.getPath() != null && !uri.getPath().isBlank()
-                && !"/".equals(uri.getPath())) {
-            fail("Production CORS origins must not contain a path.");
-        }
-
-        if (uri.getQuery() != null || uri.getFragment() != null) {
-            fail("Production CORS origins must not contain a query or fragment.");
-        }
-    }
-
-    private String required(String name) {
-        String value = environment.getProperty(name);
-
-        if (value == null || value.isBlank()) {
-            fail(name + " is required when APP_ENVIRONMENT=production.");
-        }
-
-        return value.trim();
-    }
-
-    private String value(String name, String fallback) {
-        String value = environment.getProperty(name);
-        return value == null || value.isBlank() ? fallback : value.trim();
-    }
-
-    private void rejectPlaceholder(String name, String value) {
-        String normalized = value.toLowerCase(Locale.ROOT);
-
-        if (normalized.contains("change-me")
-                || normalized.contains("replace-with")
-                || normalized.contains("your-")
-                || normalized.contains("example")) {
-            fail(name + " still contains a placeholder value.");
-        }
-    }
-
-    private void fail(String message) {
-        throw new IllegalStateException(
-                "Unsafe production configuration: " + message
-        );
-    }
+    private static void fail(String reason) { throw new IllegalStateException("Unsafe configuration: " + reason); }
 }

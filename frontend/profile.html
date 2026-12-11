@@ -221,13 +221,14 @@
                                 </div>
 
                                 <form id="pwd-change-form" onsubmit="savePassword(event)" class="profile-password-form">
+                                    <div><label class="spec-label profile-label" for="current-password">Current Password</label><input type="password" id="current-password" class="currency-text-input profile-input" autocomplete="current-password" required></div>
                                     <div class="profile-form-group">
                                         <label class="spec-label profile-label" for="new-password">New Password</label>
-                                        <input type="password" id="new-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="6" placeholder="Enter new password">
+                                        <input type="password" id="new-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="At least 12 characters">
                                     </div>
                                     <div class="profile-form-group">
                                         <label class="spec-label profile-label" for="confirm-password">Confirm New Password</label>
-                                        <input type="password" id="confirm-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="6" placeholder="Re-enter new password">
+                                        <input type="password" id="confirm-password" class="currency-text-input profile-input" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="Re-enter new password">
                                     </div>
                                     <button type="submit" class="btn-primary profile-password-submit">Update Password</button>
                                 </form>
@@ -403,6 +404,7 @@
         async function savePassword(e) {
             e.preventDefault();
             const np = document.getElementById('new-password').value;
+            const currentPassword = document.getElementById('current-password').value;
             const cp = document.getElementById('confirm-password').value;
             if (np !== cp) {
                 showToast('Passwords do not match.', 'error');
@@ -411,7 +413,7 @@
             try {
                 const res = await apiFetch('/users/profile', {
                     method: 'PUT',
-                    body: JSON.stringify({ password: np })
+                    body: JSON.stringify({ password: np, currentPassword })
                 });
                 if (res.success) {
                     showToast('Password changed successfully.', 'success');

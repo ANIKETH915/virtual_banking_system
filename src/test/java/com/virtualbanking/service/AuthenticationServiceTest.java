@@ -2,6 +2,7 @@ package com.virtualbanking.service;
 
 import com.virtualbanking.dto.JwtResponse;
 import com.virtualbanking.dto.LoginRequest;
+import com.virtualbanking.dto.RegisterRequest;
 import com.virtualbanking.entity.Account;
 import com.virtualbanking.entity.Role;
 import com.virtualbanking.entity.User;
@@ -89,6 +90,34 @@ public class AuthenticationServiceTest {
     }
 
     @Test
+    void registrationRejectsUsernameThatMatchesExistingIdentity() {
+        when(userRepository.lockIdentityCoordinator()).thenReturn(Optional.of(testUser));
+        when(userRepository.findIdentityMatches("TestUser")).thenReturn(java.util.List.of(testUser));
+        RegisterRequest request = new RegisterRequest("TestUser", "a suitable passphrase", null, null, null);
+        assertThrows(InvalidTransactionException.class, () -> authenticationService.register(request));
+        verify(userRepository, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void registrationRejectsEmailThatMatchesAnotherIdentity() {
+        when(userRepository.lockIdentityCoordinator()).thenReturn(Optional.of(testUser));
+        when(userRepository.findIdentityMatches("newuser")).thenReturn(java.util.List.of());
+        when(userRepository.findIdentityMatches("TEST@virtualbank.com")).thenReturn(java.util.List.of(testUser));
+        RegisterRequest request = new RegisterRequest("newuser", "a suitable passphrase", null, "TEST@virtualbank.com", null);
+        assertThrows(InvalidTransactionException.class, () -> authenticationService.register(request));
+        verify(userRepository, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void ambiguousLegacyLoginIsRejected() {
+        User second = User.builder().id(2L).username("other").password("hash").role(Role.ROLE_USER).build();
+        when(userRepository.findIdentityMatches("shared")).thenReturn(java.util.List.of(testUser, second));
+        CustomUserDetailsService service = new CustomUserDetailsService(userRepository);
+        assertThrows(org.springframework.security.core.userdetails.UsernameNotFoundException.class,
+                () -> service.loadUserByUsername("shared"));
+    }
+
+    @Test
     @DisplayName("Login with valid username generates JWT and returns user details")
     void testLogin_Success_WithUsername() {
         Authentication auth = mock(Authentication.class);
@@ -96,7 +125,7 @@ public class AuthenticationServiceTest {
                 new org.springframework.security.core.userdetails.User("testuser", "password123", java.util.Collections.emptyList());
         when(auth.getPrincipal()).thenReturn(principal);
         when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class))).thenReturn(auth);
-        when(userRepository.findByUsernameIgnoreCase("testuser")).thenReturn(Optional.of(testUser));
+        when(userRepository.findIdentityMatches("testuser")).thenReturn(java.util.List.of(testUser));
 
         LoginRequest request = new LoginRequest("testuser", "password123");
         JwtResponse response = authenticationService.login(request);
@@ -116,8 +145,7 @@ public class AuthenticationServiceTest {
                 new org.springframework.security.core.userdetails.User("testuser", "password123", java.util.Collections.emptyList());
         when(auth.getPrincipal()).thenReturn(principal);
         when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class))).thenReturn(auth);
-        when(userRepository.findByUsernameIgnoreCase("test@virtualbank.com")).thenReturn(Optional.empty());
-        when(userRepository.findByEmailIgnoreCase("test@virtualbank.com")).thenReturn(Optional.of(testUser));
+        when(userRepository.findIdentityMatches("test@virtualbank.com")).thenReturn(java.util.List.of(testUser));
 
         LoginRequest request = new LoginRequest("test@virtualbank.com", "password123");
         JwtResponse response = authenticationService.login(request);
@@ -144,8 +172,7 @@ public class AuthenticationServiceTest {
                 new org.springframework.security.core.userdetails.User("ghost", "password123", java.util.Collections.emptyList());
         when(auth.getPrincipal()).thenReturn(principal);
         when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class))).thenReturn(auth);
-        when(userRepository.findByUsernameIgnoreCase("ghost")).thenReturn(Optional.empty());
-        when(userRepository.findByEmailIgnoreCase("ghost")).thenReturn(Optional.empty());
+        when(userRepository.findIdentityMatches("ghost")).thenReturn(java.util.List.of());
 
         LoginRequest request = new LoginRequest("ghost", "password123");
         assertThrows(InvalidTransactionException.class, () -> authenticationService.login(request));

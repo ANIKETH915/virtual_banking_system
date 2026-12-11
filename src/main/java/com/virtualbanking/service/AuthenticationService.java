@@ -84,23 +84,22 @@ public class AuthenticationService {
     @Transactional
     public JwtResponse register(RegisterRequest request) {
         validatePasswordForHashing(request.getPassword());
+        userRepository.lockIdentityCoordinator().orElseThrow(() -> new IllegalStateException("Identity coordinator unavailable"));
         logger.info("[REGISTER-START] Registration request received for username: '{}', email: '{}'", 
                 request.getUsername(), request.getEmail());
 
-        if (userRepository.existsByUsername(request.getUsername())) {
-            logger.warn("[REGISTER-FAIL] Username '{}' is already taken", request.getUsername());
-            throw new InvalidTransactionException("Username is already taken");
-        }
-        if (request.getEmail() != null && !request.getEmail().isBlank() && userRepository.existsByEmail(request.getEmail())) {
-            logger.warn("[REGISTER-FAIL] Email '{}' is already registered", request.getEmail());
-            throw new InvalidTransactionException("Email is already registered");
+        String username = request.getUsername().trim();
+        String email = request.getEmail() == null || request.getEmail().isBlank() ? null : request.getEmail().trim();
+        if (!userRepository.findIdentityMatches(username).isEmpty()
+                || (email != null && (!userRepository.findIdentityMatches(email).isEmpty() || username.equalsIgnoreCase(email)))) {
+            throw new InvalidTransactionException("Unable to register with these details.");
         }
 
         User user = User.builder()
-                .username(request.getUsername())
+                .username(username)
                 .password(passwordEncoder.encode(request.getPassword()))
                 .phone(request.getPhone())
-                .email(request.getEmail())
+                .email(email)
                 .gender(request.getGender() != null ? request.getGender().toLowerCase() : "male")
                 .role(Role.ROLE_USER)
                 .build();
@@ -124,7 +123,7 @@ public class AuthenticationService {
         // Generate token upon registration
         logger.info("[REGISTER-AUTH] Authenticating new user '{}' for JWT token...", savedUser.getUsername());
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+                new UsernamePasswordAuthenticationToken(username, request.getPassword()));
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = tokenProvider.generateToken(authentication);
 
@@ -149,9 +148,9 @@ public class AuthenticationService {
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = tokenProvider.generateToken(authentication);
 
-        User user = userRepository.findByUsernameIgnoreCase(identifier)
-                .or(() -> userRepository.findByEmailIgnoreCase(identifier))
-                .orElseThrow(() -> new InvalidTransactionException("User not found"));
+        java.util.List<User> matches = userRepository.findIdentityMatches(identifier);
+        if (matches.size() != 1) throw new InvalidTransactionException("Invalid credentials");
+        User user = matches.get(0);
 
         logger.info("[LOGIN-SUCCESS] Login successful for user ID: {}, username: '{}'", user.getId(), user.getUsername());
 

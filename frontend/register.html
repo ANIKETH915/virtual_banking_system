@@ -169,16 +169,16 @@
                                 <!-- Refined Password Strength Indicator -->
                                 <div class="auth-strength-wrap">
                                     <div class="auth-strength-header">
-                                        <span>Password strength</span>
+                                        <span>Password requirements</span>
                                         <span id="strength-label">Weak</span>
                                     </div>
                                     <div class="auth-strength-bar" aria-hidden="true">
                                         <span id="strength-fill"></span>
                                     </div>
                                     <ul class="auth-strength-rules">
-                                        <li id="rule-len">8+ characters</li>
-                                        <li id="rule-case">One uppercase</li>
-                                        <li id="rule-num">One number</li>
+                                        <li id="rule-len">At least 12 characters</li>
+                                        <li id="rule-case">At most 72 UTF-8 bytes</li>
+                                        <li id="rule-num">Use a unique passphrase</li>
                                     </ul>
                                 </div>
                                 <p class="auth-error-text" id="password-err"></p>
@@ -543,18 +543,15 @@
 
         function updateStrength() {
             const password = document.getElementById('password').value;
-            const hasLength = password.length >= 8;
-            const hasMixedCase = /[a-z]/.test(password) && /[A-Z]/.test(password);
-            const hasNumber = /\d/.test(password);
+            const hasLength = password.length >= 12;
+            const hasMixedCase = new TextEncoder().encode(password).length <= 72 && password.length > 0;
+            const hasNumber = false;
 
             document.getElementById('rule-len').classList.toggle('ok', hasLength);
             document.getElementById('rule-case').classList.toggle('ok', hasMixedCase);
             document.getElementById('rule-num').classList.toggle('ok', hasNumber);
 
-            const score = (password.length >= 4 ? 1 : 0)
-                + (hasLength ? 1 : 0)
-                + (hasMixedCase ? 1 : 0)
-                + (hasNumber ? 1 : 0);
+            const score = hasLength && hasMixedCase ? 4 : 0;
 
             const fill = document.getElementById('strength-fill');
             const label = document.getElementById('strength-label');
@@ -581,7 +578,7 @@
                 label.textContent = 'Moderate';
                 label.classList.add('auth-strength-label-moderate');
             } else {
-                label.textContent = 'Strong';
+                label.textContent = 'Requirements met';
                 label.classList.add('auth-strength-label-strong');
             }
         }
@@ -609,7 +606,7 @@
                 ok = false;
             }
             if (password.length < 12 || new TextEncoder().encode(password).length > 72) {
-                setFieldError('password', 'Use a password between 12 and 72 characters.');
+                setFieldError('password', 'Use at least 12 characters and no more than 72 UTF-8 bytes.');
                 ok = false;
             }
             if (password !== confirm) {
